@@ -1,0 +1,21 @@
+.channel-table {
+    margin-top: 10px;
+    height: 100%;
+    sdo-button {
+        padding-left: 10px;
+    }
+    sdo-action-bar {
+        border-top-left-radius: 8px !important;
+        border-top-right-radius: 8px !important;
+        margin-bottom: 0 !important;
+        padding-right: 1rem !important;
+    }
+    label {
+        font-family: var(--sdo-font-family);
+    }
+
+    .ag-root-wrapper.ag-layout-normal {
+        border-bottom-left-radius: 8px;
+        border-bottom-right-radius: 8px;
+    }
+}

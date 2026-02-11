@@ -1,0 +1,14 @@
+C:\Users\OMballo\source\planck\api-appstore-v1\src\AppStore.Client\bin\Debug\netstandard2.0\Slb.Planck.Apis.AppStore.Client.deps.json
+C:\Users\OMballo\source\planck\api-appstore-v1\src\AppStore.Client\bin\Debug\netstandard2.0\Slb.Planck.Apis.AppStore.Client.dll
+C:\Users\OMballo\source\planck\api-appstore-v1\src\AppStore.Client\bin\Debug\netstandard2.0\Slb.Planck.Apis.AppStore.Client.pdb
+C:\Users\OMballo\source\planck\api-appstore-v1\src\AppStore.Client\bin\Debug\netstandard2.0\Slb.Planck.Apis.AppStore.V1.Messages.dll
+C:\Users\OMballo\source\planck\api-appstore-v1\src\AppStore.Client\bin\Debug\netstandard2.0\Slb.Planck.Apis.AppStore.V1.Messages.pdb
+C:\Users\OMballo\source\planck\api-appstore-v1\src\AppStore.Client\bin\Debug\netstandard2.0\Slb.Planck.Apis.AppStore.V1.Messages.xml
+C:\Users\OMballo\source\planck\api-appstore-v1\src\AppStore.Client\obj\Debug\netstandard2.0\AppStore.Client.csproj.AssemblyReference.cache
+C:\Users\OMballo\source\planck\api-appstore-v1\src\AppStore.Client\obj\Debug\netstandard2.0\AppStore.Client.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\OMballo\source\planck\api-appstore-v1\src\AppStore.Client\obj\Debug\netstandard2.0\AppStore.Client.AssemblyInfoInputs.cache
+C:\Users\OMballo\source\planck\api-appstore-v1\src\AppStore.Client\obj\Debug\netstandard2.0\AppStore.Client.AssemblyInfo.cs
+C:\Users\OMballo\source\planck\api-appstore-v1\src\AppStore.Client\obj\Debug\netstandard2.0\AppStore.Client.csproj.CoreCompileInputs.cache
+C:\Users\OMballo\source\planck\api-appstore-v1\src\AppStore.Client\obj\Debug\netstandard2.0\AppStore.Client.csproj.CopyComplete
+C:\Users\OMballo\source\planck\api-appstore-v1\src\AppStore.Client\obj\Debug\netstandard2.0\Slb.Planck.Apis.AppStore.Client.dll
+C:\Users\OMballo\source\planck\api-appstore-v1\src\AppStore.Client\obj\Debug\netstandard2.0\Slb.Planck.Apis.AppStore.Client.pdb

@@ -1,0 +1,105 @@
+<sdo-page-with-action-bar>
+  <sdo-action-bar class="sdo-panel">
+    <sdo-button left class="sdo-action-button right-border" [color]="ups.SdoThemePalette().Primary"
+      [type]="ups.ButtonType().Link" (buttonClick)="Submit()"
+      [disabled]="!(this.isValid$ | async) || cps.isWorking() || cps.accepted()" [hidden]="!isContributor()">
+      <sdo-icon svgIcon="save"></sdo-icon>
+      Save
+    </sdo-button>
+    <sdo-button class="sdo-action-button right-border" left [color]="ups.SdoThemePalette().Danger"
+      [type]="ups.ButtonType().Link" (click)="deletePlugin()" [disabled]="!(this.isValid$ | async) || cps.isWorking()"
+      [hidden]="!isContributor()">
+      <sdo-icon [svgIcon]="'delete'"></sdo-icon>
+      Delete
+    </sdo-button>
+    <sdo-button right class="sdo-action-button right-border" [color]="ups.SdoThemePalette().Primary"
+      [type]="ups.ButtonType().Link" [disabled]="!(this.isValid$ | async) || cps.isWorking()"
+      (buttonClick)="submitForReview()" [hidden]="!cps.draft() || !isContributor()">
+      <sdo-icon svgIcon="save"></sdo-icon>
+      Submit for review
+    </sdo-button>
+    <sdo-button right class="sdo-action-button right-border" [color]="ups.SdoThemePalette().Danger"
+      [type]="ups.ButtonType().Link" [disabled]="!(this.isValid$ | async) || cps.isWorking()"
+      (buttonClick)="resetStatus()" [hidden]="!cps.readyForReview() || !isContributor()">
+      <sdo-icon svgIcon="reset"></sdo-icon>
+      Revoke submission
+    </sdo-button>
+    <sdo-button right class="sdo-action-button left-border" [color]="ups.SdoThemePalette().Primary"
+      [type]="ups.ButtonType().Link" [disabled]="!(this.isValid$ | async) || cps.isWorking()"
+      (buttonClick)="approveOrReject(ApprovalType.Business)" [hidden]="hideActionButtons('business')">
+      <sdo-icon svgIcon="save"></sdo-icon>
+      Business approval
+    </sdo-button>
+    <sdo-button right class="sdo-action-button left-border" [color]="ups.SdoThemePalette().Primary"
+      [type]="ups.ButtonType().Link" [disabled]="!(this.isValid$ | async) || cps.isWorking()"
+      (buttonClick)="approveOrReject(ApprovalType.Technical)" [hidden]="hideActionButtons('technical')">
+      <sdo-icon svgIcon="save"></sdo-icon>
+      Technical approval
+    </sdo-button>
+    <sdo-button right class="sdo-action-button left-border" [color]="ups.SdoThemePalette().Danger"
+      [type]="ups.ButtonType().Link" [disabled]="!(this.isValid$ | async) || cps.isWorking()"
+      [hidden]="!businessApproval() || cps.accepted()" (buttonClick)="revokeBusinessApproval()">
+      <sdo-icon svgIcon="reset"></sdo-icon>
+      Revoke Business Approval
+    </sdo-button>
+    <sdo-button right class="sdo-action-button left-border" [color]="ups.SdoThemePalette().Danger"
+      [type]="ups.ButtonType().Link" [disabled]="!(this.isValid$ | async) || cps.isWorking()"
+      [hidden]="!technicalApproval() || cps.accepted()" (buttonClick)="revokeTechnicalApproval()">
+      <sdo-icon svgIcon="reset"></sdo-icon>
+      Revoke Technical Approval
+    </sdo-button>
+
+  </sdo-action-bar>
+
+  <div main-content class="sdo-bg-l2 sdo-panel main-content">
+    <div class="plugin-content">
+      <div class="header-content">
+        <div class="sub-header">
+          <sdo-sub-header [title]="cps.plugin()?.name" [statusInfo]="pluginStatusMap()[cps.pluginStatus()]"
+          [loading]="cps.loading() || cps.isWorking()"
+          subTitle="Last modified: {{getLastModifiedName()}} | {{getLastModifiedDate() | dateFormatPipe}}"></sdo-sub-header>
+        </div>
+        <div class="sub-header-btn">
+          <sdo-button right [color]="ups.SdoThemePalette().Primary"
+            [type]="ups.ButtonType().Link" [hidden]="this.member == null" [disabled]="!(this.isValid$ | async) || cps.isWorking()" (buttonClick)="NotificationSubscriptions(cps.plugin())">
+            <sdo-icon svgIcon="{{this.member?.subscribeToNotification ? 'no-notification' : 'notification'}}"></sdo-icon>
+            {{(this.member?.subscribeToNotification) ? 'Unsubscribe' : 'Subscribe'}}
+          </sdo-button>
+        </div>
+      </div>
+      <div class="main">
+        <sdo-message type="info" message="Accepted plugins cannot be modified" *ngIf="cps.accepted()"></sdo-message>
+
+        <div [ngClass]="cps.isWorking() ? 'overlay':''"></div>
+        <div class="main">
+          <sdo-tab-group [smallMode]="true">
+            <sdo-tab [label]="'Overview'">
+              <div class="form-content ">
+                <sdo-form #form [value]="plugin()">
+                  <sdo-button [type]="ButtonType.Link" [sdoFieldPosition]="{row: 4,col: 2}"
+                    [hidden]="!dlmIdVisible()"><a href="{{dlmIdUrl()}}" target="_blank">DLM-ID web site</a></sdo-button>
+                </sdo-form>
+              </div>
+            </sdo-tab>
+            <sdo-tab [label]="'Attachments'">
+              <sdo-supporting-files></sdo-supporting-files>
+            </sdo-tab>
+            <sdo-tab [label]="'Approval Status'">
+              <sdo-approval-status [entity]="cps.plugin()"></sdo-approval-status>
+            </sdo-tab>
+            <sdo-tab [label]="'Team Members'">
+              <sdo-team-members></sdo-team-members>
+            </sdo-tab>
+            <sdo-tab [label]="'Audit Logs'">
+              <sdo-audit-logs 
+                [auditLogs]= "auditLogs()">
+              </sdo-audit-logs>
+            </sdo-tab>
+          </sdo-tab-group>
+        </div>
+      </div>
+
+
+    </div>
+  </div>
+</sdo-page-with-action-bar>

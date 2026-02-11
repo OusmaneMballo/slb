@@ -1,0 +1,61 @@
+<div class="add-role-dialog" matDraggable>
+
+    <h3 mat-dialog-title>{{data.title}}</h3>
+  
+    <mat-dialog-content>
+      <sdo-form #form [value]="user">
+      </sdo-form>
+    </mat-dialog-content>
+  
+    <sdo-dialog-actions>
+        <sdo-button (click)="onCancel()">Cancel</sdo-button>
+        <sdo-button (click)="onSubmit()" [color]="'primary'"
+            >
+            {{isAddMode === true ? 'Add' : 'Update'}}    
+        </sdo-button>
+    </sdo-dialog-actions>
+  </div>
+
+
+<!-- <div class="add-role-dialog">
+    <div matDraggable>
+        <h3 mat-dialog-title>{{data.title}}</h3>
+        <sdo-dialog-content>
+            <div class="content">
+                <sdo-text-field name="user" label="User" [layout]="'vertical'"
+                    [state]="isAddMode === true ?'active':'view'"
+                    [value]="isAddMode === true ?'':currentUser.email" labelFieldName="displayLabel"
+                    (valueChange)="updateEmail($event)" >
+                </sdo-text-field>
+
+                <sdo-check-list-field name="roles" *ngIf="data.multiRole" [layout]="'vertical'" label="Roles"
+                    [value]="selectedRoles" 
+                    [items]='data.roles'
+                    [disabledItems]='["Admin"]' 
+                    (valueChange)="onRolesChange($event)"
+                    [sdoRequired]="true">
+                </sdo-check-list-field>
+
+                <sdo-radio-field name="role" *ngIf="!data.multiRole" [layout]="'vertical'" label="Role"
+                    [items]='data.roles' 
+                    (valueChange)="onRoleChange($event)" 
+                    [sdoRequired]="true">
+                </sdo-radio-field>
+            </div>
+        </sdo-dialog-content>
+
+        <sdo-dialog-actions>
+            <sdo-button (click)="onCancel()">Cancel</sdo-button>
+            <sdo-button (click)="onSubmit()" [color]="'primary'"
+                [disabled]="(!currentUser && data.mode === 'add-role') || (data.multiRole && selectedRoles?.length < 1) || (!data.multiRole && selectedRole === '')">
+                {{isAddMode === true ? 'Add' : 'Update'}}    
+            </sdo-button>
+        </sdo-dialog-actions>
+    </div>
+</div>
+
+<ng-template #customItem let-item="item">
+    <div *ngIf="item">
+        <span>{{item?.displayLabel}}</span>
+    </div>
+</ng-template> -->

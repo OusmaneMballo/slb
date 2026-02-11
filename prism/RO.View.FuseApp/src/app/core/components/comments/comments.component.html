@@ -1,0 +1,13 @@
+<div class="main  sdo-bg-l2 no-left-border">
+  <div class="header">
+    <h4>Discussion</h4>
+  </div>
+  <div class="comment-box">
+    <sdo-add-comment></sdo-add-comment>
+  </div>
+  <div>
+    <div class="comment-box" *ngFor="let comment of cps.plugin()">
+      <sdo-display-comment [comment]="comment"></sdo-display-comment>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,105 @@
+{
+    "version": 1,
+    "projects": {
+        "slb-acquisition-modbus": {
+            "projectType": "application",
+            "root": "apps/web-plugin",
+            "sourceRoot": "apps/web-plugin/src",
+            "prefix": "sdo",
+            "architect": {
+                "build": {
+                    "builder": "@sdo/plugin-sdk:build",
+                    "options": {
+                        "allowedCommonJsDependencies": [
+                            "lodash"
+                        ],
+                        "outputPath": "dist/apps/web-plugin",
+                        "manifest": "../src/Modbus.Plugin/manifest.json",
+                        "main": "./apps/web-plugin/src/app/async-bootstrap.ts",
+                        "tsConfig": "apps/web-plugin/tsconfig.app.json",
+                        "baseHref": "setup/modbus",
+                        "stylePreprocessorOptions": {
+                            "includePaths": [
+                                "node_modules"
+                            ]
+                        }
+                    },
+                    "configurations": {
+                        "dev": {
+                            "aot": false,
+                            "optimization": false,
+                            "outputHashing": "all",
+                            "sourceMap": true,
+                            "namedChunks": true,
+                            "buildOptimizer": false
+                        },
+                        "production": {
+                            "fileReplacements": [
+                                {
+                                    "replace": "apps/web-plugin/src/environments/environment.ts",
+                                    "with": "apps/web-plugin/src/environments/environment.prod.ts"
+                                }
+                            ],
+                            "aot": true,
+                            "optimization": true,
+                            "outputHashing": "all",
+                            "sourceMap": false,
+                            "namedChunks": false,
+                            "extractLicenses": true,
+                            "vendorChunk": false,
+                            "buildOptimizer": true,
+                            "budgets": [
+                                {
+                                    "type": "initial",
+                                    "maximumWarning": "2mb",
+                                    "maximumError": "5mb"
+                                },
+                                {
+                                    "type": "anyComponentStyle",
+                                    "maximumWarning": "6kb",
+                                    "maximumError": "10kb"
+                                }
+                            ]
+                        }
+                    },
+                    "outputs": [
+                        "{options.outputPath}"
+                    ]
+                },
+                "serve": {
+                    "builder": "@sdo/plugin-sdk:serve",
+                    "options": {
+                        "browserTarget": "slb-acquisition-modbus:build:dev"
+                    },
+                    "configurations": {
+                        "dev": {
+                            "browserTarget": "slb-acquisition-modbus:build:dev"
+                        },
+                        "debug": {
+                            "proxyConfig": "proxy.conf.sdk.js"
+                        },
+                        "remote": {
+                            "APIURL": "http://10.192.255.151/"
+                        },
+                        "production": {
+                            "browserTarget": "slb-acquisition-modbus:build:production"
+                        }
+                    },
+                    "lint": {
+                        "builder": "@angular-eslint/builder:lint",
+                        "options": {
+                            "eslintConfig": "libs/feature-pages/.eslintrc.json",
+                            "lintFilePatterns": [
+                                "apps/web-plugin/**/*.ts",
+                                "apps/web-plugin/src/**/*.html"
+                            ]
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "cli": {
+        "analytics": false
+    }
+}

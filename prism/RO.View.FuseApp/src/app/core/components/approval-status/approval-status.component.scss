@@ -1,0 +1,85 @@
+@use "@sdo/web-components/scss/theme";
+
+:host {
+  @include theme.default-light-theme() {
+    --sdo-slide-toggle-background-color: rgba(255, 249, 220, 1);
+  }
+
+  @include theme.dark-theme() {
+    --sdo-slide-toggle-background-color: rgba(8, 8, 8, 1);
+  }
+}
+
+.indicators {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  justify-content: center;
+  height: 50%;
+  gap: 1rem;
+  width: 100%;
+  padding-bottom: 10rem;
+}
+
+.phase-info {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.indicator {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.stages {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+}
+
+.bar {
+  width: 5rem;
+  height: 0.1em;
+  background-color: gray;
+  display: inline-block;
+  position: relative;
+  top: 0;
+  margin-top: 2.5rem;
+}
+
+.details {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  border-radius: 0.5rem;
+  border: var(--sdo-border);
+  padding: 1rem;
+  margin-top: 1rem;
+}
+
+.approver-name {
+  font-family: var(--sdo-font-family-bold);
+  font-size: var(--sdo-font-size-caption);
+}
+
+.comment {
+  padding-top: 1rem;
+  //border-top: var(--sdo-border);
+}
+
+.date {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  font-size: var(--sdo-font-size-caption);
+  color: var(--sdo-hint-text-color);
+
+}

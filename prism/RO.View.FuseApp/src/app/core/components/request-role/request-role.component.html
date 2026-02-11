@@ -1,0 +1,23 @@
+<div class="request-access-dialog">
+    <div matDraggable>
+        <h3 mat-dialog-title>Request Access</h3>
+        <sdo-dialog-content>
+            <div class="content">
+                <sdo-check-list-field name="roles" [layout]="'vertical'" label="Roles"
+                    [value]="selectedRoles" 
+                    [items]='getVisibleRoles()'
+                    [sdoRequired]="true"
+                    (valueChange)="onRoleSelected($event)">
+                </sdo-check-list-field>
+            </div>
+        </sdo-dialog-content>
+
+        <sdo-dialog-actions>
+            <sdo-button (click)="onCancel()">Cancel</sdo-button>
+            <sdo-button (click)="onSubmit()" [color]="'primary'" [disabled]="(selectedRoles?.length < 1)">
+              Send Request 
+            </sdo-button>
+        </sdo-dialog-actions>
+    </div>
+</div>
+

@@ -1,0 +1,16 @@
+
+:host {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    margin: 2rem 0 var(--sdo-structure-element-margin);
+
+    .radio-set-label {
+        line-height: 2rem;
+        font-family: var(--sdo-family-bold);
+    }
+
+    sdo-radio-button:first-of-type {
+        margin-right: 2rem;
+    }
+}

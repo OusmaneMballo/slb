@@ -1,0 +1,125 @@
+parameters:
+  component: '-skip-'
+  configuration: 'release'
+  platform: 'x86'
+  maxcpu: '4'
+  allowSonarQubeAnalysis: 'true'
+  testArguments: '/Platform:x64'
+  testAssemblies: ''
+  vsVersion: 17.0
+
+steps:
+- task: PowerShell@1
+  displayName: ${{ parameters.component }}
+  env:
+    P_COMPONENT: ${{ parameters.component }}
+    P_CONFIGURATION: ${{ parameters.configuration }}
+    P_MAXCPU: ${{ parameters.maxcpu }}
+    P_SONARQUBE: ${{ parameters.allowSonarQubeAnalysis }}
+    P_TESTARGS: ${{ parameters.testArguments }}
+  inputs:
+    scriptName: '_config/tools.ps1'
+    arguments: Setup-Env
+  condition: and(succeeded(), contains(variables['TouchedFenced'], '|${{ parameters.component }}|'))
+
+- task: PowerShell@1
+  displayName: ${{ format('{0} - environment', parameters.component) }}
+  inputs:
+    scriptType: inlineScript
+    inlineScript: 'Get-ChildItem Env:'
+  condition: and(succeeded(), contains(variables['TouchedFenced'], '|${{ parameters.component }}|'))
+
+- task: PowerShell@1
+  displayName: ${{ format('{0} - update version info', parameters.component) }}
+  inputs:
+    scriptName: '_config/tools.ps1'
+    arguments: 'Update-VersionProps $(PLNKCI_COMPONENT)'
+  condition: and(succeeded(), contains(variables['TouchedFenced'], '|${{ parameters.component }}|'))
+
+- task: PowerShell@1
+  displayName: ${{ format('{0} - update nuspec', parameters.component) }}
+  inputs:
+    scriptName: '_config/tools.ps1'
+    arguments: 'Update-Nuspec $(PLNKCI_COMPONENT)'
+  condition: and(succeeded(), contains(variables['TouchedFenced'], '|${{ parameters.component }}|'))
+
+- task: NuGetToolInstaller@1
+  displayName: ${{ format('{0} - install nuget 6.x', parameters.component) }}
+  inputs:
+    versionSpec: 6.x
+  condition: and(succeeded(), contains(variables['TouchedFenced'], '|${{ parameters.component }}|'))
+
+- task: NuGetCommand@2
+  displayName: ${{ format('{0} - restore', parameters.component) }}
+  inputs:
+    restoreSolution: '$(PLNKCI_COMPONENT)\**\*.sln'
+    feedsToUse: config
+    externalFeedCredentials: 'nuget-dev'
+  condition: and(succeeded(), contains(variables['TouchedFenced'], '|${{ parameters.component }}|'))
+
+- task: VSBuild@1
+  displayName: ${{ format('{0} - build Debug', parameters.component) }}
+  inputs:
+    vsVersion: ${{ parameters.vsVersion }}
+    solution: '$(PLNKCI_COMPONENT)\**\*.sln'
+    msbuildArgs: '/p:ForceImportBeforeCppTargets=$(Build.SourcesDirectory)\$(PLNKCI_COMPONENT)\version.props'
+    platform: ${{ parameters.platform }}
+    configuration: Debug
+    maximumCpuCount: true
+  condition: and(succeeded(), contains(variables['TouchedFenced'], '|${{ parameters.component }}|'))
+
+# - task: PowerShell@1
+#   displayName: ${{ format('{0} - Snyk Scan', parameters.component) }}
+#   env:
+#     SNYK_AUTH: $(SNYK_AUTH)
+#   inputs:
+#     scriptName: '_config/tools.ps1'
+#     arguments: 'Run-Snyk-Scan-Unmanaged $(PLNKCI_COMPONENT)'
+#   condition: and(succeeded(), contains(variables['TouchedFenced'], '|${{ parameters.component }}|'))
+
+- task: VSTest@2
+  displayName: ${{ format('{0} - test', parameters.component) }}
+  inputs:
+    testAssemblyVer2: ${{ parameters.testAssemblies }}
+    searchFolder: '$(Build.SourcesDirectory)\$(PLNKCI_COMPONENT)'
+    vsTestVersion: 14.0
+    runInParallel: false
+    testRunTitle: $(PLNKCI_COMPONENT)
+    platform: x86
+    configuration: Debug
+    diagnosticsEnabled: True
+  condition: and(succeeded(), contains(variables['TouchedFenced'], '|${{ parameters.component }}|'), not(eq('${{ parameters.testAssemblies}}', '')))
+
+- task: VSBuild@1
+  displayName: ${{ format('{0} - build Release', parameters.component) }}
+  inputs:
+    vsVersion: ${{ parameters.vsVersion }}
+    solution: '$(PLNKCI_COMPONENT)\**\*.sln'
+    msbuildArgs: '/p:ForceImportBeforeCppTargets=$(Build.SourcesDirectory)\$(PLNKCI_COMPONENT)\version.props'
+    platform: ${{ parameters.platform }}
+    configuration: Release
+    maximumCpuCount: true
+  condition: and(succeeded(), contains(variables['TouchedFenced'], '|${{ parameters.component }}|'))
+
+- task: NuGetCommand@2
+  displayName: ${{ format('{0} - pack', parameters.component) }}
+  inputs:
+    command: pack
+    packagesToPack: '$(Build.SourcesDirectory)\$(PLNKCI_COMPONENT)\package.nuspec'
+    packDestination: '$(PLNKCI_COMPONENT)\deploy'
+  condition: and(succeeded(), contains(variables['TouchedFenced'], '|${{ parameters.component }}|'))
+
+- task: NuGetCommand@2
+  displayName: ${{ format('{0} - publish', parameters.component) }}
+  inputs:
+    command: custom
+    arguments: 'push $(PLNKCI_COMPONENT)\deploy\*.nupkg -Source "$(ARTIFACTORY_SAAS_URL)api/nuget/nuget-dev-local/$(PLNKCI_PACKAGE)" -apikey $(RT_USER):$(RT_PASSWORD)'
+  condition: and(succeeded(), contains(variables['TouchedFenced'], '|${{ parameters.component }}|'))
+
+- task: CopyFiles@2
+  displayName: ${{ format('{0} - artifacts', parameters.component) }}
+  inputs:
+    SourceFolder: '$(PLNKCI_COMPONENT)/deploy'
+    Contents: '**.nupkg'
+    TargetFolder: '_artifacts/packages/$(PLNKCI_COMPONENT)'
+  condition: and(succeeded(), contains(variables['TouchedFenced'], '|${{ parameters.component }}|'))

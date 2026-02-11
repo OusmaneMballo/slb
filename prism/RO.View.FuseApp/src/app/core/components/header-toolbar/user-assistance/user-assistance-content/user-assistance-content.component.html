@@ -1,0 +1,18 @@
+<div class="sdo-health-monitoring-content-container">
+    <sdo-dashboard-drawer-header>Help</sdo-dashboard-drawer-header>
+    <sdo-async-loader *ngIf="(loading$ | async)" loaderSize="normal"></sdo-async-loader>
+    <div *ngIf="!(loading$ | async)">
+        <ul>
+            <li *ngFor="let link of links">
+                <a class="details-link" href="{{link.path}}" target="_blank">
+                    <div class="support-section">
+                        <p class="caption">
+                            {{ link.name }}
+                            <sdo-icon svgIcon="expand"></sdo-icon>
+                        </p>
+                    </div>
+                </a>
+            </li>
+        </ul>
+    </div>
+</div>

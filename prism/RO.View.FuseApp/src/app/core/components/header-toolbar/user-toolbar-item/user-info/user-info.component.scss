@@ -1,0 +1,43 @@
+
+$settings-left-space: 2rem;
+
+sdo-dashboard-drawer-header,
+.list-item {
+  display: block;
+  margin-left: $settings-left-space;
+}
+
+sdo-select-theme {
+  margin: var(--sdo-default-element-margin) 0 var(--sdo-default-element-margin) $settings-left-space;
+}
+
+sdo-select-role {
+  margin: var(--sdo-default-element-margin) 0 var(--sdo-default-element-margin) $settings-left-space;
+}
+
+.logout-button {
+  padding: 1.4rem $settings-left-space;
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  border-top: 1px solid var(--sdo-theme-grey-300);
+  background: var(--sdo-theme-grey-25);
+}
+
+.flex-btn {
+  display: flex;
+  justify-content: space-between;
+}
+
+.logout-button-item {
+  margin-right: 1.4rem;
+}
+
+
+.role {
+  margin: 0.6rem 0 0 0;
+  font-style: italic;
+  color: var(--sdo-theme-grey-400);
+  font-size: small;
+
+}

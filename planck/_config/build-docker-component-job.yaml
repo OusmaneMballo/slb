@@ -1,0 +1,126 @@
+parameters:
+- name: component
+  type: string
+  default: -skip-
+- name: configuration
+  type: string
+  default: release
+- name: unittest
+  type: boolean
+  default: true
+- name: maxcpu
+  type: number
+  default: 4
+- name: allowSonarQubeAnalysis
+  type: boolean
+  default: true
+- name: testArguments
+  type: string
+  default: /Platform:x64
+- name: skipWhiteSource
+  type: boolean
+  default: false
+- name: job_name
+  type: string
+- name: imageName
+  type: string
+  default: 'fubar'
+
+jobs:
+- job: ${{ parameters.job_name }}
+  dependsOn: touched_components
+  condition: contains(dependencies.touched_components.outputs['touched.TouchedFenced'], '|${{ parameters.component }}|')
+  pool:
+    name: planck-devops
+    demands:
+    - docker -equals /usr/bin/docker
+
+  steps:
+  - bash: |
+      echo "------------------------------------- OS -------------------------------------"
+      uname -a
+      if [ -f /usr/bin/lsb_release ]; then
+        lsb_release -a
+      fi
+      echo "---------------------------------- Network -----------------------------------"
+      ip -br address
+      echo "---------------------------------- Versions ----------------------------------"
+      git --version
+      echo "Docker:"
+      docker version | sed 's/^/  /'
+      mkdir -p _artifacts
+    displayName: init
+
+  - script: 'pwsh _config/tools.ps1 Setup-Env'
+    displayName: ${{ parameters.component }}
+    env:
+      P_COMPONENT: ${{ parameters.component }}
+      P_CONFIGURATION: ${{ parameters.configuration }}
+      P_MAXCPU: ${{ parameters.maxcpu }}
+      P_SONARQUBE: ${{ parameters.allowSonarQubeAnalysis }}
+      P_TESTARGS: ${{ parameters.testArguments }}
+      P_IMAGE: ${{ parameters.imageName }}
+
+  - script: 'pwsh -Command Get-ChildItem Env:'
+    displayName: ${{ format('{0} - environment', parameters.component) }}
+
+  - script: |
+      # run script if exists
+      if [ -f ./script-prebuild.sh ]
+      then
+        ./script-prebuild.sh
+      fi
+    workingDirectory: './$(PLNKCI_COMPONENT)'
+    displayName: ${{ format('{0} - prebuild script', parameters.component) }}
+    env:
+      ARTIFACTORY_SAAS_BUILDER_API_KEY: $(ARTIFACTORY_SAAS_BUILDER_API_KEY) # the recommended way to map to an env variable
+
+  - task: Docker@2
+    displayName: ${{ format('{0} - build dev image', parameters.component) }}
+    inputs:
+      command: build
+      containerRegistry: artifactory-docker-dev-local
+      repository: $(PLNKCI_IMAGE)
+      tags: $(PLNKCI_PACKAGE_VERSION)
+      Dockerfile: ./$(PLNKCI_COMPONENT)/Dockerfile
+      buildContext: '**'
+      arguments: --pull --build-arg PULLER_USER=$(PULLER_USER) --build-arg PULLER_PASSWORD=$(PULLER_PASSWORD) --build-arg  BUILDER_PAT=$(BUILDER_BASE64_PAT)
+
+  - script: |
+      # run script if exists
+      if [ -f ./script.sh ]
+      then
+        ./script.sh
+      fi
+    workingDirectory: './$(PLNKCI_COMPONENT)'
+    displayName: ${{ format('{0} - script', parameters.component) }}
+
+  - script: |
+      # run test script if exists
+      if [ -f ./test.sh ]
+      then
+        chmod +x test.sh
+        ./test.sh
+      fi
+    workingDirectory: './$(PLNKCI_COMPONENT)'
+    displayName: ${{ format('{0} - test', parameters.component) }}
+
+  - task: PublishTestResults@2
+    displayName: ${{ format('{0} - publish results', parameters.component) }}
+    inputs:
+      testResultsFiles: '**/TEST-*.xml'
+      testRunTitle: $(PLNKCI_COMPONENT)
+
+  - powershell: |
+      ../_config/tools.ps1 Analyze-JUnit ./test_results
+    displayName: ${{ format('{0} - analyze', parameters.component) }}
+    workingDirectory: './$(PLNKCI_COMPONENT)'
+
+  - task: Docker@2
+    displayName: ${{ format('{0} - push dev image', parameters.component) }}
+    inputs:
+      command: push
+      containerRegistry: artifactory-docker-dev-local
+      repository: $(PLNKCI_IMAGE)
+      tags: $(PLNKCI_PACKAGE_VERSION)
+    condition: and(succeeded(), not(eq(variables['Build.SourceBranchName'], 'merge')))

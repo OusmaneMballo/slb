@@ -1,0 +1,4 @@
+{
+    "MSBuildVersion": "17",
+    "version": "{{release}}.0.0"
+}

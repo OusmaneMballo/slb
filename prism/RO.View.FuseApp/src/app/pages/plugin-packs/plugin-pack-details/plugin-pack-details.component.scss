@@ -1,0 +1,135 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.portal-title {
+  font-weight: bold;
+  font-size: var(--sdo-font-size-title);
+}
+
+
+.tag {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+
+.row {
+  display: flex;
+  flex-direction: row;
+}
+
+
+.router-content {
+  overflow: hidden;
+}
+
+
+.right-border {
+  border-right: var(--sdo-border);
+}
+
+.sdo-action-button {
+  padding-right: 2rem;
+  margin-right: 2rem;
+}
+
+sdo-icon {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.chevron-icon {
+  width: 1.2rem;
+  height: 1.2rem;
+}
+
+.margin-1 {
+  margin-left: 0.5rem;
+  margin-right: 0.5rem;
+}
+
+
+.main-content {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+  display: flex;
+  gap: 1rem;
+}
+
+.loader {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.column-left {
+  width: var(--sdo-nav-width-expanded);
+  background: var(--sdo-left-nav-background-color);
+}
+
+.column-right {
+  width: calc(100% - var(--sdo-nav-width-expanded));
+  height: 100%
+}
+
+
+ul {
+  display: block;
+  height: 100%;
+  list-style: none;
+  padding: 0;
+
+  li {
+    display: block;
+    height: 4rem;
+    font-size: 1.4rem;
+    font-family: var(--sdo-family-bold);
+    position: relative;
+
+    >a {
+      text-decoration: none;
+      color: var(--sdo-theme-foreground-text);
+      height: 100%;
+      padding-left: 1.6rem;
+    }
+
+    a:first-child {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-right: 0.8rem;
+
+      sdo-icon {
+        height: 1.6rem;
+        width: 1.6rem;
+
+        &[svgicon="time"] {
+          fill: var(--sdo-theme-grey-400);
+        }
+      }
+    }
+
+    a.active {
+      color: var(--sdo-primary-color);
+      background: var(--sdo-left-nav-selected-item-background-color);
+    }
+
+    a.active:before {
+      height: 100%;
+      width: 0.4rem;
+      background-color: var(--sdo-primary-color);
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+    }
+  }
+}

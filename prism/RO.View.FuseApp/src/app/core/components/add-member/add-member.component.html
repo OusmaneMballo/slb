@@ -1,0 +1,29 @@
+<div class="add-member-dialog">
+    <div matDraggable>
+        <h3 mat-dialog-title>{{data.title}}</h3>
+        <sdo-dialog-content>
+            <div class="content">
+                <sdo-autocomplete-field name="user" label="User" [layout]="'vertical'" [items]="this.fuseUsersStore.users()"
+                    [state]="'active'"
+                    [value]="" labelFieldName="displayName"
+                    [customItemTemplate]="customItem" (valueChange)="selectUser($event)"
+                    [loading]="this.fuseUsersStore.users()?.length < 1" [sdoRequired]="true">
+                </sdo-autocomplete-field>
+            </div>
+        </sdo-dialog-content>
+
+        <sdo-dialog-actions>
+            <sdo-button (click)="onCancel()">Cancel</sdo-button>
+            <sdo-button (click)="onSubmit()" [color]="'primary'"
+                [disabled]="(!selectedUser)">
+                Add
+            </sdo-button>
+        </sdo-dialog-actions>
+    </div>
+</div>
+
+<ng-template #customItem let-item="item">
+    <div *ngIf="item">
+        <span>{{item?.displayName}}</span>
+    </div>
+</ng-template>

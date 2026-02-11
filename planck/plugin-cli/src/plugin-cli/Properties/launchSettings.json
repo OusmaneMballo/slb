@@ -1,0 +1,28 @@
+{
+  "profiles": {
+    "plugin-cli": {
+      "commandName": "Project",
+      "commandLineArgs": ""
+    },
+    "cmd: update-check": {
+      "commandName": "Project",
+      "commandLineArgs": "update-check"
+    },
+    "cmd: new-plugin": {
+      "commandName": "Project",
+      "commandLineArgs": "new-plugin --name Toto --path c:\\repos\\samples\\toto-plugin"
+    },
+    "cmd: new-plugin rd": {
+      "commandName": "Project",
+      "commandLineArgs": "new-plugin --name Toto --path c:\\repos\\samples\\toto-plugin --rd rd_23_10"
+    },
+    "cmd: pack-plugin": {
+      "commandName": "Project",
+      "commandLineArgs": "pack C:\\Users\\OMballo\\Desktop\\myProjects\\foo-plugin-master-rd\\src\\Toto.Plugin\\bin\\Debug\\net6.0"
+    },
+    "cmd: rename-plugin": {
+      "commandName": "Project",
+      "commandLineArgs": "rename --path c:\\repos\\samples\\foo-plugin-master-rd --current-name toto --new-name titi"
+    }
+  }
+}

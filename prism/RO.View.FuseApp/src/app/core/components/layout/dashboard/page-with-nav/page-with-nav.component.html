@@ -1,0 +1,18 @@
+<div class="sdo-page-dashboard">
+    <div class="sdo-page-dashboard__body" [class.sdo-page-dashboard__body--nav-expanded]="isNavEmbedded">
+        <sdo-dashboard-left-nav [menuItems]="displayedMenuItems" [(layout)]="navLayout"
+            (menuItemsExpandChange)="onMenuItemsExpandChange($event)">
+        </sdo-dashboard-left-nav>
+        <div class="sdo-page-dashboard__main">
+            <!-- <div class="sdo-page-dashboard__page-head sdo-panel">
+                <sdo-dashboard-page-title [title]="pageTitle" [notice]="pageNotice"></sdo-dashboard-page-title>
+                <ng-content select="[commands]"></ng-content>
+            </div> -->
+            <div class="page-main-container">
+                <main class="sdo-page-dashboard__content">
+                    <ng-content select="[content]"></ng-content>
+                </main>
+            </div>
+        </div>
+    </div>
+</div>

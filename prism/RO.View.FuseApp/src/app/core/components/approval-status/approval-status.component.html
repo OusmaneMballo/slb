@@ -1,0 +1,71 @@
+<div *ngIf="entity !== undefined" class="stages">
+    <div class="indicators">
+        <div class="indicator">
+            <sdo-status-light-card class="status" [statusInfo]="getStatus('draft')">
+                <div details>
+                    <div *ngIf="!entity.submittedBy" class="details">
+                        Not submitted
+                    </div>
+                    <div *ngIf="entity.submittedBy" class="details">
+                        <span class="approver-name">{{ entity.submittedBy.displayName }}</span>
+                        <div class="date">
+                            <span>Submitted</span>
+                            <span>{{ entity.submittedDate | dateFormatPipe}}</span>
+                        </div>
+
+                    </div>
+                </div>
+            </sdo-status-light-card>
+        </div>
+        <div class="indicator" *ngIf="entity.submittedBy">
+            <div class="bar"></div>
+            <sdo-status-light-card class="status" [statusInfo]="getStatus('business')">
+                <div details>
+                    <div *ngIf="businessApprovals?.length <= 0" class="details">
+                        Not reviewed
+                    </div>
+                    <ng-container *ngIf="businessApprovals?.length > 0">
+                        <div *ngFor="let approval of businessApprovals" details class="details">
+                            <span class="approver-name">{{ approval.user.displayName }}</span>
+                            <div class="date">
+                                <span>{{getStatus('business').status| transformCase}}</span>
+                                <span>{{ approval.date | dateFormatPipe}}</span>
+                            </div>
+                            <span class="comment" [innerHTML]="approval.comment">
+                            </span>
+                        </div>
+                    </ng-container>
+                </div>
+            </sdo-status-light-card>
+        </div>
+
+        <div class="indicator" *ngIf="entity.submittedBy">
+            <div class="bar"></div>
+            <sdo-status-light-card class="status" [statusInfo]="getStatus('technical')">
+                <div details>
+                    <div *ngIf="technicalApprovals?.length <= 0" class="details">
+                        Not reviewed
+                    </div>
+                    <ng-container *ngIf="technicalApprovals?.length > 0">
+                        <div *ngFor="let approval of technicalApprovals" details class="details">
+                            <span class="approver-name">{{ approval.user.displayName }}</span>
+                            <div class="date">
+                                <span>{{getStatus('technical').status | transformCase}}</span>
+                                <span>{{ approval.date | dateFormatPipe}}</span>
+                            </div>
+                            <span class="comment" [innerHTML]="approval.comment">
+                            </span>
+                        </div>
+                    </ng-container>
+                </div>
+            </sdo-status-light-card>
+        </div>
+
+        <div *ngIf="entity.status === Status.Accepted || entity.status === Status.Rejected"
+            class="indicator">
+            <div class="bar"></div>
+            <sdo-status-light-card class="status" [statusInfo]="getStatus('state')">
+            </sdo-status-light-card>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,191 @@
+.release-body {
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  //padding: 1rem;
+  height: 100%;
+
+  sdo-sub-header {
+    margin-left: 1rem;
+    margin-top: 1rem;
+    margin-bottom: 1rem;
+  }
+
+  sdo-message {
+    margin: 1rem;
+    ;
+  }
+
+  .release-content {
+    display: grid;
+    min-height: 0;
+    grid-template-columns: 30rem 1fr;
+    //grid-template-rows: 1fr;
+    //flex: 1;
+    border-top: var(--sdo-border);
+    height: 100%;
+  }
+
+  .release-name {
+    font-weight: bolder;
+  }
+
+  .accordian-title {
+    font-weight: bolder;
+  }
+
+  .release-hint {
+    display: flex;
+    flex-direction: row;
+    font-size: smaller;
+    font-family: var(--sdo-font-family);
+    gap: 1rem;
+  }
+
+  .release-hint-item {
+    display: flex;
+    flex-direction: row;
+    gap: 0.5rem;
+    align-items: center;
+  }
+
+  .release-item-content {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+  }
+
+
+  sdo-icon,
+  img {
+    width: 3rem;
+    height: 3rem;
+  }
+
+  mat-cell {
+    height: 8rem !important;
+  }
+
+  .right-border {
+    border-right: var(--sdo-border);
+  }
+
+  .sdo-action-button {
+    padding-left: 1rem;
+    padding-right: 2rem;
+  }
+
+  .left-content {
+    //background: var(--sdo-left-nav-background-color);
+    border-right: var(--sdo-border);
+    display: flex;
+    flex-direction: column;
+
+  }
+
+  .right-content {
+    display: flex;
+    flex-direction: column;
+    padding: 1rem;
+  }
+
+  .row {
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+    align-items: center;
+  }
+
+  .space {
+    justify-content: space-between;
+  }
+
+  .gap {
+    gap: 1rem;
+  }
+
+  .margin {
+    margin-left: 1rem;
+  }
+
+  sdo-accordion {
+    display: block;
+    height: 100%;
+    list-style: none;
+    padding: 0;
+  }
+
+  sdo-status-light {
+    margin-left: 0.8rem
+  }
+
+  ::ng-deep .sdo-expansion-panel-body {
+    padding: 0 !important;
+    margin: 0 !important;
+    color: var(--sdo-title-text-color);
+  }
+
+  ::ng-deep .sdo-expansion-panel-spacing {
+    margin: 0;
+  }
+
+  .releases {
+    display: block;
+    height: 6rem;
+    font-size: 1.4rem;
+    font-family: var(--sdo-family-bold);
+    position: relative;
+
+
+    >button {
+      text-decoration: none;
+      color: var(--sdo-theme-foreground-text);
+      background-color: transparent;
+      height: 100%;
+      padding-left: 0.1rem;
+      border: none;
+      width: 100%;
+    }
+
+    button:first-child {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-right: 0.8rem;
+
+      sdo-icon {
+        height: 1.2rem;
+        width: 1.2rem;
+
+        &[svgicon="time"] {
+          fill: var(--sdo-theme-grey-400);
+        }
+      }
+    }
+
+    button.disabled {
+      pointer-events: none;
+      cursor: default;
+    }
+
+    button.hover {
+      cursor: pointer;
+    }
+
+    button.active {
+      background: var(--sdo-left-nav-selected-item-background-color);
+      border-style: none;
+    }
+
+    button.active:before {
+      height: 100%;
+      width: 0.4rem;
+      background-color: var(--sdo-active-color);
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+    }
+  }
+}

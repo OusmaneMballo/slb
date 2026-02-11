@@ -1,0 +1,19 @@
+@import '@sdo/web-components/theming';
+
+.header {
+  font-size: var(--sdo-font-size-header);
+  font-family: var(--sdo-font-family-bold);
+}
+
+.form-body {
+  padding: 3rem 0 3rem 0;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+
+  sdo-button {
+    margin-left: 1rem;
+  }
+}

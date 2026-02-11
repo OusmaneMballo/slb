@@ -1,0 +1,29 @@
+<form novalidate class="sdo-configuration-dropdown">
+  <mat-label class="sdo-configuration-dropdown__configuration-label"
+    >Template
+  </mat-label>
+  <mat-form-field class="sdo-configuration-dropdown__configuration-value">
+    <input
+      #autoCompleteInput
+      [formControl]="configurationTitle"
+      matInput
+      type="text"
+      placeholder="Configuration Name"
+      [matAutocomplete]="auto"
+      (ngModelChange)="resetFilteredConfiguration()"
+    />
+    <mat-autocomplete
+      class="sdo-configuration-dropdown__autocomplete"
+      #auto="matAutocomplete"
+      (optionSelected)="onOptionSelect($event)"
+    >
+      <mat-option
+        *ngFor="let config of localConfiguration"
+        [value]="config.title"
+        class="sdo-configuration-dropdown__autocomplete-option"
+      >
+        {{ config.title }}
+      </mat-option>
+    </mat-autocomplete>
+  </mat-form-field>
+</form>

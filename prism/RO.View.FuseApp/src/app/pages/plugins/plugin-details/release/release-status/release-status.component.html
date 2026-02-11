@@ -1,0 +1,79 @@
+<div class="stages" *ngIf="this.sbs.build()">
+    <div class="indicators">
+        <div class="indicator">
+            <sdo-status-light-card class="status" [statusInfo]="getStatus('draft')">
+                <div details>
+                    <div *ngIf="!sbs.build().submittedForReviewBy" class="details">
+                        Not submitted
+                    </div>
+
+                    <div *ngIf="sbs.build().submittedForReviewBy" class="details">
+                        <span class="approver-name">{{ sbs.build().submittedForReviewBy?.displayName }}</span>
+                        <div class="date">
+                            <span>Submitted</span>
+                            <span>{{ sbs.build().submittedForReviewDate | dateFormatPipe}}</span>
+                        </div>
+
+                    </div>
+                </div>
+            </sdo-status-light-card>
+        </div>
+        <div class="indicator" *ngIf="sbs.build().submittedForReviewBy">
+            <div class="bar"></div>
+            <sdo-status-light-card class="status" [statusInfo]="getStatus('qa')">
+                <div details>
+                    <div *ngIf="!qualityAssuranceApproval" class="details">
+                        Not validated
+                    </div>
+                    <div *ngIf="qualityAssuranceApproval" details class="details">
+                        <span class="approver-name">{{ qualityAssuranceApproval?.user.displayName }}</span>
+                        <div class="date">
+                            <span>{{getStatus('qa').status| transformCase}}</span>
+                            <span>{{ qualityAssuranceApproval?.date | dateFormatPipe }}</span>
+                        </div>
+                        <span class="comment" [innerHTML]="qualityAssuranceApproval?.comment">
+                        </span>
+                    </div>
+                </div>
+            </sdo-status-light-card>
+        </div>
+        <div class="indicator" *ngIf="sbs.build().submittedForReviewBy">
+            <div class="bar"></div>
+            <sdo-status-light-card class="status" [statusInfo]="getStatus('architect')">
+                <div details>
+                    <div *ngIf="!architectApproval" class="details">
+                        Not validated
+                    </div>
+                    <div *ngIf="architectApproval" details class="details">
+                        <span class="approver-name">{{ architectApproval?.user.displayName }}</span>
+                        <div class="date">
+                            <span>{{getStatus('architect').status| transformCase}}</span>
+                            <span>{{ architectApproval?.date | dateFormatPipe }}</span>
+                        </div>
+                        <span class="comment" [innerHTML]="architectApproval?.comment">
+                        </span>
+                    </div>
+                </div>
+            </sdo-status-light-card>
+        </div>
+        <div class="indicator" *ngIf="sbs.build().submittedForReviewBy">
+            <div class="bar"></div>
+            <sdo-status-light-card class="status" [statusInfo]="getStatus('store')">
+                <div details>
+                    <div *ngIf="!sbs.build().submittedToStoreBy" class="details">
+                        Not available in store
+                    </div>
+                    <div *ngIf="sbs.build().submittedToStoreBy" details class="details">
+                        <span class="approver-name">{{ sbs.build().submittedToStoreBy?.displayName }}</span>
+                        <div class="date">
+                            <span>{{getStatus('store').status| transformCase}}</span>
+                            <span>{{ sbs.build().submittedToStoreDate | dateFormatPipe }}</span>
+                        </div>
+                        <span class="comment" [innerHTML]="architectApproval?.comment">
+                        </span>
+                    </div>
+                </div>
+            </sdo-status-light-card>
+        </div>
+    </div>
+</div>

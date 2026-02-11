@@ -1,0 +1,33 @@
+<div
+  main-content
+  class="content-panel"
+  [class.no-items]="!(list$ | async)?.length"
+>
+  <ng-container>
+    <ng-container *ngIf="!(list$ | async)?.length">
+      <sdo-icon
+        class="data-source-no-device-icon"
+        svgIcon="no-device-configured"
+      >
+      </sdo-icon>
+    </ng-container>
+    <div *ngIf="(list$ | async)?.length" class="items">
+      <div
+        *ngFor="let tile of list$ | async"
+        class="item"
+        (click)="onSetupClick(tile)"
+      >
+        <sdo-card
+          [title]="tile.name"
+          [state]="getTileState(tile.state)"
+          icon="data-device"
+          [stateLabel]="getTileLabel(tile.state)"
+        >
+          <div>
+            <div class="label">{{ tile.ipAddress }}: {{ tile.portNumber }}</div>
+          </div>
+        </sdo-card>
+      </div>
+    </div>
+  </ng-container>
+</div>

@@ -1,0 +1,5 @@
+<div left class="search-container">
+  <sdo-icon class="search-icon" matPrefix svgIcon="search" [color]="'primary'"></sdo-icon>
+
+  <input matInput [placeholder]="placeholder" [(ngModel)]="text" (input)="onChange($event)" [disabled]="disabled" />
+</div>

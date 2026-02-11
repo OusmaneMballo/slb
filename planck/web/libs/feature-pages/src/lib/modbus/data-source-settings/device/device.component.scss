@@ -1,0 +1,61 @@
+@import "@sdo/web-components/theming";
+
+.device-container
+{
+    display: flex;
+    flex-direction: column;
+    width: 12rem;
+    background-color: var(--sdo-background-color);
+    justify-content: space-between;
+    border-radius: 8px;
+    border: .1rem solid var(--sdo-border-color);
+}
+
+.device-container > div {
+  text-align: center;
+}
+.device {
+    width: 15rem;
+    height: 10rem;
+    font-size: small;
+    padding: 0.5rem;
+    border: 0.10em solid var(--sdo-palette-grey-200);
+    background-color: var(--sdo-background-color);
+}
+.title {
+    font-size: var(--sdo-font-size-header2);
+    font-family: var(--sdo-font-family-bold);
+    margin-top: 0.5rem;
+    text-align: center;
+    overflow-wrap: break-word;
+}
+.state-box{
+    color: var(--sdo-text-color);
+    font-family: var(--sdo-font-family-bold);
+    height: 2rem;
+    border-bottom-left-radius: inherit;
+    border-bottom-right-radius: inherit;
+    border: .1rem solid var(--sdo-border-color);
+}
+.Draft {
+    background-color: var(--sdo-disabled-background-color);
+    color: var(--sdo-text-color);
+}
+
+.Ready{
+    background-color: var(--sdo-primary-color);
+    color: var(--sdo-success-contrast-color);
+
+}
+
+.Running{
+    background-color: var(--sdo-success-color);
+    color: var(--sdo-success-contrast-color);
+
+}
+
+.Error{
+    background-color: var(--sdo-palette-danger-darker);
+    color: var(--sdo-success-contrast-color);
+}
+

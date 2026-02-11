@@ -1,0 +1,240 @@
+trigger:
+  batch: true
+  branches:
+    include:
+    - master
+  tags:
+    include:
+    - release-*
+
+
+parameters:
+- name: CDPkgVersion
+  displayName: CD Package Version
+  type: string
+  default: stable
+  values:
+  - stable
+  - latest
+
+variables: 
+  CDPkgSelection: ${{parameters.CDPkgVersion}}
+  Branch: $(Build.SourceBranchName)
+
+pool:
+  name: Prism-CI
+
+stages:
+- stage: CodeChange
+  displayName: Code Change
+  variables:
+    CDPkgVersion: $(CDPkgSelection)
+  jobs:
+  - job: CodeChange
+    displayName: CodeChange
+    steps:
+    - checkout: none
+    - task: PowerShell@2
+      name: ProcessParameters
+      displayName: Process Parameters
+      inputs:
+        targetType: 'inline'
+        script: |
+          $undefinedPkgVersion = "(Not Packaged)"
+          Write-Host "##vso[build.updatebuildnumber]$undefinedPkgVersion"
+          $CDPkgVersion='$(CDPkgVersion)'
+          Write-Host "BuildParameter:[CDPkgVersion:$CDPkgVersion]"      
+          $CDPkgName = "Slb.Prism.CD.Pipeline"
+          write-host "env:CDVERSION "${env:CDVERSION}
+          if ( ${env:CDVERSION} ){
+            $nuGetRetrieveFeed = "https://artifactory.drillops.slb.com:8443/artifactory/api/nuget/nuget-it-local/"  #Post-Int
+            write-host "version "${env:CDVERSION}
+            $version=${env:CDVERSION}
+            $defaultPipelineConfig = "default.latest.json"
+          }elseif($CDPkgVersion -ieq "stable"){
+            $nuGetRetrieveFeed = "https://artifactory.drillops.slb.com:8443/artifactory/api/nuget/nuget-prd-local/" # Prd
+            $nameVersion = C:\Pipeline\Tools\nuget.exe list $CDPkgName -s $nuGetRetrieveFeed
+            $version=$nameVersion.Split(' ')[1]
+            $defaultPipelineConfig = "default.stable.json"
+          }elseif($CDPkgVersion -ieq "latest"){
+            $nuGetRetrieveFeed = "https://artifactory.drillops.slb.com:8443/artifactory/api/nuget/nuget-it-local/" #Post-Int
+            $nameVersion = C:\Pipeline\Tools\nuget.exe list $CDPkgName -s $nuGetRetrieveFeed
+            $version=$nameVersion.Split(' ')[1]
+            $defaultPipelineConfig = "default.latest.json"
+          }else {
+            $version=$CDPkgVersion
+          }
+          
+          Write-Host "Using CD package version:" $version 
+          
+          Write-Host "##vso[task.setvariable variable=CDPkgVersion;isOutput=true]$version"
+          Write-Host "##vso[task.setvariable variable=defaultPipelineConfig;isOutput=true]$defaultPipelineConfig"
+          $summaryFileName = "$(Build.Repository.LocalPath)\summary-cdpkgselection.md"
+          $cdPackageSelectionLine = "## $CDPkgVersion"
+          $cdPackageSelectionLine | Out-File $summaryFileName -Encoding utf8
+          Write-Host "##vso[task.addattachment type=Distributedtask.Core.Summary;name=CD Package Selection;]$summaryFileName"
+    
+    - task: PowerShell@2
+      displayName: Run go codechange Script
+      inputs:
+        filePath: 'c:/pipeline/go.ps1'
+        arguments: '-task CodeChange -env ci -taskArgs @{''Repos''=''$(Build.Repository.Name)'';''pipelineNumber''= $(Build.BuildId)}'
+  
+      
+- stage: PKG
+  dependsOn: CodeChange
+  displayName: Package
+  variables: 
+    CDPkgVersion: $[stageDependencies.CodeChange.CodeChange.outputs['ProcessParameters.CDPkgVersion']]
+    defaultPipelineConfig: $[stageDependencies.CodeChange.CodeChange.outputs['ProcessParameters.defaultPipelineConfig']]
+
+  jobs:
+  - job: UT
+    displayName: Unit Tests
+    steps:
+    - checkout: none
+    - task: PowerShell@2
+      name: gout
+      displayName: Run go ut Script
+      inputs:
+        filePath: 'c:/pipeline/go.ps1'
+        arguments: '-task ut -env ci -taskArgs @{''Repos''=''$(Build.Repository.Name)'';''pipelineNumber''= $(Build.BuildId)}'
+    - task: PublishTestResults@2
+      displayName: Publish UT results
+      inputs:
+        testResultsFormat: 'VSTest'
+        testResultsFiles: '**/ut/**/*.trx'
+        failTaskOnFailedTests: true
+      condition: succeededOrFailed()
+
+  - job: CodeScan
+    displayName: Code Scan
+    steps:
+    - checkout: none
+    - task: PowerShell@2
+      name: gocodescan
+      displayName: Run go codescan Script
+      inputs:
+        filePath: 'c:/pipeline/go.ps1'
+        arguments: '-task codescan -env ci -taskArgs @{''Repos''=''$(Build.Repository.Name)'';''pipelineNumber''= $(Build.BuildId)}'
+
+  - job: PKG
+    displayName: Package
+    steps:
+    - checkout: none
+    - task: PowerShell@2
+      name: gopkg
+      displayName: Run go pkg Script
+      inputs:
+        filePath: 'c:/pipeline/go.ps1'
+        arguments: '-task pkg -env ci -taskArgs @{''Repos''=''$(Build.Repository.Name)'';''pipelineNumber''= $(Build.BuildId)}'
+    - task: PowerShell@2
+      displayName: Display Package Version Information
+      inputs:
+        targetType: 'inline'
+        script: |
+          Write-Host "##vso[build.updatebuildnumber]$(gopkg.PkgVersion)"
+          $summaryFileName = "$(Build.Repository.LocalPath)\_w\summary-pkgversion.md"
+          Write-Host $(gopkg.PkgVersion)
+          $version = "$(gopkg.PkgVersion)"
+          $packageVersionLine = "## $version"
+          $packageVersionLine | Out-File $summaryFileName -Encoding utf8
+          Write-Host "##vso[task.addattachment type=Distributedtask.Core.Summary;name=Package Version;]$summaryFileName"
+
+- stage: QC
+  dependsOn:
+  - CodeChange
+  - PKG
+  displayName: Quality Check
+  variables: 
+    CDPkgVersion: $[stageDependencies.CodeChange.CodeChange.outputs['ProcessParameters.CDPkgVersion']]
+    defaultPipelineConfig: $[stageDependencies.CodeChange.CodeChange.outputs['ProcessParameters.defaultPipelineConfig']]
+    MaxMethodComplexity: $[stageDependencies.PKG.CodeScan.outputs['gocodescan.MaxMethodComplexity']]
+  jobs:
+  - job: QC
+    displayName: Quality Check
+    steps:
+    - checkout: none
+    - task: PowerShell@2
+      name: goqc
+      displayName: Run go qc Script
+      inputs:
+        filePath: 'c:/pipeline/go.ps1'
+        arguments: '-task qc -env ci -taskArgs @{''Repos''=''$(Build.Repository.Name)'';''pipelineNumber''= $(Build.BuildId)}'
+    
+    - task: PowerShell@2
+      displayName: Display Code Metrics
+      condition: succeededOrFailed()
+      inputs:
+        targetType: 'inline'
+        script: |
+          $codeMetricsPath ="$(Build.Repository.LocalPath)\_w\summary-codemetrics.md"
+          if (Test-Path $codeMetricsPath ){
+            Write-Host "##vso[task.addattachment type=Distributedtask.Core.Summary;name=Code Metrics;]$codeMetricsPath"
+          }
+- stage: Image
+  displayName: Publish Docker Image
+  pool: 
+    name: Prism-Ubuntu1604
+  dependsOn: 
+  - CodeChange
+  - PKG
+  - QC
+  variables: 
+    CDPkgVersion: $[stageDependencies.CodeChange.CodeChange.outputs['ProcessParameters.CDPkgVersion']]
+    defaultPipelineConfig: $[stageDependencies.CodeChange.CodeChange.outputs['ProcessParameters.defaultPipelineConfig']]
+    NuGetPackageVersion:  $[stageDependencies.PKG.PKG.outputs['gopkg.PkgVersion']]
+  jobs:
+  - job: Image
+    variables: 
+      PipelineNumber: $(Build.BuildId)
+    steps:
+    - checkout: none
+    - task: PowerShell@2
+      name: go_linuximage
+      displayName: go_linux image
+      inputs:
+        filePath: '/opt/pipeline/go_linux.ps1'
+        arguments: '-task image -env ci -taskArgs @{''Repos''=''$(Build.Repository.Name)'';''pipelineNumber''= $(Build.BuildId)}'
+
+- stage: IT
+  displayName: Integration Test
+  dependsOn: 
+  - CodeChange
+  - PKG
+  - QC
+  - IMAGE
+  variables: 
+    CDPkgVersion: $[stageDependencies.CodeChange.CodeChange.outputs['ProcessParameters.CDPkgVersion']]
+    defaultPipelineConfig: $[stageDependencies.CodeChange.CodeChange.outputs['ProcessParameters.defaultPipelineConfig']]
+    NuGetPackageVersion:  $[stageDependencies.PKG.PKG.outputs['gopkg.PkgVersion']]
+  jobs:
+  - job: IT
+    steps:
+    - checkout: none
+    - task: PowerShell@2
+      name: goit
+      displayName: Run go it Script
+      inputs:
+        filePath: 'c:/pipeline/go.ps1'
+        arguments: '-task it -env ci -taskArgs @{''Repos''=''$(Build.Repository.Name)'';''pipelineNumber''= $(Build.BuildId)}'
+
+- stage: FIT
+  displayName: Full Integration Test
+  dependsOn: 
+  - CodeChange
+  - PKG
+  - IT
+  jobs:
+  - job: FIT
+    variables: 
+      CDPkgVersion: $[stageDependencies.CodeChange.CodeChange.outputs['ProcessParameters.CDPkgVersion']]
+      NuGetPackageVersion:  $[stageDependencies.PKG.PKG.outputs['gopkg.PkgVersion']]
+    steps:
+    - checkout: none
+    - task: PowerShell@2
+      name: gofit
+      displayName: go fit
+      inputs:
+        filePath: 'c:/pipeline/go.ps1'
+        arguments: '-task fit -env ci -taskArgs @{''Repos''=''$(Build.Repository.Name)'';''pipelineNumber''= $(Build.BuildId)}'

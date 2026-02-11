@@ -1,0 +1,32 @@
+trigger:
+  batch: true
+  branches:
+    include:
+    - master
+  tags:
+    include:
+    - release-*
+
+
+resources:
+  repositories:
+    - repository: rcis-devops-template
+      type: git
+      name: Prism/rcis-devops-template
+
+parameters:
+  - name: CDPkgVersion
+    displayName: CD Package Version
+    type: string
+    default: stable
+    values:
+      - stable
+      - latest
+
+pool:
+  name: Prism-CI
+
+extends:
+  template: tpl-InternalImageDotNetCloud.yml@rcis-devops-template
+  parameters:
+    CDPkgVersion: ${{ parameters.CDPkgVersion }}

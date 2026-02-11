@@ -1,0 +1,68 @@
+
+$sdo-global-nav-height: 6rem;
+
+
+
+.sdo-page-dashboard {
+    display: grid;
+    overflow: hidden;
+    grid-template-rows: 1fr;
+    height: 100%;
+    width: 100%;
+    color: var(--sdo-text-color);
+    background-color: var(--sdo-secondary-background-color);
+
+}
+
+sdo-dashboard-left-nav {
+    border: var(--sdo-border) !important;
+}
+
+.sdo-page-dashboard__body {
+    display: grid;
+    min-height: 0;
+    grid-template-columns: var(--sdo-nav-width) 1fr;
+}
+
+.sdo-page-dashboard__body--nav-expanded {
+    grid-template-columns: var(--sdo-nav-width-expanded) 1fr;
+}
+
+.sdo-page-dashboard__main {
+    display: grid;
+    grid-template-rows: 1fr;
+    //grid-template-rows: var(--sdo-app-bar-height) 1fr;
+    overflow: hidden;
+}
+
+.sdo-page-dashboard__page-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: var(--sdo-app-bar-height);
+    background-color: var(--sdo-background-color);
+    border-bottom: var(--sdo-border);
+}
+
+.page-main-container {
+    overflow: hidden;
+    display: flex;
+    flex-direction: row;
+}
+
+.sdo-page-dashboard__content {
+    flex: 1 1 auto;
+    position: relative;
+    overflow: auto;
+    padding: 0 0 0 var(--sdo-default-element-margin);
+}
+
+// this class is added to support no chrome and removes the left margin when in no chrome mode. When we drop no-chrome
+// this style can be removed.
+.sdo-page-dashboard__content.no-chrome {
+    margin-left: 0 !important;
+}
+
+.sdo-page-dashboard__drawer {
+    overflow: hidden;
+}

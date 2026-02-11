@@ -1,0 +1,14 @@
+<div class="manager-body">
+  <div class="sdo-panel">
+    <sdo-table
+      [data]="configurations$ | async"
+      [columns]="columns"
+      [config]="config"
+      (selectionChange)="onChangeSelection($event)"
+    >
+    </sdo-table>
+  </div>
+  <sdo-configuration-import
+    (importConfigurations)="onImport($event)"
+  ></sdo-configuration-import>
+</div>

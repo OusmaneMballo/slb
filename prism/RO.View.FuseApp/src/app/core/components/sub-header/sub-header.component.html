@@ -1,0 +1,15 @@
+<div class="sub-header sdo-bg-l2">
+  <div class="row space">
+    <div class="row">
+      <div class="title">{{title}}</div>
+      <div class="status">
+        <span *ngIf="statusInfo" class="separator">&nbsp;</span><sdo-status-light *ngIf="statusInfo"
+          [statusInfo]="statusInfo"></sdo-status-light>
+        <sdo-async-loader *ngIf="loading" loaderSize="small"></sdo-async-loader>
+      </div>
+    </div>
+    <ng-content select=[toolbar]></ng-content>
+  </div>
+
+  <div *ngIf="subTitle!==''" class="caption">{{subTitle}}</div>
+</div>

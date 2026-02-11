@@ -1,0 +1,46 @@
+
+mat-form-field {
+  margin: 0 0 0 0;
+}
+
+.main-content {
+  overflow: hidden;
+  border-bottom: 0.1rem var(--sdo-theme-grey-300) solid;
+  padding-bottom: 1rem;
+  margin-bottom: 1rem;
+}
+
+
+.row {
+  display: flex;
+  flex-direction: row;
+  gap: 1rem;
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+
+
+textarea {
+  resize: none;
+  height: 8rem;
+}
+
+.characters-counter {
+  font-size: 1.2rem;
+  color: var(--sdo-hint-text-color);
+}
+
+.character-parent {
+  display: flex;
+  justify-content: space-between;
+}
+
+.action-buttons {
+  display: flex;
+  gap: 1rem;
+}

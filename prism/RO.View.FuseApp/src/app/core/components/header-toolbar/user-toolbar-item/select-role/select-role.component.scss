@@ -1,0 +1,17 @@
+
+:host {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    margin: 2rem 0 var(--sdo-structure-element-margin);
+
+    .title-label {
+        line-height: 2rem;
+        font-family: var(--sdo-font-family-bold);
+    }
+
+    sdo-dropdown-field {
+        margin-bottom: 1rem;
+        width: 20rem;
+    }
+}

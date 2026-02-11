@@ -1,0 +1,8 @@
+serviceName: Slb.Planck.Demo.Template.Component
+MSBuildVersion: 15.0
+#ProjectType: WebApp ## DELETE THIS LINE IF NOT A WEB APP
+#WebAppSiteName: WebSomething ## DELETE THIS LINE IF NOT A WEB APP
+#RootFolderOnDisk: SLB\Planck\FrontEnds ## DELETE THIS LINE IF NOT A WEB APP
+#ApiHubNugetPackage: Slb.Planck.Demo.Common.Messages # DELETE THIS LINE IF NOT USING MESSAGE LIBRARY WITH APIHUB
+#ServicePackage: Overwrites the derived Choco package name.
+#ListOfServicePackages: If your project produces 2 or more service packages, comma-delimited list goes here with no spaces

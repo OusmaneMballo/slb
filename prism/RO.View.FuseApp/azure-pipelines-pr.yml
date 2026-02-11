@@ -1,0 +1,10 @@
+trigger: none
+
+resources:
+  repositories:
+    - repository: rcis-devops-template
+      type: git
+      name: Prism/rcis-devops-template
+
+extends:
+  template: tpl-web-pr.yml@rcis-devops-template

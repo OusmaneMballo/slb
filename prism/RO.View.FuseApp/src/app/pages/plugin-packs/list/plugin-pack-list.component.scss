@@ -1,0 +1,126 @@
+$input-background-color: var(--sdo-background-color);
+$input-color: var(--sdo-filled-text-color);
+$input-disable-color: var(--sdo-disabled-text-color);
+$placeholder-color: var(--sdo-placeholder-text-color);
+$icon-size: var(--sdo-icon-size-xs);
+
+:host {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+
+.sdo-plugin-upload__file-upload-hidden {
+  display: none;
+}
+
+.align-center {
+  text-align: center;
+}
+
+.cdk-column-fav {
+  flex: 0 0 6%;
+}
+
+.cdk-column-delete {
+  flex: 0 0 5%;
+
+  sdo-icon {
+    width: 1.6rem;
+    height: 1.6rem;
+  }
+}
+
+.cdk-column-edit {
+  flex: 0 0 5%;
+
+  sdo-icon {
+    width: 1.6rem;
+    height: 1.6rem;
+  }
+}
+
+sdo-page-with-action-bar {
+  margin-right: 0;
+  margin-bottom: 0;
+}
+
+
+.sdo-action-button {
+  margin-left: 1.4rem;
+  padding-right: 1rem;
+}
+
+sdo-icon {
+  width: 2rem;
+  height: 2rem;
+}
+
+
+
+.search-container {
+  align-items: center;
+  display: flex;
+  flex: 1;
+  flex-grow: 1;
+  width: 50rem;
+
+  padding-left: var(--sdo-default-element-margin);
+
+  input {
+    height: 100%;
+    margin-top: 0;
+  }
+
+  input {
+    border: 0;
+    background-color: $input-background-color;
+    color: $input-color;
+    display: inline-block;
+    flex: 1;
+    font-size: var(--sdo-font-size);
+    max-width: none;
+    padding: 0.25rem 0.5rem;
+    width: auto;
+
+    &::placeholder {
+      color: $placeholder-color;
+      font-size: 1.6rem;
+    }
+
+  }
+
+  .search-icon {
+    color: $placeholder-color;
+    display: inline-block;
+    width: $icon-size;
+  }
+
+}
+
+.label {
+  margin-right: 1rem;
+  font-family: var(--sdo-font-family-bold);
+}
+
+.plugins-search {
+  min-width: 60rem;
+  width: 100%;
+
+  &__icon-close {
+    color: var(--sdo-theme-grey-400);
+  }
+
+  &__icon-search {
+    margin-left: -0.5rem;
+  }
+
+
+  &__icon-search,
+  &__icon-close {
+    width: 1.6rem;
+    height: 1.6rem;
+    line-height: 1.6rem;
+  }
+}

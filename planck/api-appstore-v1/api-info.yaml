@@ -1,0 +1,14 @@
+apiVersion: backstage.io/v1alpha1
+kind: API
+metadata:
+  tags:
+    $yaml: ../_idp/common_metadata.yaml
+  name: appstore
+  title: AppStore API
+spec:
+  type: openapi
+  lifecycle: production
+  owner: group:default/drillops-rig-engineering
+  system: drillops-rig
+  definition:
+    $text: ./src/openapi/AppStore.v1.json

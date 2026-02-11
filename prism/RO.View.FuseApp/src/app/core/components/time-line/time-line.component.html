@@ -1,0 +1,13 @@
+<div class="chartContainer" *ngIf="!ppss.loading() && ppss.stackDataset().length > 0">
+  <div class="legendContainer">
+    <div *ngFor="let platform of ppss.platforms()" class="legendItem"><sdo-icon [svgIcon]="'downlink-no-devices'"
+        [ngClass]="platform"></sdo-icon><span>{{platform}}</span></div>
+  </div>
+  <div class="chart">
+    <canvas baseChart [data]="barChartData()" [options]="barChartOptions()" [type]="'bar'"></canvas>
+  </div>
+</div>
+
+
+<sdo-message *ngIf="!ppss.loading() && ppss.stackDataset().length <=0" type="info"
+  message="No plugins available in the store yet. Releases compatibility will be displayed here once a plugin is available in store"></sdo-message>

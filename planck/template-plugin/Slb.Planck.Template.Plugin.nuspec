@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2012/06/nuspec.xsd">
+  <metadata>
+    <id>$templateID$</id>
+    <version>$version$</version>
+    <description>Visual Studio template for SLB Planck plugin.</description>
+    <authors>SLB</authors>
+    <packageTypes>
+      <packageType name="Template" />
+    </packageTypes>
+  </metadata>
+  <files>
+    <file src="Content\**\*.*" exclude="Content\**\bin\**\*.*;Content\**\obj\**\*.*;Content\**\.vs\**\*.*;Content\**\node_modules\**\*.*;Content\**\.angular\**\*.*;Content\**\web\dist\**\*.*;" target="Content" />
+  </files>  
+</package>

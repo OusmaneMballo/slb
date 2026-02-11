@@ -1,0 +1,11 @@
+{
+    "ProjectType": "aspnetcoreapp",
+    "choco": "standard",
+    "MSBuildVersion": "17",
+    "nugetPackages": [
+                          "AppStore.V1.csproj",
+                          "AppStore.Client.csproj"
+                      ],
+    "apiVersion": "1",
+    "version": "{{release}}.{{apiVersion}}.14"
+}

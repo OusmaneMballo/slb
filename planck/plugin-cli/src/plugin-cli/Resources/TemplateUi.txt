@@ -1,0 +1,20 @@
+﻿"ui": {
+    "home": "/ui",
+    "modules": [
+      {
+        "name": "slb-pluginname",
+        "target": "setup/pluginname",
+        "entry": "pluginname/remoteEntry.mjs",
+        "type": "feature",
+        "parts": {
+          "pluginname": {
+            "path": "pluginname",
+            "name": "PluginName",
+            "icon": "quick-action",
+            "featureId": "page:pluginname",
+            "displayOrder": 30
+          }
+        }
+      }
+    ]
+  }

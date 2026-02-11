@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "dgSpecHash": "uXuX/0VUfr1w8AW4pza0ax3D6caM8UxJitAjDfIbrwYP9Pdgi3rWgAYrWo8+Ej8pdESt7Zu+LBrirQcFhMG3QA==",
+  "success": true,
+  "projectFilePath": "C:\\Users\\OMballo\\source\\planck\\_docs\\scripts\\mkdocs-builder\\src\\mkdocs-builder.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\OMballo\\.nuget\\packages\\yamldotnet\\13.2.0\\yamldotnet.13.2.0.nupkg.sha512"
+  ],
+  "logs": []
+}

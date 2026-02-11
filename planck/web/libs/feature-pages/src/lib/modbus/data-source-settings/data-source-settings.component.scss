@@ -1,0 +1,134 @@
+@use "sass:math";
+
+@import "@sdo/web-components/theming";
+
+.sdo-panel{
+  padding-right: 0 !important;
+}
+.action-item {
+  display: flex;
+  padding-left: 1.2rem;
+}
+
+.action-items {
+  display: flex;
+  justify-content: space-between;
+}
+
+.main-content {
+  display: flex;
+  justify-content: space-between;
+}
+
+.equipment-container {
+  // padding-right: 10px;
+  width: 45%;
+}
+
+.equipments {
+  border-left: 0.25em solid var(--sdo-palette-grey-200);
+  margin-left: 6rem;
+  line-height: 1.2;
+  width: 85%;
+}
+
+
+.component {
+  position: relative;
+  bottom: -2.25em;
+  display: flex;
+  flex-direction: row;
+  margin-bottom: 10px;
+}
+
+.component:before {
+  content: "";
+  position: relative;
+  max-width: 6rem;
+  min-width: 6rem;
+  border-top: 0.25em solid var(--sdo-palette-grey-200);
+  bottom: -2.25em;
+}
+
+.device:before {
+  left: -2.25em;
+  top: .5em;
+}
+
+.device-container
+{
+  display: flex;
+  flex-direction: column;
+}
+
+.device-container > div {
+  text-align: center;
+}
+
+.device {
+  width: 15rem;
+  height: 10rem;
+  font-size: small;
+  padding: 0.5rem;
+  border: 0.10em solid var(--sdo-palette-grey-200);
+  background-color: var(--sdo-background-color);
+}
+.title {
+  font-size: large;
+  font-family: inherit;
+  margin-top: 0.5rem;
+  margin-bottom: 2rem;
+}
+.state-box{
+  width: 15rem;
+  height: 2rem;
+  background-color: var(--sdo-primary-color);
+  font-size: small;
+  color: white;
+}
+
+sdo-equipment {
+  width: 100%;
+}
+
+.add-component {
+  height: 4.7rem;
+  align-content: center;
+  margin-left: 1.1rem;
+}
+
+.channel-list {
+  flex: 1;
+  height: 75vh;
+}
+
+.save-btn {
+  width: 3rem;
+  height: 2rem;
+  cursor: pointer;
+}
+
+.sdo-system-settings__toggle-group.mat-button-toggle-group {
+  line-height: 3;
+  border: 0;
+
+  .mat-button-toggle {
+      border-width: 0;
+      background: transparent;
+      text-transform: capitalize;
+      min-width: unset;
+
+      .mat-icon{
+          margin-right: 0.5rem;
+      }
+  }
+
+  .mat-button-toggle-checked {
+      color: var(--sdo-primary-color);
+      border-bottom: 0.2rem solid var(--sdo-primary-color);
+  }
+
+  mat-button-toggle .mat-button-toggle-focus-overlay {
+      border: 0;
+  }
+}

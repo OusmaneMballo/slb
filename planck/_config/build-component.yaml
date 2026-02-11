@@ -1,0 +1,126 @@
+parameters:
+- name: component
+  type: string
+  default: -skip-
+- name: configuration
+  type: string
+  default: release
+- name: unittest
+  type: boolean
+  default: true
+- name: maxcpu
+  type: number
+  default: 4
+- name: allowSonarQubeAnalysis
+  type: boolean
+  default: true
+- name: testArguments
+  type: string
+  default: /Platform:x64
+- name: skipWhiteSource
+  type: boolean
+  default: false
+
+steps:
+- task: PowerShell@1
+  displayName: ${{ parameters.component }}
+  env:
+    P_COMPONENT: ${{ parameters.component }}
+    P_CONFIGURATION: ${{ parameters.configuration }}
+    P_MAXCPU: ${{ parameters.maxcpu }}
+    P_SONARQUBE: ${{ parameters.allowSonarQubeAnalysis }}
+    P_TESTARGS: ${{ parameters.testArguments }}
+  inputs:
+    scriptName: '_config/tools.ps1'
+    arguments: Setup-Env
+  condition: and(succeeded(), contains(variables['TouchedFenced'], '|${{ parameters.component }}|'))
+
+- task: PowerShell@1
+  displayName: ${{ format('{0} - update assembly info', parameters.component) }}
+  inputs:
+    scriptName: '_config/tools.ps1'
+    arguments: 'Update-AssemblyInfo $(PLNKCI_COMPONENT)'
+  condition: and(succeeded(), contains(variables['TouchedFenced'], '|${{ parameters.component }}|'))
+
+- task: SonarQubePrepare@6
+  displayName: ${{ format('{0} - prepare analysis on SonarQube', parameters.component) }}
+  inputs:
+    SonarQube: 'slb-slm-sonarqube-server'
+    projectKey: 'DrillOps.Rig.${{ parameters.component }}'
+    projectName: 'DrillOps.Rig.${{ parameters.component }}'
+    extraProperties: |
+     sonar.projectBaseDir=$(System.DefaultWorkingDirectory)\$(PLNKCI_COMPONENT)
+     sonar.verbose=true
+     sonar.exclusions='**/*.xml,**/*.XML,**/*.json,test/**/*, **/node_modules/** ,**/dist/**/*,**/deploy/**/*,**/jest.*'
+     sonar.coverage.exclusions="**/*.spec.ts"
+     sonar.javascript.lcov.reportPaths= "$(System.DefaultWorkingDirectory)/$(PLNKCI_COMPONENT)/${{ parameters.pkgjsonPath }}/coverage/lcov.info"
+    #  sonar.log.level=TRACE
+  condition: and(succeeded(), contains(variables['TouchedFenced'], '|${{ parameters.component }}|'), ${{ parameters.allowSonarQubeAnalysis }})
+  continueOnError: true
+
+- task: BatchScript@1
+  displayName: ${{ format('{0} - build', parameters.component) }}
+  env:
+    CERT_SIGN_AZ_KV_SECRET: $(CERT_SIGN_AZ_KV_SECRET)
+    SNYK_AUTH: $(SNYK_AUTH)
+  inputs:
+    filename: './_config/scripts/build.bat'
+    arguments: '$(PLNKCI_COMPONENT) $(PLNKCI_CONFIGURATION) $(PLNKCI_MAXCPU)'
+    workingFolder: .
+  condition: and(succeeded(), contains(variables['TouchedFenced'], '|${{ parameters.component }}|'))
+
+- task: SonarQubeAnalyze@6
+  displayName: ${{ format('{0} - run code analysis', parameters.component) }}
+  condition: and(succeeded(), contains(variables['TouchedFenced'], '|${{ parameters.component }}|'), ${{ parameters.allowSonarQubeAnalysis }})
+  continueOnError: true
+
+- task: CopyFiles@2
+  displayName: ${{ format('{0} - artifacts', parameters.component) }}
+  inputs:
+    SourceFolder: '$(PLNKCI_COMPONENT)/deploy'
+    Contents: |
+      **.nupkg
+      **.msi
+    TargetFolder: '_artifacts/packages/$(PLNKCI_COMPONENT)'
+  condition: and(succeeded(), contains(variables['TouchedFenced'], '|${{ parameters.component }}|'))
+
+- ${{ if eq(parameters.unittest, 'true') }}:
+  - task: PublishTestResults@1
+    displayName: ${{ format('{0} - test results', parameters.component) }}
+    inputs:
+      testRunner: VSTest
+      testResultsFiles: '$(PLNKCI_COMPONENT)/**/TestResults/*.trx'
+      mergeTestResults: true
+      testRunTitle: '$(PLNKCI_COMPONENT)'
+    condition: and(succeeded(), contains(variables['TouchedFenced'], '|${{ parameters.component }}|'))
+
+  - task: BatchScript@1
+    displayName: ${{ format('{0} - analyze', parameters.component) }}
+    inputs:
+      filename: '_config/tools.bat'
+      arguments: 'Analyze $(PLNKCI_COMPONENT)/TestResults'
+      workingFolder: .
+    condition: and(succeeded(), contains(variables['TouchedFenced'], '|${{ parameters.component }}|'))
+
+  - task: PowerShell@1
+    displayName: ${{ format('{0} - cleanup', parameters.component) }}
+    inputs:
+      scriptType: inlineScript
+      workingFolder: '$(PLNKCI_COMPONENT)'
+      inlineScript: |
+        # check if any test files survived
+        Get-ChildItem .
+        if (Test-Path ./TestResults) {
+          Get-ChildItem -Recurse ./TestResults
+          del -Recurse ./TestResults
+        }
+    condition: and(succeeded(), contains(variables['TouchedFenced'], '|${{ parameters.component }}|'))
+
+- powershell: |
+    nuget locals global-packages -clear
+    & '$(JAVA_HOME)\bin\java.exe' -server -Xmx8g -jar $(Agent.ToolsDirectory)\wss-unified-agent.jar -c _config/wss-unified-agent.config -d $(PLNKCI_COMPONENT) -project $(PLNKCI_COMPONENT)
+  displayName: ${{ format('{0} - WhiteSource', parameters.component) }}
+  errorActionPreference: silentlyContinue
+  ignoreLASTEXITCODE: true
+  condition: and(succeeded(), contains(variables['TouchedFenced'], '|${{ parameters.component }}|'), eq(variables['Build.SourceBranchName'], 'master'), not(${{ parameters.skipWhiteSource }}))
+  

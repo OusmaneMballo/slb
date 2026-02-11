@@ -1,0 +1,124 @@
+﻿{
+    "$schema": "http://json.schemastore.org/template",
+    "author": "SLB",
+    "classifications": [
+        "Plugin",
+        "Backend",
+        "Solution"
+    ],
+    "defaultName": "PlanckPlugin",
+    "guids": [
+        "0E62310C-D76A-4681-9926-B1BFFDC379FC",
+        "032123E7-E4E0-4B17-9564-ECA4B57F30B7"
+    ],
+    "identity": "Slb.Planck.Template.Plugin",
+    "name": "Planck Plugin",
+    "preferNameDirectory": true,
+    "primaryOutputs": [
+        {
+            "path": "Slb.Planck.PluginName.Plugin.sln"
+        }
+    ],
+    "shortName": "planck-plugin",
+    "sourceName": "PluginName",
+    "sources": [
+        {
+            "rename": { "gitignore.txt": ".gitignore" },
+            "modifiers": [
+                {
+                    "condition": "(!includeFE)",
+                    "exclude": [
+                        "web/**/*"
+                    ]
+                },
+                {
+                    "condition": "(includeFE)",
+                    "exclude": [
+                        "web/node_modules/*"
+                    ]
+                },
+                {
+                    "condition": "(!includeDB)",
+                    "exclude": [
+                        "src/PluginName.Repository/**",
+                        "src/PluginName.Plugin/Messages/CreateItemRequest.cs",
+                        "src/PluginName.Plugin/Messages/CreateItemResponse.cs",
+                        "src/PluginName.Plugin/Messages/DeleteTaskItemRequest.cs",
+                        "src/PluginName.Plugin/Messages/DeleteTaskItemResponse.cs",
+                        "src/PluginName.Plugin/Messages/ListItemRequest.cs",
+                        "src/PluginName.Plugin/Messages/ListItemResponse.cs",
+                        "src/PluginName.Plugin/Services/IItemService.cs",
+                        "src/PluginName.Plugin/Services/ItemService.cs",
+                        "src/PluginName.Plugin/DatabaseManager.cs"
+                    ]
+                }
+            ]
+        }
+    ],
+    "symbols": {
+        "Framework": {
+            "choices": [
+                {
+                    "choice": "net8.0",
+                    "description": "Target net8.0"
+                },
+                {
+                    "choice": "net6.0",
+                    "description": "Target net6.0"
+                }
+            ],
+            "datatype": "choice",
+            "defaultValue": "net8.0",
+            "description": "The target framework for the project.",
+            "replaces": "net8.0",
+            "type": "parameter"
+        },
+        "includeFE": {
+            "type": "parameter",
+            "datatype": "bool",
+            "defaultValue": "false"
+        },
+        "includeDB": {
+            "type": "parameter",
+            "datatype": "bool",
+            "defaultValue": "false"
+        },
+        "portNb": {
+            "type": "parameter",
+            "datatype": "int",
+            "defaultValue": "12321",
+            "replaces": "PORT_NB",
+            "description": "Plugin port nb for debug mode"
+        },
+        "pluginId": {
+            "type": "parameter",
+            "datatype": "string",
+            "defaultValue": "slb-plugin-id",
+            "replaces": "plugin-id",
+            "description": "Plugin uuid in drillops"
+        },
+        "NameLower": {
+            "FileRename": "pluginname",
+            "generator": "casing",
+            "parameters": {
+                "source": "name",
+                "toLower": true
+            },
+            "replaces": "pluginname",
+            "type": "generated"
+        },
+        "NameUpper": {
+            "generator": "casing",
+            "parameters": {
+                "source": "name",
+                "toLower": false
+            },
+            "replaces": "PLUGINNAME",
+            "type": "generated"
+        }
+    },
+    "tags": {
+        "language": "C#",
+        "type": "solution"
+    }
+}

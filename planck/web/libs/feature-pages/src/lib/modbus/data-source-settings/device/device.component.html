@@ -1,0 +1,15 @@
+<div class="device-container">
+  <p
+    sdoTooltip
+    [message]="device?.name"
+    [showDelay]="500"
+    position="right"
+    class="title"
+  >
+    {{ device?.name }}
+  </p>
+  <div class="label">{{ device?.ipAddress }}:{{ device?.portNumber }}</div>
+  <div class="state-box" [ngClass]="getStateClass(device?.state)">
+    <p>{{ getTileLabel(device?.state) }}</p>
+  </div>
+</div>

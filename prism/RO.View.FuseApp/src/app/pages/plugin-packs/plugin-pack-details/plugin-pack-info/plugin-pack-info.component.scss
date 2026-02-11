@@ -1,0 +1,73 @@
+.main-content {
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 1rem;
+}
+
+
+.plugin-content {
+  display: grid;
+  min-height: 0;
+  grid-template-columns: 1fr;
+  grid-template-rows: 5rem 1fr;
+  flex: 1;
+  padding: 1rem;
+  height: 100%;
+}
+
+
+.info-caption {
+  font-size: var(--sdo-font-size-caption);
+  font-style: italic;
+  font-weight: normal;
+  color: var(--sdo-hint-text-color);
+  padding: 0;
+  margin: 0;
+}
+
+
+.right-border {
+  border-right: var(--sdo-border);
+}
+
+.left-border {
+  border-left: var(--sdo-border);
+}
+
+.sdo-action-button {
+  padding-left: 1rem;
+  padding-right: 2rem;
+}
+
+sdo-icon {
+  width: 1.5rem;
+  height: 1.5rem;
+  margin-left: 1rem;
+}
+
+.row {
+  display: flex;
+  flex-direction: row;
+}
+
+.main {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.form-content {
+  height: 90%;
+  max-width: 60%;
+  padding: 1.5rem;
+}
+sdo-form {
+  width: 100%;
+  height: 90%;
+}
+
+sdo-message {
+  margin-top: 0.5rem;
+}

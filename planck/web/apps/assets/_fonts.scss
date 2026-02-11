@@ -1,0 +1,13 @@
+@font-face {
+    font-family: "RobotoRegular";
+    src: url(../../node_modules/@sdo/web-components/assets/fonts/Roboto/Roboto-Regular.woff2) format("woff2"),
+        url(../../node_modules/@sdo/web-components/assets/fonts/Roboto/Roboto-Regular.ttf) format("truetype");
+    font-display: fallback;
+}
+
+@font-face {
+    font-family: "RobotoBold";
+    src: url(../../node_modules/@sdo/web-components/assets/fonts/Roboto/Roboto-Bold.woff2) format("woff2"),
+        url(../../node_modules/@sdo/web-components/assets/fonts/Roboto/Roboto-Bold.ttf) format("truetype");
+    font-display: fallback;
+}

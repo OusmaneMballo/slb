@@ -1,0 +1,7 @@
+<ng-container>
+    <div [hidden]="uis.currentUser()?.roles?.length === 1">
+        <label class="title-label">Group preference</label>
+        <sdo-dropdown-field [layout]="'OnlyField'" [value]="uis.currentGroup()" [items]='uis.currentUser()?.roles'
+            (valueChange)="onChange($event)" labelFieldName="name" idFieldName="groupId"></sdo-dropdown-field>
+    </div>
+</ng-container>

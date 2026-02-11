@@ -1,0 +1,3 @@
+﻿<Project>
+  <Import Project="..\build\Slb.Planck.Apis.AppStore.OpenApi.props" />
+</Project>

@@ -1,0 +1,58 @@
+:host {
+  display: grid;
+  grid-auto-flow: row;
+  grid-template-rows: auto 1fr;
+  font-size: 1.4rem;
+}
+
+.main {
+  display: grid;
+  grid-template-rows: 1rem 1fr;
+  width: 50%;
+}
+
+.align-center {
+  text-align: center;
+}
+
+
+.upload-hidden {
+  display: none;
+}
+
+.cdk-column-size {
+  flex: 0 0 15%;
+}
+
+.cdk-column-download {
+  flex: 0 0 5%;
+}
+
+.cdk-column-remove {
+  flex: 0 0 5%;
+}
+
+
+.file-icon {
+  margin-right: 1rem;
+  cursor: default;
+}
+
+
+.file-upload {
+  display: grid;
+  grid-template-rows: 3.5rem 1fr;
+  width: 100%;
+}
+
+.file-upload-header {
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-end;
+}
+
+
+sdo-icon {
+  width: 1.5rem;
+  height: 1.5rem;
+}

@@ -1,0 +1,17 @@
+<sdo-dialog-template [titleMain]="dialogTitle" [errorMsg]="errorMsg">
+    <sdo-dialog-content>
+        <sdo-form 
+            [dynamicFieldDescriptors]="formDescription" 
+            [value]="formModel" 
+            (valueChange)="onValueChange($event)">
+        </sdo-form>
+    </sdo-dialog-content>
+    <sdo-dialog-actions>
+        <sdo-button sdoDialogCancel>Cancel</sdo-button>
+        <sdo-button *ngIf="isFormValid" 
+            (buttonClick)="onValidate()" 
+            [type]="ButtonType.Basic"
+            [color]="SdoThemePalette.Primary">{{okButtonText}}
+        </sdo-button>
+    </sdo-dialog-actions>
+</sdo-dialog-template>

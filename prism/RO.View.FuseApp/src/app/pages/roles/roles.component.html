@@ -1,0 +1,69 @@
+<sdo-page-with-action-bar [isLoading]="us.loadingUsers()" [loaderText]="'Loading Users & Roles...'">
+  <sdo-action-bar class="sdo-panel">
+    <sdo-button class="sdo-action-button right-border" left [color]="'primary'" [type]="'link'"
+      (buttonClick)="addUser()">
+      <sdo-icon svgIcon="add"></sdo-icon>
+      New User
+    </sdo-button>
+    <sdo-search left [placeholder]="'Search'" (change)="onSearchChange($event.target.value)"
+      [disabled]="us.loadingUsers()" [text]="us.filter().searchString"></sdo-search>
+    <sdo-dropdown-field class="toggle-field" right label="Filter" [items]='getRoleLabels()' [value]="getToggleValue()"
+      (valueChange)="toggleRole($event)"></sdo-dropdown-field>
+  </sdo-action-bar>
+  <div main-content class="table-container sdo-panel sdo-bg-l2">
+    <table mat-table [dataSource]="tableDataSource()">
+      <ng-container cdkColumnDef="name">
+        <mat-header-cell *matHeaderCellDef>Name</mat-header-cell>
+        <mat-cell *matCellDef="let user">
+          {{ user?.displayName }}
+        </mat-cell>
+      </ng-container>
+
+      <ng-container cdkColumnDef="email">
+        <mat-header-cell *matHeaderCellDef>Email</mat-header-cell>
+        <mat-cell *matCellDef="let user">
+          {{ user?.email }}
+        </mat-cell>
+      </ng-container>
+
+      <ng-container cdkColumnDef="role">
+        <mat-header-cell *matHeaderCellDef>Roles</mat-header-cell>
+        <mat-cell *matCellDef="let user">
+          {{ getRoleText(user?.roles) }}
+        </mat-cell>
+      </ng-container>
+
+      <ng-container cdkColumnDef="edit">
+        <mat-header-cell *matHeaderCellDef>&nbsp;</mat-header-cell>
+        <mat-cell *matCellDef="let user">
+          <sdo-button [type]="ups.ButtonType().Icon" (buttonClick)="editUser(user)"
+            [color]="ups.SdoThemePalette().Default"><sdo-icon svgIcon="edit"></sdo-icon></sdo-button>
+        </mat-cell>
+      </ng-container>
+
+      <ng-container cdkColumnDef="remove">
+        <mat-header-cell *matHeaderCellDef>&nbsp;</mat-header-cell>
+        <mat-cell *matCellDef="let user">
+          <sdo-button [type]="ups.ButtonType().Icon" (buttonClick)="removeUser(user)"
+            [color]="ups.SdoThemePalette().Danger"><sdo-icon svgIcon="delete"></sdo-icon></sdo-button>
+
+        </mat-cell>
+      </ng-container>
+
+      <mat-header-row *matHeaderRowDef="columnsToDisplay; sticky:true"></mat-header-row>
+      <mat-row *matRowDef="let user; columns: columnsToDisplay"></mat-row>
+
+      <tr class="mat-row" *matNoDataRow>
+        <td *ngIf="us.filteredUsers()?.length<=0" class="mat-cell align-center" colspan="columnsToDisplay.length">
+          No members have been added</td>
+      </tr>
+    </table>
+  </div>
+</sdo-page-with-action-bar>
+
+<ng-container *appTitle>
+  <div class="app-sub-header">
+    <sdo-icon style="width: 2rem; height: 2rem" [svgIcon]="'locked'"></sdo-icon><span>Users & Access
+    </span><span *ngIf="!us.loadingUsers()">({{us.filteredUsers().length}})</span>
+  </div>
+</ng-container>

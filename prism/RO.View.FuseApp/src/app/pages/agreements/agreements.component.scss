@@ -1,0 +1,58 @@
+$empty-space-size: 2rem;
+$settings-left-space: 2rem;
+
+:host {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  max-width: 60%;
+}
+
+.agreements-content {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  flex: 1;
+  padding: 1rem;
+  overflow: auto;
+}
+
+ul {
+  font-size: 1.4rem;
+  font-family: var(--sdo-font-family);
+}
+
+li {
+  margin-bottom: 1rem;
+}
+
+.details-link {
+  line-height: 1.6rem;
+  color: inherit;
+  text-decoration: none;
+}
+
+
+
+p {
+  padding: 0;
+  margin: 0;
+  font-size: 1.4rem;
+  font-family: var(--sdo-font-family);
+}
+
+.caption {
+  margin-top: 0.5rem;
+  color: var(--sdo-primary-color);
+
+  sdo-icon {
+    height: 1.2rem;
+    margin-bottom: 0.5rem;
+  }
+}

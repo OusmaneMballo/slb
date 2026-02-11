@@ -1,0 +1,107 @@
+parameters:
+- name: component
+  type: string
+  default: -skip-
+- name: configuration
+  type: string
+  default: release
+- name: unittest
+  type: boolean
+  default: true
+- name: maxcpu
+  type: number
+  default: 4
+- name: allowSonarQubeAnalysis
+  type: boolean
+  default: true
+- name: testArguments
+  type: string
+  default: /Platform:x64
+- name: skipWhiteSource
+  type: boolean
+  default: false
+- name: job_name
+  type: string
+- name: codeSigning
+  type: string
+  default: default
+- name: pluginStoreBaseUrl
+  type: string
+  default: default
+- name: runtime
+  type: string
+  default: win-x64
+- name: npmrcPath
+  type: string
+  default: ''
+- name: pkgjsonPath
+  type: string
+  default: ''
+- name: injectAuthToken
+  type: boolean
+  default: false
+- name: runWebQA
+  type: boolean
+  default: false
+- name: runWebLint
+  type: boolean
+  default: false
+- name: allowPluginPublish
+  type: boolean
+  default: false
+- name: publishArtifacts
+  type: boolean
+  default: true
+- name: createPluginChoco
+  type: boolean
+  default: false
+- name: updatePackageJsonVersion
+  type: boolean
+  default: false
+- name: downloadThirdPartyDependencies
+  type: boolean
+  default: false
+- name: cleanMongo
+  type: boolean
+  default: false
+
+jobs:
+- job: ${{ parameters.job_name }}
+  dependsOn: touched_components
+  condition: contains(dependencies.touched_components.outputs['touched.TouchedFenced'], '|${{ parameters.component }}|')
+  pool:
+    name: $[ coalesce(variables['Agent'], 'Planck-Web') ]
+    demands:
+    - DotNetFramework
+    - Cmd
+  timeoutInMinutes: 40
+
+  steps:
+  - checkout: self
+    fetchDepth: 1
+    clean: true
+
+  - template: build-component-steps.yaml
+    parameters:
+      component: ${{ parameters.component }}
+      configuration: ${{ parameters.configuration }}
+      unittest: ${{ parameters.unittest }}
+      maxcpu: ${{ parameters.maxcpu }}
+      allowSonarQubeAnalysis: ${{ parameters.allowSonarQubeAnalysis }}
+      testArguments: ${{ parameters.testArguments }}
+      skipWhiteSource: ${{ parameters.skipWhiteSource }}
+      job_name: ${{ parameters.job_name }}
+      codeSigning: ${{ parameters.codeSigning }}
+      pluginStoreBaseUrl: ${{ parameters.pluginStoreBaseUrl }}
+      runtime: ${{ parameters.runtime }}
+      npmrcPath: ${{ parameters.npmrcPath }}
+      pkgjsonPath: ${{ parameters.pkgjsonPath }}
+      injectAuthToken: ${{ parameters.injectAuthToken }}
+      runWebQA: ${{ parameters.runWebQA }}
+      runWebLint: ${{ parameters.runWebLint }}
+      allowPluginPublish: ${{ parameters.allowPluginPublish }}
+      publishArtifacts: ${{ parameters.publishArtifacts }}
+      createPluginChoco: ${{ parameters.createPluginChoco }}
+      updatePackageJsonVersion: ${{ parameters.updatePackageJsonVersion }}
+      downloadThirdPartyDependencies: ${{ parameters.downloadThirdPartyDependencies }}
+      cleanMongo: ${{ parameters.cleanMongo }}

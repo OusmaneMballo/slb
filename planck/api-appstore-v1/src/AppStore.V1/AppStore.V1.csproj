@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <TargetFramework>net6.0</TargetFramework>
+        <AssemblyName>Slb.Planck.Apis.AppStore.V1</AssemblyName>
+        <RootNamespace>Slb.Planck.Apis.AppStore.V1</RootNamespace>
+        <PackageId>Slb.Planck.Apis.AppStore.V1</PackageId>
+        <Description>Slb.Planck.Apis.AppStore.V1</Description>
+        <Authors>SLB</Authors>
+        <Company>SLB</Company>
+        <Product>Planck</Product>
+        <Copyright>Copyright © SLB 2024</Copyright>
+        <Version>1.0.0.0</Version>
+        <AssemblyVersion>1.0.0.0</AssemblyVersion>
+        <FileVersion>1.0.0.0</FileVersion>
+        <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <ProjectReference Include="..\AppStore.V1.Messages\AppStore.V1.Messages.csproj" />
+    </ItemGroup>
+</Project>

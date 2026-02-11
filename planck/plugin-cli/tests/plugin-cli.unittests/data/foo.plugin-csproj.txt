@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AssemblyName>Slb.Planck.Toto.Plugin</AssemblyName>
+    <RootNamespace>Slb.Planck.Toto</RootNamespace>
+    <Description>Toto plugin</Description>
+    <OutputType>Exe</OutputType>
+    <Platforms>AnyCPU</Platforms>
+    <GenerateDocumentationFile>True</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);1591</NoWarn>
+    <Authors>SLB</Authors>
+    <Company>SLB</Company>
+    <Product>Planck</Product>
+    <Copyright>Copyright © SLB 2023</Copyright>
+    <Version>1.0.0.0</Version>
+    <AssemblyVersion>1.0.0.0</AssemblyVersion>
+    <FileVersion>1.0.0.0</FileVersion>
+  </PropertyGroup>
+  <ItemGroup>
+		<FrameworkReference Include="Microsoft.AspNetCore.App" />
+		<PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="6.0.25">
+		  <PrivateAssets>all</PrivateAssets>
+		  <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+		</PackageReference>
+		<PackageReference Include="Slb.Planck.Core.Common.Library" Version="34.9.11" />
+    <PackageReference Include="System.Interactive" Version="6.0.1" />
+		<PackageReference Include="System.Interactive.Async" Version="6.0.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+		<PackageReference Include="Slb.Planck.Core.Quantities.Messages" Version="33.15.4" />
+		<PackageReference Include="Slb.Planck.Core.Settings.Messages" Version="34.1.6" />
+		<PackageReference Include="Slb.Planck.Core.UnitConverter.Library" Version="32.4.3" />
+		<PackageReference Include="Slb.Planck.Extensions.Application.Library" Version="34.28.2" />
+		<PackageReference Include="Slb.Planck.HealthMonitoring.Library" Version="34.7.0" />
+	</ItemGroup>
+
+  <ItemGroup>
+		<None Update="manifest.json">
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</None>
+		<None Update="README.md">
+		  <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</None>
+	</ItemGroup>
+
+  <ItemGroup>
+		<_CopyWebPluginItems Include="..\..\web\dist\apps\web-plugin\**\*.*" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<Content Include="@(_CopyWebPluginItems)" Link="ui\toto\%(RecursiveDir)%(Filename)%(Extension)">
+			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
+		</Content>
+	</ItemGroup>
+	<Target Name="EnsureUIFolder" AfterTargets="Build">
+		<MakeDir Directories="$(OutDir)ui" />
+	</Target>
+</Project>

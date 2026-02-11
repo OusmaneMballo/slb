@@ -1,0 +1,51 @@
+parameters:
+  component: '_misc/template-plugin'
+  configuration: 'release'
+  maxcpu: '4'
+  allowSonarQubeAnalysis: 'false'
+  testArguments: '/Platform:x64'
+
+steps:
+- task: PowerShell@1
+  displayName: ${{ parameters.component }}
+  env:
+    P_COMPONENT: ${{ parameters.component }}
+    P_CONFIGURATION: ${{ parameters.configuration }}
+    P_MAXCPU: ${{ parameters.maxcpu }}
+    P_SONARQUBE: ${{ parameters.allowSonarQubeAnalysis }}
+    P_TESTARGS: ${{ parameters.testArguments }}
+  inputs:
+    scriptName: '_config/tools.ps1'
+    arguments: Setup-Env
+  condition: and(succeeded(), or(contains(variables['Touched'], '-all-'), contains(variables['Touched'], '${{ parameters.component }}')))
+
+- task: PowerShell@1
+  displayName: "- environment -"
+  inputs:
+    scriptType: inlineScript
+    inlineScript: 'Get-ChildItem Env:'
+  condition: and(succeeded(), or(contains(variables['Touched'], '-all-'), contains(variables['Touched'], '${{ parameters.component }}')))
+
+- task: PowerShell@1
+  displayName: "- create choco package -"
+  inputs:
+    scriptName: '$(PLNKCI_COMPONENT)/build.ps1'
+    arguments: '-Version $(PLNKCI_PACKAGE_VERSION) -branchName $(Build.SourceBranch)'
+  condition: and(succeeded(), or(contains(variables['Touched'], '-all-'), contains(variables['Touched'], '${{ parameters.component }}')))
+
+- task: PythonScript@0
+  displayName: "- deploy choco package -"
+  inputs:
+    scriptSource: filePath
+    scriptPath: _config/deploy_nuget_package.py
+    arguments: '-a $(ARTIFACTORY_SAAS_URL) -u $(RT_USER) -p $(RT_PASSWORD) -f nuget-dev-local -pre $(PLNKCI_PRERELEASE) -c $(PLNKCI_COMPONENT)'
+  condition: and(succeeded(), or(contains(variables['Touched'], '-all-'), contains(variables['Touched'], '${{ parameters.component }}')))
+
+- task: CopyFiles@2
+  displayName: ${{ format('{0} - artifacts', parameters.component) }}
+  inputs:
+    SourceFolder: '$(PLNKCI_COMPONENT)/deploy'
+    Contents: |
+      **.nupkg
+    TargetFolder: '_artifacts/packages/$(PLNKCI_COMPONENT)'
+  condition: and(succeeded(), or(contains(variables['Touched'], '-all-'), contains(variables['Touched'], '${{ parameters.component }}')))

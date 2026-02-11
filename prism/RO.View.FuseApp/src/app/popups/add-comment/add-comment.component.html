@@ -1,0 +1,31 @@
+<div>
+  <h3 mat-dialog-title>Comments {{this.data.isOptional ? '(Optional)' : ''}}</h3>
+
+  <sdo-dialog-content>
+    <div class="dialog-content-demo">
+      <form novalidate [formGroup]="commentForm">
+
+        <div class="dialog-form-group">
+          <div><label>Please add a comment:</label></div>
+          <mat-form-field class="example-full-width">
+            <textarea
+              matInput
+              formControlName="comment"
+              cols="60"
+              rows="10"
+            >
+            </textarea>
+            <mat-error *ngIf="!this.data.isOptional && commentForm.get('comment').hasError('required')">
+              Comments are <strong>required</strong>
+            </mat-error>
+          </mat-form-field>
+        </div>
+      </form>
+    </div>
+  </sdo-dialog-content>
+
+  <sdo-dialog-actions>
+    <sdo-button (click)="cancel()" [color]="SdoThemePalette.Default" [type]="ButtonType.Basic">Cancel</sdo-button>
+    <sdo-button [color]="SdoThemePalette.Primary" [type]="ButtonType.Basic" (click)="onSubmit(commentForm)">Submit</sdo-button>
+  </sdo-dialog-actions>
+</div>

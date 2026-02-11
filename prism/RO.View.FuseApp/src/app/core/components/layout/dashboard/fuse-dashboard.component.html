@@ -1,0 +1,24 @@
+<div class="sdo-fuse-dashboard" [class.sdo-fuse-dashboard_with-global-nav]="isGlobalNavOpen">
+    <sdo-dashboard-header class="sdo-fuse-dashboard-layout__header" [title]="productName"
+        [isGlobalNavOpen]="isGlobalNavOpen" [applicationIcon]="'delphi-dls3-icon'">
+        <ng-content select="[header]"></ng-content>
+    </sdo-dashboard-header>
+
+    <!-- <sdo-app-nav *ngIf="isGlobalNavOpen" [appItems]="appItems"
+        (close)="changeGlobalNavigationVisibility(false)"></sdo-app-nav> -->
+
+    <sdo-app-title><ng-content></ng-content></sdo-app-title>
+    <div class="sdo-fuse-dashboard__body">
+        <div class="fuse-main-container">
+            <main class="sdo-fuse-dashboard__content">
+                <ng-content select="[content]"></ng-content>
+                <sdo-dashboard-footer-notification *ngIf="(dashboardFooterNotification$ | async)?.showNotification"
+                    [titleIcon]="(dashboardFooterNotification$ | async)?.titleIcon"
+                    [title]="(dashboardFooterNotification$ | async)?.title"
+                    [state]="(dashboardFooterNotification$ | async)?.state"></sdo-dashboard-footer-notification>
+            </main>
+            <sdo-toast-placeholder></sdo-toast-placeholder>
+        </div>
+        <sdo-dashboard-drawer class="sdo-fuse-dashboard__drawer" *ngIf="isDrawerEmbedded"></sdo-dashboard-drawer>
+    </div>
+</div>

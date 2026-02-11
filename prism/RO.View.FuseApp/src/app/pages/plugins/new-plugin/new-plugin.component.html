@@ -1,0 +1,34 @@
+<sdo-page-with-action-bar>
+  <sdo-action-bar class="sdo-panel">
+    <sdo-button class="sdo-action-button right-border" left [color]="SdoThemePalette.Primary"
+      [type]="ButtonType.Link" (click)="Submit()" [disabled]="!(this.isValid$ | async) || cps.isWorking()">
+      <sdo-icon [svgIcon]="'save'"></sdo-icon>
+      Save
+    </sdo-button>
+  </sdo-action-bar>
+  <div main-content class="sdo-bg-l2 sdo-panel main-content">
+    <sdo-sub-header [title]="'Registration'"></sdo-sub-header>
+    <div class="main">
+      <sdo-tab-group [smallMode]="true">
+        <sdo-tab [label]="'Overview'">
+          <div class="form-content">
+            <sdo-form #form [value]="plugin()">
+            </sdo-form>
+          </div>
+        </sdo-tab>
+      </sdo-tab-group>
+    </div>
+  </div>
+</sdo-page-with-action-bar>
+
+
+<ng-container *appTitle>
+  <div class="row">
+    <sdo-button left class="back-button right-border" [color]="SdoThemePalette.Primary"
+      [type]="ButtonType.Link" [disabled]="cps.isWorking()" [routerLink]="['/plugins', 'list']">
+      <sdo-icon svgIcon="back"></sdo-icon>
+      Back
+    </sdo-button>
+    <div class="portal-title">New Plugin</div>
+  </div>
+</ng-container>

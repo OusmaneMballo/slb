@@ -1,0 +1,10 @@
+<div class="avatar-content">
+  <div>
+    <div [style.background-color]="bgColor" class="avatar">{{ initials }}</div>
+  </div>
+  <div class="text-content" *ngIf="name && subTitle">
+    <div class="avatar-name"><span>{{name}}</span></div>
+    <div class="avatar-subtitle"><span>{{subTitle}}</span></div>
+  </div>
+
+</div>

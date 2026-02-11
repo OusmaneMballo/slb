@@ -1,0 +1,30 @@
+{
+    "env": {
+        "name": "DEV"
+    },
+    "appInsights": {
+        "instrumentationKey": ""
+    },
+    "logging": {
+        "console": true,
+        "appInsights": false
+    },
+    "aad": {
+        "requireAuth": true,
+        "tenant": "41ff26dc-250f-4b13-8981-739be8610c21",
+        "clientId": "58c97475-7ab5-4ac7-8264-6dc3afd00838"
+    },
+    "adalConfig": {
+        "clientId": "58c97475-7ab5-4ac7-8264-6dc3afd00838",
+        "tenant": "41ff26dc-250f-4b13-8981-739be8610c21",
+        "cacheLocation": "localStorage",
+        "endpoints": {
+            "api": "58c97475-7ab5-4ac7-8264-6dc3afd00838",
+            "graph.microsoft.com/v1.0": "58c97475-7ab5-4ac7-8264-6dc3afd00838"
+        }
+    },
+    "apiServer": {
+        "metadata": "",
+        "rules": ""
+    }
+}

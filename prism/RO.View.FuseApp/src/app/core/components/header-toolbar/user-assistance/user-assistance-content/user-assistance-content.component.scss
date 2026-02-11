@@ -1,0 +1,43 @@
+
+$empty-space-size: 2rem;
+$settings-left-space: 2rem;
+
+sdo-dashboard-drawer-header {
+    margin-left: $empty-space-size;
+    display: block;
+}
+
+ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.details-link {
+    line-height: 1.6rem;
+    color: inherit;
+    text-decoration: none;
+}
+
+.support-section {
+    padding: 1rem $settings-left-space;
+
+    &:hover {
+        background-color: var(--sdo-theme-grey-300);
+    }
+
+    p {
+        padding: 0;
+        margin: 0;
+    }
+
+    .caption {
+        color: var(--sdo-primary-color);
+        font-family: var(--sdo-font-family-bold);
+
+        sdo-icon {
+            height: 1.6rem;
+            margin-bottom: 0.3rem;
+        }
+    }
+}

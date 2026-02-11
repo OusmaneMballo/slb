@@ -1,0 +1,40 @@
+import { DateTime } from 'luxon';
+import { User } from './user.model';
+import { Approval } from './approval.model';
+
+export interface Build {
+  pluginId: string;
+  name: string;
+  version: string;
+  shortVersion?: string;
+  shortDescription: string;
+  fullDescription: string;
+  icon: string;
+  tags: string[];
+  buildId: string;
+  buildNumber: string;
+  sourceBranch: string;
+  sourceVersion: string;
+  manifest: string;
+  buildUrl: string;
+  packageUrl: string;
+  buildType: string;
+  releaseStatus: string;
+  createdDate: DateTime;
+  createdBy: User;
+  modifiedBy: User;
+  modifiedDate: DateTime;
+  id: string;
+  deploymentTargets?: string[];
+  sourceVersionMessage: string;
+  commitUrl: string;
+  approvals: Approval[];
+  promotedToReleaseBy: User;
+  promotedToReleaseDate: DateTime;
+  submittedForReviewBy: User;
+  submittedForReviewDate: DateTime;
+  submittedToStoreBy: User;
+  submittedToStoreDate: DateTime;
+  isArchived: boolean;
+  isHidden: boolean;
+}

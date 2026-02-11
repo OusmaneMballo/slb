@@ -1,0 +1,36 @@
+<sdo-page-with-action-bar>
+  <sdo-action-bar class="sdo-panel">
+        <sdo-button class="sdo-action-button right-border" left [color]="ups.SdoThemePalette().Primary"
+          [type]="ups.ButtonType().Link" (click)="Submit()" [disabled]="!(this.isValid$ | async) || sps.isWorking() || !MinimumPluginsSelectedRequired()">
+          <sdo-icon [svgIcon]="'save'"></sdo-icon>
+          Save
+        </sdo-button>
+  </sdo-action-bar>
+  <div main-content class="sdo-bg-l2 sdo-panel main-content">
+    <sdo-sub-header [title]="'Plugin Pack'"></sdo-sub-header>
+    <div class="main">
+      <sdo-tab-group [smallMode]="true">
+        <sdo-tab [label]="'Overview'">
+          <div class="form-content ">
+            <sdo-multiselect-dropdown-field label="Plugins" [layout]="layout" [items]='plugins' [labelFieldName]='"pluginId"'
+              [idFieldName]='"id"'[value]="currentPluginSelected" (valueChange)="selectPlugin($event)"></sdo-multiselect-dropdown-field>
+            <sdo-form #pluginPackForm [value]="pluginPack()">
+            </sdo-form>
+          </div>
+        </sdo-tab>
+      </sdo-tab-group>
+    </div>
+  </div>
+</sdo-page-with-action-bar>
+
+
+<ng-container *appTitle>
+  <div class="row">
+    <sdo-button left class="back-button right-border" [color]="ups.SdoThemePalette().Primary"
+      [type]="ups.ButtonType().Link" [routerLink]="['/plugin-packs', 'list']">
+      <sdo-icon svgIcon="back"></sdo-icon>
+      Back
+    </sdo-button>
+    <div class="portal-title">Add Plugin Pack</div>
+  </div>
+</ng-container>

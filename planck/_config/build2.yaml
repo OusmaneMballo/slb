@@ -1,0 +1,357 @@
+trigger:
+  branches:
+    include:
+    - '*'
+    exclude:
+    - dev/*
+  paths:
+    include:
+    - 'jazz-*'
+    - '*-docker'
+    - 'docker-*'
+    - 'pipeline*'
+    - ext-linerhanger-plugin
+    - real-time-health-analyzer
+    - coda-cli
+    - heisenberg-installer
+    - telemetry-demon
+    - zededa-profile-server
+
+parameters:
+- name: touch
+  displayName: components to build
+  type: string
+  default: 'auto'
+- name: codeSigning
+  displayName: code signing?
+  type: string
+  default: default
+  values:
+  - default
+  - no
+  - yes
+- name: pluginStoreBaseUrl
+  displayName: base url of 'plugin store'
+  type: string
+  default: 'default'
+
+resources:
+- repo: self
+  clean: true
+  fetchDepth: 1
+
+variables:
+  TESTFAILUREFAILSBUILD: false
+  USE_CHANGES: false
+  USE_REVLIST: true
+  SALT_PYTHON_VERSION: 3.10.11
+
+jobs:
+- job: touched_components
+  pool:
+    demands: Agent.OS -equals Linux
+    name: planck-devops
+
+  steps:
+  - bash: _config/tools.sh Optimize $(Build.SourceVersion) $(Build.BuildId) "${{ parameters.touch }}"
+    name: touched
+    displayName: determine touched components
+
+- template: build-python-plugin.yaml
+  parameters:
+    job_name: ext_linerhanger_plugin
+    component: ext-linerhanger-plugin
+    codeSigning: 'yes'
+    allowSonarQubeAnalysis: 'false'
+    build_app: true
+    app_name: ext-linerhanger-plugin-server
+    app_package_name: ext-linerhanger-plugin-server
+    app_entry: ext-linerhanger-plugin-server.spec
+    app_path: server
+    app_exclude_module: torch.distributions
+    app_single_exe: false
+    python_version: 3.9
+    pylint_min_score: 2
+    npmrcPath: 'web/.npmrc'
+    pkgjsonPath: 'web'
+    safety_extra_arguments: -i 70612
+
+- template: build-python-plugin.yaml
+  parameters:
+    job_name: real_time_health_analyzer
+    component: real-time-health-analyzer
+    pluginStoreBaseUrl: ${{ parameters.pluginStoreBaseUrl }}
+    codeSigning: ${{ parameters.codeSigning }}
+    allowSonarQubeAnalysis: 'false'
+    npmrcPath: 'web/.npmrc'
+    pkgjsonPath: 'web'
+    build_app: true
+    app_name: rtha-python-service
+    app_package_name: rtha-python-service
+    app_entry: rtha-python-service.spec
+    app_path: rtha_python_service
+    app_single_exe: true
+    python_version: 3.9
+    pylint_min_score: 0
+
+- template: build-python-component.yaml
+  parameters:
+    job_name: jazz_pandevice
+    component: jazz-pandevice
+    build_wheel: true
+
+- template: build-python-component.yaml
+  parameters:
+    job_name: jazz_codebox
+    component: jazz-codebox
+    build_wheel: true
+
+- template: build-python-component.yaml
+  parameters:
+    job_name: jazz_saltypie
+    component: jazz-saltypie
+    build_wheel: true
+    allowSonarQubeAnalysis: false
+
+- template: build-python-component.yaml
+  parameters:
+    job_name: jazz_prism
+    component: jazz-prism
+    python_version: ${{ variables.SALT_PYTHON_VERSION }}
+    build_wheel: true
+    allowSonarQubeAnalysis: false
+    safety_extra_arguments: "-i 71636"    
+
+- template: build-python-component.yaml
+  parameters:
+    job_name: heisenberg_installer
+    component: heisenberg-installer
+    python_version: ${{ variables.SALT_PYTHON_VERSION }}
+    build_sdist: true
+    ## 71064 - requests 2.32.0+ requires py3.8+
+    ## 71608 - urllib3 <2.2.1 requires py3.8+
+    safety_extra_arguments: "-i 71064 -i 71608"
+    feed: pip-heisenberg-dev
+
+- template: build-python-component.yaml
+  parameters:
+    job_name: jazz_acropolis_library
+    component: jazz-acropolis-library
+    allowSonarQubeAnalysis: 'false'
+    python_version: ${{ variables.SALT_PYTHON_VERSION }}
+    build_wheel: true
+    ## 70612 - jinja2 no fix available
+    ## 71064 - requests 2.32.0+ requires py3.8+
+    ## 71608 - urllib3 <2.2.1 requires py3.8+
+    ## 72132 - importlib-metadata requires python_version < "3.8"
+    safety_extra_arguments: "-i 39252 -i 70612 -i 71064 -i 71608 -i 72132"
+    preBuild:
+    - template: /jazz-acropolis-library/pre-build.yaml
+
+- template: build-python-component.yaml
+  parameters:
+    job_name: jazz_check
+    component: jazz-check
+    python_version: ${{ variables.SALT_PYTHON_VERSION }}
+    build_wheel: true
+
+- template: build-python-component.yaml
+  parameters:
+    job_name: jazz_cli
+    component: jazz-cli
+    python_version: ${{ variables.SALT_PYTHON_VERSION }}
+    build_wheel: true
+    build_app: true
+    app_name: jazz
+    app_package_name: jazz-cli
+    app_icon: jazz.ico
+    app_entry: jazzcli/main.py
+    app_data: >-
+      [
+        "jazzcli/VERSION;jazzcli",
+        "README.md;."
+      ]
+    app_version_file: bin-version-file.txt
+
+- template: build-python-component.yaml
+  parameters:
+    job_name: jazz_foundation
+    component: jazz-foundation
+    python_version: ${{ variables.SALT_PYTHON_VERSION }}
+    build_wheel: true
+    ## 70612 - all version of jinja2 are affected as of oct 2024
+    ## 71064 - requests 2.32.0+ requires py3.8+
+    ## 71608 - urllib3 <2.2.1 requires py3.8+ 
+    ## 72132 - importlib-metadata requires python_version < "3.8"
+    safety_extra_arguments: "-i 70612"
+    upload_sdist: true
+    preBuild:
+    - template: /jazz-foundation/pre-build.yaml
+
+- template: build-python-component.yaml
+  parameters:
+    job_name: jazz_framework
+    component: jazz-framework
+    python_version: ${{ variables.SALT_PYTHON_VERSION }}
+    pylint_min_score: 7
+    build_wheel: true
+    ## SAFETY EXCLUSION LIST
+    ## 65213 - no fix for pyopenssl available yet
+    ## 72083 - pinned certifi dependency in salt 3007.1
+    ## 71681 - pinned cryptography dependency in salt 3007.1
+    ## 71684 - pinned cryptography dependency in salt 3007.1
+    ## 70612 - all version of jinja2 are affected as of oct 2024
+    ## 71083 - pinned pymysql dependency in salt 3007.1
+    ## 71064 - pinned requests dependency in salt 3007.1
+    ## 71956 - pinned tornado dependency in salt 3007.1
+    ## 71957 - pinned tornado dependency in salt 3007.1
+    ## 71608 - pinned urlib3 dependency in salt 3007.1
+    ## 72132 - pinned zipp dependency in salt 3007.1
+    safety_extra_arguments: "-i 72083 -i 71681 -i 71684 -i 70612 -i 71083 -i 71064 -i 71956 -i 71957 -i 71608 -i 72132"
+
+- template: build-python-component.yaml
+  parameters:
+    job_name: jazz_rs
+    component: jazz-rs
+    python_version: ${{ variables.SALT_PYTHON_VERSION }}
+    build_wheel: true
+    allowSonarQubeAnalysis: false
+    ## 70612 - all version of jinja2 are affected as of oct 2024    
+    safety_extra_arguments: "-i 70612"
+
+- template: build-python-component.yaml
+  parameters:
+    job_name: jazz_security
+    component: jazz-security
+    python_version: ${{ variables.SALT_PYTHON_VERSION }}
+    build_wheel: true
+    ## 71064 - requests 2.32.0+ requires py3.8+    
+    allowSonarQubeAnalysis: false    
+    safety_extra_arguments: "-i 71064"
+
+- template: build-python-component.yaml
+  parameters:
+    job_name: jazz_tools
+    component: jazz-tools
+    python_version: ${{ variables.SALT_PYTHON_VERSION }}
+    pylint_min_score: 7
+    build_wheel: true
+    preBuild:
+    - template: /jazz-tools/pre-build.yaml
+
+- template: build-python-component.yaml
+  parameters:
+    job_name: pipeline
+    component: pipeline
+    python_version: 3.9
+    build_wheel: true
+    ## 52322 - gitpython no fix available as of 01/04/2023
+    ## 70612 - no fix for jinja2 available yet
+    safety_extra_arguments: "-i 52322 -i 70612"
+
+- template: build-python-component.yaml
+  parameters:
+    job_name: pipeline_tests
+    component: pipeline-tests
+    python_version: ${{ variables.SALT_PYTHON_VERSION }}
+    allowSonarQubeAnalysis: false
+    skipWhiteSource: true
+    build_wheel: true
+    preBuild:
+    - template: /pipeline-tests/pre-build.yaml
+
+- template: build-python-component.yaml
+  parameters:
+    job_name: pipeline_tools
+    component: pipeline-tools
+    python_version: ${{ variables.SALT_PYTHON_VERSION }}
+    allowSonarQubeAnalysis: false
+    build_sdist: true
+    ## SAFETY EXCLUSION LIST
+    ## 72132 - package is only used for testing
+    safety_extra_arguments: "-i 72132"
+
+- template: build-python-component.yaml
+  parameters:
+    job_name: telemetry_demon
+    component: telemetry-demon
+    allowSonarQubeAnalysis: false
+    build_wheel: true
+
+- template: build-docker-component-job.yaml
+  parameters:
+    job_name: seq
+    component: seq-docker
+    imageName: slb-docker-seq
+
+- template: build-docker-component-job.yaml
+  parameters:
+    job_name: timescaledb
+    component: timescaledb-docker
+    imageName: slb-docker-timescaledb
+
+- template: build-docker-component-job.yaml
+  parameters:
+    job_name: nginx
+    component: nginx-docker
+    imageName: slb-docker-nginx-ldap
+
+- template: build-docker-component-job.yaml
+  parameters:
+    job_name: clamav
+    component: clamav-docker
+    imageName: slb-docker-clamav
+
+- template: build-docker-component-job.yaml
+  parameters:
+    job_name: mqtt
+    component: mqtt-docker
+    imageName: slb-docker-mqtt
+
+- template: build-docker-component-job.yaml
+  parameters:
+    job_name: rabbitmq
+    component: rabbitmq-docker
+    imageName: slb-docker-rabbitmq
+
+- template: build-docker-component-job.yaml
+  parameters:
+    job_name: grafana
+    component: grafana-docker
+    imageName: slb-docker-grafana
+
+- template: build-docker-component-job.yaml
+  parameters:
+    job_name: core_dockerproxy_service
+    component: core-dockerproxy-service
+    imageName: slb-dockerproxy-service
+ 
+- template: build-docker-component-job.yaml
+  parameters:
+    job_name: alerts
+    component: alerts-docker
+    imageName: slb-docker-prompack
+
+- template: build-docker-component-job.yaml
+  parameters:
+    job_name: mongodb
+    component: mongodb-docker
+    imageName: slb-docker-mongodb
+
+- template: build-docker-component-job.yaml
+  parameters:
+    job_name: zededa_profile_server
+    component: zededa-profile-server
+    imageName: zededa-profile-server
+
+- template: build-docker-component-job.yaml
+  parameters:
+    job_name: docker_metis
+    component: docker-metis
+    imageName: slb-docker-metis
+
+- template: build-docker-component-job.yaml
+  parameters:
+    job_name: docker_pipeline
+    component: docker-pipeline
+    imageName: nullreference/pipeline

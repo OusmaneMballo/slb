@@ -1,0 +1,36 @@
+@import "@sdo/web-components/theming";
+
+.preview-table {
+    background-color: var(--sdo-background-color);
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin-top: 10px;
+    height: 100%;
+    label {
+        font-family: var(--sdo-font-family);
+    }
+
+    .ag-root-wrapper.ag-layout-normal {
+        border-radius: 8px;
+    }
+
+    sdo-icon {
+        width: 50%;
+        height: 50%;
+    }
+}
+
+.data-source-no-data-text {
+    font-family: var(--sdo-font-family);
+    font-size: var(--sdo-font-size-title);
+}
+
+.data-source-no-data-icon {
+    height: auto;
+    width: 100%;
+
+    color: var(--sdo-theme-foreground-icon);
+}

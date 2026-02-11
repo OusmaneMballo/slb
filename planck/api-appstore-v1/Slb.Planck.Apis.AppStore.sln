@@ -1,0 +1,61 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.6.33829.357
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "nswag", "nswag", "{9C6C73C7-14C4-4F19-BD60-EC7B703D588C}"
+	ProjectSection(SolutionItems) = preProject
+		src\nswag\AppStore.nswag = src\nswag\AppStore.nswag
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "_misc", "_misc", "{5D925D2D-0E6C-4CF3-B154-A1D500F2EEAB}"
+	ProjectSection(SolutionItems) = preProject
+		info.json = info.json
+	EndProjectSection
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "AppStore.V1", "src\AppStore.V1\AppStore.V1.csproj", "{E337C232-11D7-4D77-A0CA-378188150E2F}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "AppStore.OpenApi", "src\AppStore.OpenApi\AppStore.OpenApi.csproj", "{C8ED5FA4-6017-4B20-BD1E-77B26D64FE93}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "AppStore.Client", "src\AppStore.Client\AppStore.Client.csproj", "{1F023633-C548-48B9-96E5-B6E63FB16E1F}"
+	ProjectSection(ProjectDependencies) = postProject
+		{C8ED5FA4-6017-4B20-BD1E-77B26D64FE93} = {C8ED5FA4-6017-4B20-BD1E-77B26D64FE93}
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "openapi", "openapi", "{07999413-0A32-4EAD-BC34-52585A2C7972}"
+	ProjectSection(SolutionItems) = preProject
+		src\openapi\AppStore.v1.json = src\openapi\AppStore.v1.json
+	EndProjectSection
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "AppStore.V1.Messages", "src\AppStore.V1.Messages\AppStore.V1.Messages.csproj", "{F9DAAB26-654F-4647-8C0A-4210B75A6DEC}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{E337C232-11D7-4D77-A0CA-378188150E2F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E337C232-11D7-4D77-A0CA-378188150E2F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E337C232-11D7-4D77-A0CA-378188150E2F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E337C232-11D7-4D77-A0CA-378188150E2F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{C8ED5FA4-6017-4B20-BD1E-77B26D64FE93}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C8ED5FA4-6017-4B20-BD1E-77B26D64FE93}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C8ED5FA4-6017-4B20-BD1E-77B26D64FE93}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C8ED5FA4-6017-4B20-BD1E-77B26D64FE93}.Release|Any CPU.Build.0 = Release|Any CPU
+		{1F023633-C548-48B9-96E5-B6E63FB16E1F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{1F023633-C548-48B9-96E5-B6E63FB16E1F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{1F023633-C548-48B9-96E5-B6E63FB16E1F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{1F023633-C548-48B9-96E5-B6E63FB16E1F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{F9DAAB26-654F-4647-8C0A-4210B75A6DEC}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F9DAAB26-654F-4647-8C0A-4210B75A6DEC}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F9DAAB26-654F-4647-8C0A-4210B75A6DEC}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F9DAAB26-654F-4647-8C0A-4210B75A6DEC}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {5DE71351-DC3F-4E17-8AE3-443815BF1289}
+	EndGlobalSection
+EndGlobal

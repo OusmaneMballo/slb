@@ -1,0 +1,294 @@
+parameters:
+- name: component
+  type: string
+  default: -skip-
+- name: configuration
+  type: string
+  default: release
+- name: unittest
+  type: boolean
+  default: true
+- name: maxcpu
+  type: number
+  default: 4
+- name: allowSonarQubeAnalysis
+  type: boolean
+  default: true
+- name: testArguments
+  type: string
+  default: /Platform:x64
+- name: skipWhiteSource
+  type: boolean
+  default: false
+- name: job_name
+  type: string
+- name: codeSigning
+  type: string
+  default: default
+- name: pluginStoreBaseUrl
+  type: string
+  default: default
+- name: runtime
+  type: string
+  default: win-x64
+- name: npmrcPath
+  type: string
+  default: ''
+- name: pkgjsonPath
+  type: string
+  default: ''
+- name: injectAuthToken
+  type: boolean
+  default: false
+- name: runWebQA
+  type: boolean
+  default: false
+- name: runWebLint
+  type: boolean
+  default: false
+- name: allowPluginPublish
+  type: boolean
+  default: false
+- name: publishArtifacts
+  type: boolean
+  default: true
+- name: createPluginChoco
+  type: boolean
+  default: false
+- name: updatePackageJsonVersion
+  type: boolean
+  default: false
+- name: downloadThirdPartyDependencies
+  type: boolean
+  default: false
+- name: cleanMongo
+  type: boolean
+  default: false
+
+steps:
+- task: PowerShell@2
+  displayName: setup
+  env:
+    P_COMPONENT: ${{ parameters.component }}
+    P_CONFIGURATION: ${{ parameters.configuration }}
+    P_MAXCPU: ${{ parameters.maxcpu }}
+    P_SONARQUBE: ${{ parameters.allowSonarQubeAnalysis }}
+    P_TESTARGS: ${{ parameters.testArguments }}
+    P_SONAR_PAT: $(SONARQUBE_PAT)
+    P_SONAR_PR_PAT: $(SONARQUBE_PR_DECORATION_PAT)
+    P_PLUGINSTORE_BASEURL: ${{ parameters.pluginStoreBaseUrl }}
+    P_CREATEPLUGINCHOCO: ${{ parameters.createPluginChoco }}
+  inputs:
+    filePath: './_config/scripts/setup-steps.ps1'
+    arguments: ${{ parameters.codeSigning }}
+
+- template: /_config/download_whitesource_agent_windows.yaml
+
+- task: UseNode@1
+  displayName: setup node
+  inputs:
+    version: '18.13.0'
+  condition: succeeded()
+
+- ${{ if eq(parameters.updatePackageJsonVersion, 'true') }}:
+  - task: PowerShell@1
+    displayName: update package.json version
+    inputs:
+      scriptName: '_config/tools.ps1'
+      arguments: 'Update-NpmPackagesVersion $(PLNKCI_COMPONENT)/${{ parameters.pkgjsonPath }}'
+    condition: and(succeeded(), ne('${{ parameters.pkgjsonPath }}', ''))
+
+- task: PowerShell@2
+  displayName: 'inject token in .npmrc file'
+  inputs:
+    targetType: filePath
+    filePath: $(System.DefaultWorkingDirectory)/_config/scripts/injectToken.ps1
+  env:
+    NPM_AUTH_KEY: $(NPM_AUTH_KEY)
+    NPMRC_PATH: ${{ parameters.npmrcPath }}
+  condition: and(succeeded(), ${{ parameters.injectAuthToken }}, ne('${{ parameters.npmrcPath }}', ''))
+
+- task: NuGetAuthenticate@1
+
+- task: npmAuthenticate@0
+  displayName: npm Authenticate
+  inputs:
+    workingFile: '$(PLNKCI_COMPONENT)/${{ parameters.npmrcPath }}'
+  condition: and(succeeded(), ne('${{ parameters.npmrcPath }}', ''))
+
+- task: Npm@1
+  displayName: npm install
+  inputs:
+    workingDir: '$(PLNKCI_COMPONENT)/${{ parameters.pkgjsonPath }}'
+    verbose: false,
+    command: custom
+    customCommand: "install --legacy-peer-deps"
+  condition: and(succeeded(), ne('${{ parameters.pkgjsonPath }}', ''))
+
+- task: Npm@1
+  displayName: web lint
+  inputs:
+    workingDir: '$(PLNKCI_COMPONENT)/${{ parameters.pkgjsonPath }}'
+    verbose: false
+    command: custom
+    customCommand: run lint
+  condition: and(succeeded(), ${{ parameters.runWebLint }}, ne('${{ parameters.pkgjsonPath }}', ''))
+
+- task: Npm@1
+  displayName: web build
+  inputs:
+    workingDir: '$(PLNKCI_COMPONENT)/${{ parameters.pkgjsonPath }}'
+    verbose: false
+    command: custom
+    customCommand: run build:web-plugin:prod
+  condition: and(succeeded(), ne('${{ parameters.pkgjsonPath }}', ''))
+
+- task: Npm@1
+  displayName: web tests
+  inputs:
+    workingDir: '$(PLNKCI_COMPONENT)/${{ parameters.pkgjsonPath }}'
+    verbose: false
+    command: custom
+    customCommand: run test
+  condition: and(succeeded(), ${{ parameters.runWebQA }}, ne('${{ parameters.pkgjsonPath }}', ''))
+
+- task: PowerShell@1
+  displayName: update assembly info
+  inputs:
+    scriptName: '_config/tools.ps1'
+    arguments: 'Update-AssemblyInfo $(PLNKCI_COMPONENT)'
+
+- ${{ if eq(parameters.allowSonarQubeAnalysis, 'true') }}:
+  - task: SonarQubePrepare@6
+    displayName: prepare sonarqube analysis
+    inputs:
+      SonarQube: 'slb-slm-sonarqube-server'
+      scannerMode: "MSBuild"
+      projectKey: 'DrillOps.Rig.${{ parameters.component }}'
+      projectName: 'DrillOps.Rig.${{ parameters.component }}'
+      extraProperties: |
+        sonar.projectKey=DrillOps.Rig.$(PLNKCI_COMPONENT)
+        sonar.projectName=DrillOps.Rig.$(PLNKCI_COMPONENT)
+        sonar.projectBaseDir=$(System.DefaultWorkingDirectory)\$(PLNKCI_COMPONENT)
+        sonar.verbose=true
+        sonar.coverage.exclusions="**/*.spec.ts"
+        sonar.exclusions='**/*.xml,**/*.XML,**/*.json,test/**/*, **/node_modules/** ,**/dist/**/*,**/deploy/**/*,**/jest.*'
+        sonar.javascript.lcov.reportPaths= "$(System.DefaultWorkingDirectory)/$(PLNKCI_COMPONENT)/${{ parameters.pkgjsonPath }}/coverage/lcov.info"
+      #  sonar.log.level=TRACE
+    condition: succeeded()
+    continueOnError: true
+
+- ${{ if eq(parameters.cleanMongo, 'true') }}:
+    - task: PowerShell@1
+      displayName: clean mongo
+      inputs:
+        scriptType: inlineScript
+        inlineScript: |
+          write-output "Databases before clean:"
+          mongo --quiet --eval "db.getMongo().getDBNames()"
+          write-output "Cleaning mongo..."
+          mongo --quiet --eval "db.getMongo().getDBNames().filter(d => d !== 'admin' && d !== 'config' && d !== 'local').forEach(d => db.getSiblingDB(d).dropDatabase())"
+          write-output "Databases after clean:"
+          mongo --quiet --eval "db.getMongo().getDBNames()"
+      condition: succeeded()
+
+- task: BatchScript@1
+  displayName: build
+  env:
+    CERT_SIGN_AZ_KV_SECRET: $(CERT_SIGN_AZ_KV_SECRET)
+    SNYK_AUTH: $(SNYK_AUTH)
+    PRISM_PRD_CLIENT_SECRET: $(PRISM_PRD_CLIENT_SECRET)
+    PRISM_P4D_CLIENT_SECRET: $(PRISM_P4D_CLIENT_SECRET)
+  inputs:
+    filename: './_config/scripts/build.bat'
+    arguments: '$(PLNKCI_COMPONENT) $(PLNKCI_CONFIGURATION) $(PLNKCI_MAXCPU) ${{ parameters.runtime }} ${{ parameters.downloadThirdPartyDependencies }}'
+    workingFolder: .
+
+- ${{ if eq(parameters.allowPluginPublish, 'true') }}:
+  - task: PowerShell@2
+    displayName: ${{ format('{0} - create and publish package', parameters.component) }}
+    inputs:
+      targetType: filePath
+      workingDirectory: "$(PLNKCI_COMPONENT)/web"
+      filePath: "$(PLNKCI_COMPONENT)/web/build.ps1"
+      condition: and(succeeded(), ne('${{ parameters.pkgjsonPath }}', ''))
+    continueOnError: true
+
+- ${{ if eq(parameters.allowSonarQubeAnalysis, 'true') }}:
+  - task: SonarQubeAnalyze@6
+    displayName: run sonarqube analysis
+    condition: succeeded()
+    continueOnError: true
+
+- ${{ if eq(parameters.allowPluginPublish, 'true') }}:
+  - task: CopyFiles@2
+    displayName: ${{ format('{0} - copy npm artifacts', parameters.component) }}
+    inputs:
+      SourceFolder: '$(PLNKCI_COMPONENT)/web'
+      Contents: |
+        dist/**/*.tgz
+      TargetFolder: '$(PLNKCI_COMPONENT)/deploy'
+      condition: and(succeeded())
+
+- task: CopyFiles@2
+  displayName: ${{ format('{0} - artifacts', parameters.component) }}
+  inputs:
+    SourceFolder: '$(PLNKCI_COMPONENT)/deploy'
+    Contents: |
+      **.nupkg
+      **.msi
+      **.plx
+      **/*.tgz
+    TargetFolder: '_artifacts/packages/$(PLNKCI_COMPONENT)'
+
+- ${{ if eq(parameters.unittest, 'true') }}:
+  - task: PublishTestResults@2
+    displayName: test results
+    inputs:
+      testResultsFormat: VSTest
+      testResultsFiles: '$(PLNKCI_COMPONENT)/**/TestResults/*.trx'
+      mergeTestResults: true
+      testRunTitle: '$(PLNKCI_COMPONENT)'
+
+  - task: BatchScript@1
+    displayName: test failure check
+    inputs:
+      filename: '_config/tools.bat'
+      arguments: 'Analyze $(PLNKCI_COMPONENT)/TestResults'
+      workingFolder: .
+
+- task: PowerShell@2
+  displayName: WhiteSource scan
+  inputs:
+    filePath: '_config/scripts/whitesource-scan.ps1'
+    arguments: '$(Agent.ToolsDirectory)'
+    errorActionPreference: silentlyContinue
+    ignoreLASTEXITCODE: true
+  condition: and(succeeded(), eq(variables['Build.SourceBranchName'], 'master'), not(${{ parameters.skipWhiteSource }}))
+
+- task: CopyFiles@2
+  displayName: copy artifacts to staging
+  inputs:
+    SourceFolder: _artifacts
+    TargetFolder: '$(build.artifactstagingdirectory)'
+  condition: succeededOrFailed()
+
+- ${{ if eq(parameters.publishArtifacts, 'true') }}:
+  - task: PublishBuildArtifacts@1
+    displayName: push artifacts
+    inputs:
+      PathtoPublish: '$(build.artifactstagingdirectory)'
+      ArtifactName: artifacts
+      publishLocation: Container
+    condition: succeededOrFailed()
+
+- task: PowerShell@1
+  displayName: cleanup
+  continueOnError: true
+  inputs:
+    scriptType: 'filePath'
+    errorActionPreference: continue
+    failOnStderr: false
+    ignoreLASTEXITCODE: true
+    scriptName: '_config/scripts/cleanup.ps1'
+  condition: succeededOrFailed()

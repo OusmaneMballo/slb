@@ -1,0 +1,73 @@
+<div class="main">
+  <sdo-progress-bar [mode]="'indeterminate'"
+    *ngIf="attachmentStore.loading() || attachmentStore.uploading()"></sdo-progress-bar>
+
+  <div class="file-upload">
+    <div class="file-upload-header">
+      <input #fileInput class="upload-hidden" type="file" sdoFileSelect [uploader]="fileUploader"
+        placeholder="Upload file" accept="{{attachmentStore.acceptedFiles().toString()}}"
+        (fileSelected)="uploadFile($event)" [multiple]="'multiple'" />
+
+      <sdo-button [type]="ups.ButtonType().Link" [color]="ups.SdoThemePalette().Primary" (click)="fileInput.click()" [disabled]="uis.isReader()"
+        [hidden]="isVisible()"><sdo-icon svgIcon="add"></sdo-icon> Add
+        Attachment
+      </sdo-button>
+    </div>
+
+    <table class="sdo-panel" mat-table [dataSource]="tableDataSource()">
+      <ng-container cdkColumnDef="name">
+        <mat-header-cell *matHeaderCellDef>Name</mat-header-cell>
+        <mat-cell *matCellDef="let attachment">
+          <sdo-icon class="file-icon" [svgIcon]="getIconName(attachment.name)"></sdo-icon>
+          {{ attachment?.name }}
+        </mat-cell>
+      </ng-container>
+
+      <ng-container cdkColumnDef="size">
+        <mat-header-cell *matHeaderCellDef>Size</mat-header-cell>
+        <mat-cell *matCellDef="let attachment">
+          {{ formatFileSize(attachment.length) }}
+        </mat-cell>
+      </ng-container>
+
+      <ng-container cdkColumnDef="dateAttached">
+        <mat-header-cell *matHeaderCellDef>Date Attached</mat-header-cell>
+        <mat-cell *matCellDef="let attachment">
+          {{ attachment?.createdDate | dateFormatPipe }}
+        </mat-cell>
+      </ng-container>
+
+      <ng-container cdkColumnDef="download">
+        <mat-header-cell *matHeaderCellDef>&nbsp;</mat-header-cell>
+        <mat-cell *matCellDef="let attachment">
+          <a download [attachment]="attachment"><sdo-button [type]="ups.ButtonType().Icon"
+              [disabled]="attachmentStore.loading() || attachmentStore.uploading()"><sdo-icon
+                svgIcon="download"></sdo-icon></sdo-button>
+          </a>
+        </mat-cell>
+      </ng-container>
+
+
+      <ng-container cdkColumnDef="remove">
+        <mat-header-cell *matHeaderCellDef>&nbsp;</mat-header-cell>
+        <mat-cell *matCellDef="let attachment">
+          <sdo-button [type]="ups.ButtonType().Icon" (click)="removeFile(attachment)"
+            [color]="ups.SdoThemePalette().Danger"
+            [hidden]="isVisible()"><sdo-icon
+              svgIcon="remove"></sdo-icon></sdo-button>
+
+        </mat-cell>
+      </ng-container>
+
+      <mat-header-row *matHeaderRowDef="columnsToDisplay; sticky:true"></mat-header-row>
+      <mat-row *matRowDef="let attachment; columns: columnsToDisplay"></mat-row>
+
+      <tr class="mat-row" *matNoDataRow>
+        <td *ngIf="attachmentStore.attachments().length<=0" class="mat-cell align-center"
+          colspan="columnsToDisplay.length">
+          No attachments have been added</td>
+      </tr>
+    </table>
+
+  </div>
+</div>

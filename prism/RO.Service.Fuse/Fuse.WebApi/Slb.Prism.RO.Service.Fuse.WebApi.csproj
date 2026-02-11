@@ -1,0 +1,37 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Platforms>AnyCPU;x64;x86</Platforms>
+    <GenerateDocumentationFile>True</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);1591</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="AutoMapper" Version="13.0.1" />
+    <PackageReference Include="NuGet.Versioning" Version="6.11.0" />
+    <PackageReference Include="SendGrid" Version="9.29.3" />
+    <PackageReference Include="SendGrid.Extensions.DependencyInjection" Version="1.0.1" />
+    <PackageReference Include="Slb.Planck.Apis.AppStore.Client" Version="35.1.14" />
+    <PackageReference Include="Slb.Planck.Apis.AppStore.V1.Messages" Version="35.1.14" />
+    <PackageReference Include="Slb.Planck.Apis.Plugins.Messages" Version="35.1.40" />
+    <PackageReference Include="Swashbuckle.AspNetCore" Version="6.7.3" />
+    <PackageReference Include="Slb.Prism.Shared.Library.CircuitBreaker.WebAPI" Version="3.2.0.9351234" />
+    <PackageReference Include="Slb.Prism.Shared.Library.Discovery" Version="3.2.0.9356767" />
+    <PackageReference Include="Slb.Prism.Shared.Library.Security.Token" Version="2.2.2.9351300" />
+    <PackageReference Include="Slb.Prism.Shared.Library.Logging.AKS" Version="2.6.4" />
+    <PackageReference Include="Slb.Prism.Shared.Library.Logging.AspNetCore" Version="2.6.4" />
+    <PackageReference Include="Slb.Prism.Shared.Library.MongoDB" Version="2.4.0.9351286" />
+    <PackageReference Include="Azure.Storage.Blobs" Version="12.21.2" />
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="8.0.8" />
+    <PackageReference Include="Microsoft.AspNetCore.Mvc.NewtonsoftJson" Version="8.0.8" />
+  </ItemGroup>
+
+  <ItemGroup>
+	<None Remove="Resources\basic-template-html.txt" />
+    <EmbeddedResource Include="Resources\basic-template-html.txt">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </EmbeddedResource>
+  </ItemGroup>
+</Project>

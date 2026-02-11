@@ -1,0 +1,69 @@
+@import "@sdo/web-components/theming";
+
+.sdo-import-well-monitoring-settings__content {
+    height: 100%;
+    width: 100%;
+    font-size: var(--sdo-font-size);
+    overflow: hidden;
+    color: var(--sdo-theme-foreground-secondary-text);
+
+    .mat-horizontal-stepper-header-container {
+        display: none;
+    }
+
+    .mat-horizontal-content-container,
+    .mat-horizontal-stepper-content,
+    .mat-stepper-horizontal {
+        height: inherit;
+        padding: 0;
+        background: none;
+    }
+
+    .mat-checkbox {
+        text-transform: capitalize;
+        color: var(--sdo-theme-foreground-text);
+        cursor: pointer;
+    }
+}
+
+.sdo-import-well-monitoring-settings__file-upload {
+    height: inherit;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    border-width: 0.2rem;
+    border-style: dashed;
+    text-align: center;
+    color: var(--sdo-theme-grey-light-400);
+
+    .sdo-import-well-monitoring-settings__file-upload-icon {
+        width: 100%;
+        height: 10rem;
+    }
+}
+
+.sdo-import-well-monitoring-settings__import-error {
+    border-color: var(--sdo-theme-danger-default);
+}
+
+.sdo-import-well-monitoring-settings__import-over {
+    border-color: var(--sdo-theme-grey-400);
+}
+
+.sdo-import-well-monitoring-settings__title {
+    font-family: var(--sdo-font-family-bold);
+    font-size: 2.4rem;
+}
+
+.sdo-import-well-monitoring-settings__file-upload-paragraph--error {
+    color: var(--sdo-theme-danger-default);
+}
+
+.sdo-import-well-monitoring-settings__file-upload-hidden {
+    opacity: 0;
+    position: absolute;
+    width: 0;
+    display: none;
+    left: 0;
+}

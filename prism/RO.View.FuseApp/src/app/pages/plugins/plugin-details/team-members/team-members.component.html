@@ -1,0 +1,47 @@
+<div class="main">
+    <sdo-progress-bar [mode]="'indeterminate'" *ngIf="sps.loading()"></sdo-progress-bar>
+
+    <div class="file-upload">
+        <div class="file-upload-header">
+            <sdo-button [type]="ups.ButtonType().Link" [color]="ups.SdoThemePalette().Primary" (click)="addMember()"
+                [disabled]="disableFormButton()">
+                <sdo-icon svgIcon="add"></sdo-icon>
+                Add Member
+            </sdo-button>
+        </div>
+        <table class="sdo-panel" mat-table [dataSource]="tableDataSource()">
+            <ng-container cdkColumnDef="name">
+                <mat-header-cell *matHeaderCellDef>Name</mat-header-cell>
+                <mat-cell *matCellDef="let user">
+                    {{ user?.displayName }}
+                </mat-cell>
+            </ng-container>
+
+            <ng-container cdkColumnDef="email">
+                <mat-header-cell *matHeaderCellDef>Email</mat-header-cell>
+                <mat-cell *matCellDef="let user">
+                    {{ user?.email }}
+                </mat-cell>
+            </ng-container>
+
+            <ng-container cdkColumnDef="remove">
+                <mat-header-cell *matHeaderCellDef>&nbsp;</mat-header-cell>
+                <mat-cell *matCellDef="let user">
+                    <sdo-button [type]="ups.ButtonType().Icon" (click)="removeMember(user)"
+                    [disabled]="disableFormButton()"
+                        [color]="ups.SdoThemePalette().Danger"><sdo-icon svgIcon="delete"></sdo-icon></sdo-button>
+                </mat-cell>
+            </ng-container>
+
+            <mat-header-row *matHeaderRowDef="columnsToDisplay; sticky:true"></mat-header-row>
+            <mat-row *matRowDef="let user; columns: columnsToDisplay"></mat-row>
+
+            <tr class="mat-row" *matNoDataRow>
+                <td *ngIf="sps.plugin()?.team?.length<=0" class="mat-cell align-center"
+                    colspan="columnsToDisplay.length">
+                    No members have been added</td>
+            </tr>
+        </table>
+
+    </div>
+</div>

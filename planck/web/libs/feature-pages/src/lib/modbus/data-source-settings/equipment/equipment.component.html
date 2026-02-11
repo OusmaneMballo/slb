@@ -1,0 +1,55 @@
+<div
+  [ngClass]="
+    this.invalidEquipment
+      ? 'equipment-card-container error'
+      : 'equipment-card-container'
+  "
+>
+  <div sdoTooltip [message]="errorTooltipMessage" class="header">
+    <div [ngClass]="expanded ? 'title' : 'title title-collapsed'">
+      {{ equipment.name }}
+    </div>
+    <ng-container *ngIf="!expanded">
+      <div class="subtitle">
+        <div class="label-value-pair">
+          <span>Server ID</span>
+          <div class="server-id">{{ equipment.serverId }}</div>
+        </div>
+        <div class="label-value-pair">
+          <span>Register</span>
+          <div class="function-code">
+            {{ enumNumberToString(equipment.functionCode) }}
+          </div>
+        </div>
+      </div>
+    </ng-container>
+
+    <div class="action-items">
+      <sdo-button
+        class="sdo-button-size"
+        [type]="ButtonType.Icon"
+        [color]="SdoThemePalette.Primary"
+        (buttonClick)="onEdit()"
+      >
+        <sdo-icon svgIcon="chevron-up" *ngIf="expanded"></sdo-icon>
+        <sdo-icon svgIcon="chevron-down" *ngIf="!expanded"></sdo-icon>
+      </sdo-button>
+      <sdo-button
+        class="sdo-button-size"
+        [type]="ButtonType.Icon"
+        [color]="SdoThemePalette.Primary"
+        (buttonClick)="onDelete()"
+      >
+        <sdo-icon svgIcon="delete"></sdo-icon>
+      </sdo-button>
+    </div>
+  </div>
+  <div [style.display]="expanded ? 'flex' : 'none'" class="content">
+    <sdo-form
+      [dynamicFieldDescriptors]="dynamicFieldDescriptors"
+      [value]="formModel"
+      (validationComplete)="onValidationComplete($event)"
+    >
+    </sdo-form>
+  </div>
+</div>

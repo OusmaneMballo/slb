@@ -1,0 +1,78 @@
+<sdo-page-with-action-bar>
+  <sdo-action-bar class="sdo-panel">
+    <sdo-button left class="sdo-action-button right-border" [color]="SdoThemePalette.Primary" [type]="ButtonType.Link"
+      (buttonClick)="restoreBuilds()" [hidden]="!this.uis.isContributor()" [disabled]="selection().selected.length===0">
+      <sdo-icon svgIcon="reset"></sdo-icon>
+      Restore
+    </sdo-button>
+    <div left>
+      <sdo-search [placeholder]="'Search'" (change)="onSearchChange($event.target.value)" [disabled]="bs.loading()"
+        [text]="bs.filter().searchString"></sdo-search>
+    </div>
+  </sdo-action-bar>
+
+  <div main-content class="table-container  sdo-panel sdo-bg-l2">
+    <table [hidden]="bs.loading()" mat-table [dataSource]="tableDataSource" matSort matSortActive="createdDate"
+      matSortDirection="desc" #sort="matSort">
+      
+      <ng-container cdkColumnDef="select">
+        <mat-header-cell *matHeaderCellDef>
+          &nbsp;
+        </mat-header-cell>
+        <mat-cell *matCellDef="let build" [hidden]="!this.uis.isContributor()">
+          <sdo-checkbox (click)="$event.stopPropagation()" (change)="$event ? selection().toggle(build) : null"
+            [checked]="selection().isSelected(build)"></sdo-checkbox>
+        </mat-cell>
+      </ng-container>
+
+      <ng-container cdkColumnDef="version">
+        <mat-header-cell *matHeaderCellDef mat-sort-header sortActionDescription="Sort by version">
+          Package Version
+        </mat-header-cell>
+        <mat-cell *matCellDef="let build">
+          {{ build?.version }}
+        </mat-cell>
+      </ng-container>
+
+      <ng-container cdkColumnDef="shortDescription">
+        <mat-header-cell *matHeaderCellDef mat-sort-header sortActionDescription="Sort by description">
+          Description
+        </mat-header-cell>
+        <mat-cell *matCellDef="let build">
+          {{ build?.shortDescription }}
+        </mat-cell>
+      </ng-container>
+
+      <!-- Date Added Column -->
+      <ng-container cdkColumnDef="createdDate">
+        <mat-header-cell *matHeaderCellDef mat-sort-header sortActionDescription="Sort by creation date">
+          Created Date
+        </mat-header-cell>
+        <mat-cell *matCellDef="let build">
+          {{ build?.createdDate | dateFormatPipe }}
+        </mat-cell>
+      </ng-container>
+
+      <ng-container cdkColumnDef="artifact">
+        <mat-header-cell *matHeaderCellDef>
+          Artifact
+        </mat-header-cell>
+        <mat-cell *matCellDef="let build">
+          <a href="{{build.packageUrl}}" target="_blank"><sdo-button [type]="ButtonType.Link"
+              [color]="SdoThemePalette.Primary">
+              <sdo-icon svgIcon="download"></sdo-icon>
+            </sdo-button></a>
+        </mat-cell>
+      </ng-container>
+
+      <mat-header-row *matHeaderRowDef="columnsToDisplay; sticky:true"></mat-header-row>
+      <mat-row *matRowDef="let build; columns: columnsToDisplay"></mat-row>
+
+      <!-- Row shown when there is no matching data. -->
+      <tr class="mat-row" *matNoDataRow>
+        <td class="mat-cell align-center" #noData colspan="columnsToDisplay.length">
+          {{bs.getNoDataMessage()}}</td>
+      </tr>
+    </table>
+  </div>
+</sdo-page-with-action-bar>

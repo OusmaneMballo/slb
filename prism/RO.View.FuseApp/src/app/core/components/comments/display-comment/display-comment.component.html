@@ -1,0 +1,10 @@
+<div class="main-content">
+  <div class="row">
+    <sdo-avatar [name]="comment?.user?.displayName" [id]="comment?.user?.id"></sdo-avatar>
+    <div class="column">
+      <div class="comment-title">{{ comment?.user?.displayName }}</div>
+      <div class="comment-date">{{ comment?.createdDate | dateFormatPipe }}</div>
+      <div class="comment-content">{{ comment?.message }}</div>
+    </div>
+  </div>
+</div>

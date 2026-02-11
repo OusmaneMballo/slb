@@ -1,0 +1,39 @@
+# For more info on HTTP files go to https://aka.ms/vs/httpfile
+
+@version = v1
+@hostname = localhost
+@port = 54321
+@base_url =  http://{{hostname}}:{{port}}/api/{{version}}/opcua
+
+POST {{base_url}}/connectAnonymously
+Content-Type: application/json
+
+{
+  "applicationId": "SampleOpcUaClient",
+  "uri": "opc.tcp://localhost:61510/SampleServer"
+}
+
+### closeConnection
+POST {{base_url}}/closeConnection
+Content-Type: application/json
+
+{
+  "connectionId": "f4269a6d-ca55-4f65-a8b6-bf01b1fccc3d"
+}
+
+### readNodes
+GET {{base_url}}/readNodes
+Content-Type: application/json
+
+{
+  "connectionId": "d370ab0f-1d6e-4a7e-8db8-ea25ad39e2aa",
+  "NodeIds": ["nodeId0","nodeId1","nodeId2"]
+}
+
+### getConnectionState
+GET {{base_url}}/getConnectionState
+Content-Type: application/json
+
+{
+  "connectionId": "d370ab0f-1d6e-4a7e-8db8-ea25ad39e2aa"
+}

@@ -1,0 +1,15 @@
+{
+    "configurations": {
+      "drillopsdocumentation": {
+        "skip_app_build": true,
+        "skip_api_build": true,
+        "appLocation": "./",
+        "outputLocation": "../_docs-bin",
+        "apiLocation": "",
+        "configFileLocation": ".",
+        "env": "production",
+        "appName": "drillopsdoc",
+        "resourceGroup": "staticwebpage"
+      }
+    }
+  }

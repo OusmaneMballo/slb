@@ -1,0 +1,63 @@
+<mxfile host="Electron" modified="2023-07-11T14:09:44.199Z" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/21.5.1 Chrome/112.0.5615.204 Electron/24.6.0 Safari/537.36" etag="Qgq9-t39Lm47VPGs8ZH1" version="21.5.1" type="device">
+  <diagram name="Page-1" id="x--SZ-n0RJra-S2HdNnm">
+    <mxGraphModel dx="2074" dy="2314" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="yhFHMXV6wO9wxjVNP4Az-1" value="" style="strokeColor=#000000;" parent="1" vertex="1">
+          <mxGeometry y="-680" width="840" height="190" as="geometry" />
+        </mxCell>
+        <mxCell id="yhFHMXV6wO9wxjVNP4Az-3" value="" style="shadow=1;fillColor=#A2C4C9;strokeColor=default;" parent="1" vertex="1">
+          <mxGeometry x="50" y="-650" width="170" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="yhFHMXV6wO9wxjVNP4Az-4" value="Api Gateway&#xa;Message Hub" style="shadow=1;fillColor=#A2C4C9;strokeColor=default;" parent="1" vertex="1">
+          <mxGeometry x="350" y="-650" width="170" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="yhFHMXV6wO9wxjVNP4Az-13" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;dashed=1;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" parent="1" source="yhFHMXV6wO9wxjVNP4Az-7" target="yhFHMXV6wO9wxjVNP4Az-3" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="710" y="-510" />
+              <mxPoint x="135" y="-510" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="yhFHMXV6wO9wxjVNP4Az-14" value="RPC (for custom events only)" style="edgeLabel;align=center;verticalAlign=middle;resizable=0;points=[];" parent="yhFHMXV6wO9wxjVNP4Az-13" vertex="1" connectable="0">
+          <mxGeometry x="-0.0431" y="-1" relative="1" as="geometry">
+            <mxPoint x="2" y="-9" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="yhFHMXV6wO9wxjVNP4Az-7" value="UI" style="shadow=1;fillColor=#A2C4C9;strokeColor=default;" parent="1" vertex="1">
+          <mxGeometry x="620" y="-650" width="180" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="yhFHMXV6wO9wxjVNP4Az-8" value="" style="endArrow=classic;rounded=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;" parent="1" source="yhFHMXV6wO9wxjVNP4Az-3" target="yhFHMXV6wO9wxjVNP4Az-4" edge="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="390" y="-620" as="sourcePoint" />
+            <mxPoint x="440" y="-670" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="yhFHMXV6wO9wxjVNP4Az-10" value="RabbitMq" style="edgeLabel;align=center;verticalAlign=middle;resizable=0;points=[];" parent="yhFHMXV6wO9wxjVNP4Az-8" vertex="1" connectable="0">
+          <mxGeometry x="-0.0031" y="-1" relative="1" as="geometry">
+            <mxPoint y="-11" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="yhFHMXV6wO9wxjVNP4Az-9" value="" style="endArrow=classic;rounded=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;" parent="1" source="yhFHMXV6wO9wxjVNP4Az-4" target="yhFHMXV6wO9wxjVNP4Az-7" edge="1">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="450" y="-530" as="sourcePoint" />
+            <mxPoint x="540" y="-530" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="yhFHMXV6wO9wxjVNP4Az-11" value="SignalR" style="edgeLabel;align=center;verticalAlign=middle;resizable=0;points=[];" parent="yhFHMXV6wO9wxjVNP4Az-9" vertex="1" connectable="0">
+          <mxGeometry x="-0.1723" y="-2" relative="1" as="geometry">
+            <mxPoint y="-12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="yhFHMXV6wO9wxjVNP4Az-16" value="Unit &#xa;Conversion" style="rounded=0;rotation=-90;fillColor=none;" parent="1" vertex="1">
+          <mxGeometry x="156.25" y="-633.75" width="80" height="47.5" as="geometry" />
+        </mxCell>
+        <mxCell id="smoLMJyhS346KyfvoRvl-1" value="Plugin &#xa;(back-end service)" style="text;align=center;" parent="1" vertex="1">
+          <mxGeometry x="53" y="-635" width="117" height="50" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

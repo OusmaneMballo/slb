@@ -1,0 +1,5 @@
+<label class="radio-set-label">Theme preference</label>
+<sdo-radio-group (change)="onThemeRadioChange($event)">
+    <sdo-radio-button color="primary" value="light" [checked]="isLightMode()">Light</sdo-radio-button>
+    <sdo-radio-button color="primary" value="dark" [checked]="isDarkMode()">Dark</sdo-radio-button>
+</sdo-radio-group>

@@ -1,0 +1,8 @@
+steps:
+- pwsh: |
+    py -3 -m pip --disable-pip-version-check install requests python-dateutil
+    py -3 download_if_newer.py -u https://github.com/whitesource/unified-agent-distribution/releases/latest/download/wss-unified-agent.jar -f $(Agent.ToolsDirectory)\wss-unified-agent.jar
+  workingDirectory: $(Build.SourcesDirectory)/_config
+  displayName: whitesource agent update
+  ignoreLASTEXITCODE: true
+  condition: and(succeeded(), eq(variables['Build.SourceBranchName'], 'master'))

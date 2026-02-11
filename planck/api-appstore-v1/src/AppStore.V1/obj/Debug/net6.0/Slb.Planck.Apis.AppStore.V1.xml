@@ -1,0 +1,57 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>Slb.Planck.Apis.AppStore.V1</name>
+    </assembly>
+    <members>
+        <member name="T:Slb.Planck.Apis.AppStore.V1.AppStoreControllerBase">
+            <summary>
+            API that provides AppStore capabilities
+            </summary>
+        </member>
+        <member name="M:Slb.Planck.Apis.AppStore.V1.AppStoreControllerBase.Search(Slb.Planck.Apis.AppStore.V1.Messages.PluginSearchRequest,System.Threading.CancellationToken)">
+            <summary>
+            Search for plugins in AppStore
+            </summary>
+            <param name="request">Plugin Search request</param>
+            <param name="cancellationToken"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Slb.Planck.Apis.AppStore.V1.AppStoreControllerBase.Download(System.String,System.String,System.String,System.Threading.CancellationToken)">
+            <summary>
+            Download plugin from AppStore
+            </summary>
+            <param name="source">Artifactory repo</param>
+            <param name="id">Plugin id</param>
+            <param name="version">Plugin version</param>
+            <param name="cancellationToken"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Slb.Planck.Apis.AppStore.V1.AppStoreControllerBase.GetPlugin(System.String,System.String,System.String,System.Threading.CancellationToken)">
+            <summary>
+            Returns plugin metadata
+            </summary>
+            <param name="source">Artifactory repo</param>
+            <param name="id">Plugin id</param>
+            <param name="version">Plugin version</param>
+            <param name="cancellationToken"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Slb.Planck.Apis.AppStore.V1.AppStoreControllerBase.PublishToStore(Slb.Planck.Apis.AppStore.V1.Messages.PublishToStoreRequest,System.Threading.CancellationToken)">
+            <summary>
+            Publish a plugin to store
+            </summary>
+            <param name="request">PublishToStore request</param>
+            <param name="cancellationToken"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Slb.Planck.Apis.AppStore.V1.AppStoreControllerBase.HideFromStore(Slb.Planck.Apis.AppStore.V1.Messages.HideFromProductionRequest,System.Threading.CancellationToken)">
+            <summary>
+            Hide or unhide a release to store
+            </summary>
+            <param name="request"></param>
+            <param name="cancellationToken"></param>
+            <returns></returns>
+        </member>
+    </members>
+</doc>

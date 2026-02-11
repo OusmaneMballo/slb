@@ -1,0 +1,31 @@
+# visual studio folders
+.vs*/
+/**/bin
+/**/obj
+/**/packages
+.idea/
+!web/.vscode
+.DS_Store
+**/.history
+*.code-workspace
+
+# resharper
+/**/_ReSharper.Caches
+*.user
+
+# binaries
+*.dll
+*.exe
+*.plx
+
+# node modules
+node_modules/
+
+# Python
+.mypy_cache/
+.pytest_cache/
+__pycache__/
+.venv/
+
+# log file
+*.logx

@@ -1,0 +1,15 @@
+{
+  "type": "InternalImageDotNetCloud",
+  "name": "RO.Service.Fuse",
+  "buildAgent.template": "VS2022",
+  "compile.platform": "x64",
+  "releaseControlEnabled": true,
+  "pkg.nuspecPath": "Slb.Prism.RO.Service.Fuse.nuspec",
+  "pkg.nuspecIntPath": "Fuse.IntegrationTests/Slb.Prism.RO.Service.Fuse.IntegrationTests.nuspec",
+  "qc.utCoverageThreshold": 0,
+  "qc.duplicatedCodeThreshold": 50,
+  "it.envPrefix": "int.ro",
+  "it.runs": "NoAction",
+  "it.settingFilePath": "test.runsettings",
+  "pipelineTemplateVersion": "v3"
+}

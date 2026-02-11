@@ -1,0 +1,7 @@
+build/
+bin/
+venv/
+.venv/
+drillopsdocs.egg-info/
+freeze.txt
+requirements.txt

@@ -1,0 +1,6 @@
+<sdo-fuse-dashboard *ngIf="this.appGoodToStart()"
+    [applicationIcon]="''" [headerItems]="toolBarItems" [productName]="productName$ | async">
+
+    <sdo-app-nav [appItems]="(appItems$ | async)" header></sdo-app-nav>
+    <router-outlet content></router-outlet>
+</sdo-fuse-dashboard>

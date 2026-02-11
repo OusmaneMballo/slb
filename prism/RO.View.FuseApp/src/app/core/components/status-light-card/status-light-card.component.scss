@@ -1,0 +1,14 @@
+.status-light {
+  display: grid;
+  padding: 1rem;
+  gap: 1rem;
+  border-radius: 0.5rem;
+  width: 25rem;
+}
+
+
+
+.caption {
+  font-size: var(--sdo-font-size-caption);
+  font-weight: normal;
+}

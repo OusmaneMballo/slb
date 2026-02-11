@@ -1,0 +1,108 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>Slb.Planck.Apis.AppStore.V1.Messages</name>
+    </assembly>
+    <members>
+        <member name="T:Slb.Planck.Apis.AppStore.V1.Messages.HideFromProductionRequest">
+            <summary>
+            Request to hide or unhide a release to production store
+            </summary>
+        </member>
+        <member name="P:Slb.Planck.Apis.AppStore.V1.Messages.HideFromProductionRequest.Id">
+            <summary>
+            Release Id
+            </summary>
+        </member>
+        <member name="P:Slb.Planck.Apis.AppStore.V1.Messages.HideFromProductionRequest.Version">
+            <summary>
+            Release version
+            </summary>
+        </member>
+        <member name="P:Slb.Planck.Apis.AppStore.V1.Messages.HideFromProductionRequest.IsHidden">
+            <summary>
+            Release status. Prop used to do a roll-back
+            </summary>
+        </member>
+        <member name="T:Slb.Planck.Apis.AppStore.V1.Messages.PluginFeature">
+            <summary>Plugin user assignable features</summary>
+        </member>
+        <member name="P:Slb.Planck.Apis.AppStore.V1.Messages.PluginFeature.Id">
+            <summary>Feature unique id</summary>
+        </member>
+        <member name="P:Slb.Planck.Apis.AppStore.V1.Messages.PluginFeature.Name">
+            <summary>Feature friendly name</summary>
+        </member>
+        <member name="P:Slb.Planck.Apis.AppStore.V1.Messages.PluginFeature.Description">
+            <summary>Feature description</summary>
+        </member>
+        <member name="P:Slb.Planck.Apis.AppStore.V1.Messages.PluginFeature.Target">
+            <summary>Feature target application: setup / execution</summary>
+        </member>
+        <member name="P:Slb.Planck.Apis.AppStore.V1.Messages.PluginDependency.Name">
+            <summary>Package or Plugin Id</summary>
+        </member>
+        <member name="P:Slb.Planck.Apis.AppStore.V1.Messages.PluginDependency.Version">
+            <summary>Dependency version</summary>
+        </member>
+        <member name="P:Slb.Planck.Apis.AppStore.V1.Messages.PluginDependency.Description">
+            <summary>Dependency description</summary>
+        </member>
+        <member name="P:Slb.Planck.Apis.AppStore.V1.Messages.PluginResponse.Plugin">
+            <summary>
+            Plugin Details
+            </summary>
+        </member>
+        <member name="T:Slb.Planck.Apis.AppStore.V1.Messages.PluginSearchRequest">
+            <summary>
+            Plugin search request
+            </summary>
+        </member>
+        <member name="P:Slb.Planck.Apis.AppStore.V1.Messages.PluginSearchRequest.PlatformName">
+            <summary>
+            Platform name: drillops or heisenberg
+            </summary>
+        </member>
+        <member name="P:Slb.Planck.Apis.AppStore.V1.Messages.PluginSearchRequest.PlatformVersion">
+            <summary>
+            Minimum supported version
+            </summary>
+        </member>
+        <member name="P:Slb.Planck.Apis.AppStore.V1.Messages.PluginSearchRequest.FreeText">
+            <summary>
+            Search query
+            </summary>
+        </member>
+        <member name="P:Slb.Planck.Apis.AppStore.V1.Messages.PluginSearchRequest.Source">
+            <summary>
+            Source type: prod or dev
+            </summary>
+        </member>
+        <member name="P:Slb.Planck.Apis.AppStore.V1.Messages.PluginSearchRequest.MultipleVersions">
+            <summary>
+            Whether to return multiple versions per plugin
+            </summary>
+        </member>
+        <member name="P:Slb.Planck.Apis.AppStore.V1.Messages.PluginSearchResponse.Plugins">
+            <summary>
+            List of Plugins
+            </summary>
+        </member>
+        <member name="T:Slb.Planck.Apis.AppStore.V1.Messages.PublishToStoreRequest">
+            <summary>
+            Request to move a plugin to store to make it visible from DrillOps-Rig machines
+            </summary>
+        </member>
+        <member name="P:Slb.Planck.Apis.AppStore.V1.Messages.PublishToStoreRequest.Id">
+            <summary>
+            Id of the plugin
+            </summary>
+            
+        </member>
+        <member name="P:Slb.Planck.Apis.AppStore.V1.Messages.PublishToStoreRequest.Version">
+            <summary>
+            version of the plugin
+            </summary>
+        </member>
+    </members>
+</doc>

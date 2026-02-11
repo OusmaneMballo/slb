@@ -1,0 +1,45 @@
+
+.caption {
+  font-size: var(--sdo-font-size-caption);
+  //font-style: italic;
+  font-weight: normal;
+  color: var(--sdo-hint-text-color);
+}
+
+.title {
+  font-weight: bold;
+  font-size: var(--sdo-font-size-title);
+
+}
+
+.status {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.status-text {
+  padding: 0.4rem;
+}
+
+.space {
+  justify-content: space-between;
+}
+
+.separator {
+  background-color: var(--sdo-hint-text-color);
+}
+
+.row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 1rem;
+}
+
+.sub-header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  //height: var(--sdo-header-bar-height);
+}

@@ -1,0 +1,22 @@
+
+.bread-crumb {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: var(--sdo-app-bar-height);
+  background-color: var(--sdo-background-color);
+  border-bottom: var(--sdo-border);
+
+
+}
+
+
+
+
+.bread-crumb-content {
+  margin: 0 var(--sdo-spacing-s) 0;
+  padding: 0.2rem 0;
+  line-height: 2.1rem;
+  font-size: var(--sdo-font-size-title);
+  margin-bottom: 0;
+}

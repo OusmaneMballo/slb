@@ -1,0 +1,21 @@
+<div class="preview-table">
+  <ng-container *ngIf="(channelData$ | async).length; else noData">
+    <sdo-table
+      [columns]="columns"
+      [data]="channelData$ | async"
+      [config]="config"
+    >
+    </sdo-table>
+  </ng-container>
+  <ng-template #noData>
+    <sdo-icon
+      class="data-source-no-data-icon"
+      svgIcon="no-device-configured-empty"
+    >
+    </sdo-icon>
+    <div class="data-source-no-data-text">
+      No data being acquired from the device. Please check the device
+      configuration.
+    </div>
+  </ng-template>
+</div>

@@ -1,0 +1,66 @@
+<div class="sdo-panel sdo-bg-l2 release-body">
+  <!-- <sdo-sub-header [title]="(pageDataHandler.pageTitle$ | async)"></sdo-sub-header> -->
+  <div [style.display]="(bs.releaseCandidates().length > 0 || bs.productionBuilds().length > 0) ? 'grid' : 'none'"
+    class="release-content">
+    <div class="left-content">
+      <sdo-accordion>
+        <sdo-expansion-panel [expanded]="!expandRelease">
+          <sdo-expansion-panel-header><span class="accordian-title">Releases
+              ({{bs.releaseCandidates().length}})</span></sdo-expansion-panel-header>
+          <div *ngFor="let build of bs.releaseCandidates()" class="releases">
+            <button ngClass="sbs.isWorking()? 'disabled':''" [routerLink]="['./', build?.id]"
+              [routerLinkActive]="['active']" (click)="loadRelease(build)" [routerLinkActiveOptions]="{exact: true}">
+              <div class="row space">
+                <div class="row gap">
+                  <sdo-status-light [statusInfo]="getStatus(build)" [iconSize]="'extra-large'" [hideText]="true">
+                  </sdo-status-light>
+                  <div class="release-item-content">
+                    <div class="release-name">Release - {{getShortVersion(build)}} </div>
+                    <!-- <div class="release-hint">
+                      <a href="{{build.buildUrl}}" target="_blank" class="release-hint-item"><sdo-icon
+                          [svgIcon]="'wellborespace'"></sdo-icon><span>{{build.buildNumber}}</span></a>
+                      <a href="{{build.commitUrl}}" target="_blank" class="release-hint-item"><sdo-icon
+                          [svgIcon]="'share'"></sdo-icon><span>{{build.sourceBranch}}</span></a>
+                    </div> -->
+                  </div>
+                </div>
+              </div>
+            </button>
+          </div>
+        </sdo-expansion-panel>
+        <sdo-expansion-panel [expanded]="expandRelease">
+          <sdo-expansion-panel-header>
+            <span class="accordian-title">In Production ({{bs.productionBuilds().length}})</span>
+          </sdo-expansion-panel-header>
+          <div *ngFor="let build of bs.productionBuilds()" class="releases">
+            <button ngClass="sbs.isWorking()? 'disabled':''" [routerLink]="['./', build?.id]"
+              [routerLinkActive]="['active']" (click)="loadRelease(build)" [routerLinkActiveOptions]="{exact: true}">
+              <div class="row space">
+                <div class="row gap">
+                  <sdo-status-light [statusInfo]="getStatus(build)" [iconSize]="'extra-large'" [hideText]="true">
+                  </sdo-status-light>
+                  <div class="release-item-content">
+                    <div class="release-name">Release - {{getShortVersion(build)}} </div>
+                    <!-- <div class="release-hint"><a href="{{build.buildUrl}}" target="_blank"
+                        class="release-hint-item"><sdo-icon
+                          [svgIcon]="'wellborespace'"></sdo-icon><span>{{build.buildNumber}}</span></a>
+                      <a href="{{build.commitUrl}}" target="_blank" class="release-hint-item"><sdo-icon
+                          [svgIcon]="'share'"></sdo-icon><span>{{build.sourceBranch}}</span></a>
+                    </div> -->
+                  </div>
+                </div>
+              </div>
+            </button>
+
+          </div>
+        </sdo-expansion-panel>
+      </sdo-accordion>
+    </div>
+    <div class="right-content">
+      <router-outlet></router-outlet>
+    </div>
+  </div>
+  <sdo-message *ngIf="!bs.loading() && bs.releaseCandidates().length === 0 && bs.productionBuilds().length === 0"
+    type="info"
+    message="No releases available yet. Releases will be displayed here once a build is promoted to a release."></sdo-message>
+</div>

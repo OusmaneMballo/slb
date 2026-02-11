@@ -1,0 +1,11 @@
+<div class="channel-table">
+  <sdo-table
+    [columns]="columns"
+    [data]="tableData"
+    [config]="config"
+    (cellValueChange)="onCellValueChange($event)"
+    (rowDataChange)="onRowDataChange()"
+  >
+    <sdo-table-toolbar [toolBarButtons]="toolBarButtons"></sdo-table-toolbar>
+  </sdo-table>
+</div>

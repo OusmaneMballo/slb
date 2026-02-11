@@ -1,0 +1,11 @@
+<div class="sdo-app-nav__apps-links">
+    <div *ngFor="let app of appItems; trackBy: trackByFn" class="sdo-app-nav__apps-link"
+        [class.sdo-app-link--disabled]="!app.enabled" [title]="app.title">
+        <a [routerLink]="app.path" [class.sdo-app-link--active]="app.isThisApp">
+            <span class="sdo-app-link__container">
+                <sdo-icon class="sdo-app-link__icon" [svgIcon]="app.icon"></sdo-icon>
+                <span class="sdo-app-link__title">{{ app.title }}</span>
+            </span>
+        </a>
+    </div>
+</div>

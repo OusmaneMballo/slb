@@ -1,0 +1,8 @@
+.sdo-settings-toolbar-item-container {
+  width: var(--sdo-header-bar-height);
+  height: 100%;
+
+  sdo-icon {
+    line-height: inherit;
+  }
+}

@@ -1,0 +1,166 @@
+<sdo-page-with-action-bar class="sdo-data-source-settings-page">
+  <sdo-action-bar class="sdo-panel">
+    <ng-container left>
+      <div class="sdo-link">
+        <sdo-button
+          [type]="ButtonType.Link"
+          [color]="SdoThemePalette.Primary"
+          (buttonClick)="onBack()"
+        >
+          <sdo-icon svgIcon="back"></sdo-icon>
+          Sources
+        </sdo-button>
+      </div>
+      <div class="sdo-link action-items">
+        <div class="action-item">
+          <sdo-button
+            [type]="ButtonType.Link"
+            [color]="SdoThemePalette.Primary"
+            [disabled]="!currentDevice?.configuration?.valid"
+            (buttonClick)="onApplyChanges()"
+          >
+            <sdo-icon svgIcon="save"></sdo-icon>
+            Save
+          </sdo-button>
+        </div>
+
+        <div class="action-item">
+          <sdo-button
+            [type]="ButtonType.Link"
+            [color]="SdoThemePalette.Primary"
+            [disabled]="startButtonDisabled()"
+            (buttonClick)="onStartDevice()"
+          >
+            <sdo-icon *ngIf="!isStarting" svgIcon="play"></sdo-icon>
+            <sdo-async-loader
+              loaderSize="small"
+              *ngIf="isStarting"
+            ></sdo-async-loader>
+            Start
+          </sdo-button>
+        </div>
+
+        <div class="action-item">
+          <sdo-button
+            [type]="ButtonType.Link"
+            [color]="SdoThemePalette.Primary"
+            [disabled]="stopButtonDisabled()"
+            (buttonClick)="onStopDevice()"
+          >
+            <sdo-icon *ngIf="!isStoping" svgIcon="stop"></sdo-icon>
+            <sdo-async-loader
+              loaderSize="small"
+              *ngIf="isStoping"
+            ></sdo-async-loader>
+            Stop
+          </sdo-button>
+        </div>
+
+        <div class="action-item">
+          <sdo-button
+            [type]="ButtonType.Link"
+            [color]="SdoThemePalette.Primary"
+            (buttonClick)="onRemove()"
+          >
+            <sdo-icon svgIcon="delete"></sdo-icon>
+            Remove
+          </sdo-button>
+        </div>
+      </div>
+      <div class="action-item">
+        <sdo-configuration-dropdown
+          [configurations]="configurationsList$"
+          (configurationDropdownSelect)="onConfigurationChange($event)"
+          (newConfigurationTitle)="onCreateNewConfigurationEmit($event)"
+        >
+        </sdo-configuration-dropdown>
+        <div
+          sdoTooltip
+          message="Save the current configuration to your configurations list."
+          class="action-item"
+        >
+          <sdo-button
+            [type]="ButtonType.Link"
+            [color]="SdoThemePalette.Primary"
+            [disabled]="
+              !(showSaveConfigButton && currentDevice?.configuration?.valid)
+            "
+            (buttonClick)="saveConfiguration()"
+          >
+            <sdo-icon svgIcon="save"></sdo-icon>
+          </sdo-button>
+        </div>
+      </div>
+    </ng-container>
+    <ng-container right>
+      <mat-button-toggle-group
+        class="sdo-system-settings__toggle-group"
+        #group="matButtonToggleGroup"
+        [(value)]="selectedTab"
+        (change)="onTabChange($event)"
+        left
+      >
+        <mat-button-toggle value="preview" [disabled]="!showPreviewButton">
+          <mat-icon svgIcon="preview"></mat-icon>Preview
+        </mat-button-toggle>
+        <mat-button-toggle
+          value="channels"
+          [disabled]="!selectedEquipment?.channels"
+        >
+          <mat-icon svgIcon="data-device"></mat-icon>Channels
+        </mat-button-toggle>
+      </mat-button-toggle-group>
+    </ng-container>
+  </sdo-action-bar>
+  <div main-content>
+    <div class="main-content">
+      <div class="equipment-container">
+        <sdo-device [device]="currentDevice"></sdo-device>
+        <div class="equipments">
+          <div
+            *ngFor="
+              let equipment of currentDevice?.configuration?.equipments;
+              trackBy: trackByEquipmentId
+            "
+            class="component"
+          >
+            <sdo-equipment
+              [equipment]="equipment"
+              (equipmentDeleted)="equipmentDeleted($event)"
+              (equipmentUpdated)="equipmentUpdated($event)"
+            >
+            </sdo-equipment>
+          </div>
+          <div class="component">
+            <div class="add-component">
+              <sdo-button
+                [type]="ButtonType.Icon"
+                [color]="SdoThemePalette.Primary"
+                [disabled]="
+                  !currentDevice?.configuration?.valid &&
+                  currentDevice?.configuration?.equipments?.length > 0
+                "
+                (buttonClick)="AddEquipment()"
+              >
+                <sdo-icon svgIcon="add"></sdo-icon>
+                Add Equipment
+              </sdo-button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="channel-list">
+        <ng-container *ngIf="selectedEquipment?.channels && !showPreview">
+          <sdo-channel-list
+            (channelsUpdated)="channelsUpdated($event)"
+          ></sdo-channel-list>
+        </ng-container>
+        <ng-container *ngIf="showPreview"
+          ><sdo-modbus-preview
+            [deviceId]="currentDevice.id"
+          ></sdo-modbus-preview
+        ></ng-container>
+      </div>
+    </div>
+  </div>
+</sdo-page-with-action-bar>

@@ -1,0 +1,205 @@
+parameters:
+  configuration: 'release'
+  component: '_docs'
+  maxcpu: '4'
+  allowSonarQubeAnalysis: 'false'
+  testArguments: '/Platform:x64'
+  python_version: '3.9.13'
+  setuptools_versionstring: '<58.0.0'
+  pip_versionstring: '<=20.2.4'
+  doc_portal_dir: 'doc-bin'
+  artifact_name: 'drillops-doc'
+
+jobs:
+- job: drillops_docs
+  dependsOn: touched_components
+  condition: contains(dependencies.touched_components.outputs['touched.BuildDoc'], 'True')
+  timeoutInMinutes: 15
+
+  pool:
+    name: $[ coalesce(variables['Agent'], 'Planck-Web') ]
+  
+  steps:
+  - checkout: self
+    fetchDepth: 1
+    clean: true
+    lfs: true
+
+  - powershell: |
+      git lfs fetch
+      git lfs pull
+    displayName: Get LFS objects
+    
+  - task: PowerShell@2
+    displayName: Planck Setup
+    env:
+      P_COMPONENT: ${{ parameters.component }}
+      P_CONFIGURATION: ${{ parameters.configuration }}
+      P_MAXCPU: ${{ parameters.maxcpu }}
+      P_SONARQUBE: ${{ parameters.allowSonarQubeAnalysis }}
+      P_TESTARGS: ${{ parameters.testArguments }}
+    inputs:
+      targetType: 'filePath'
+      filePath: $(Build.SourcesDirectory)/_config/tools.ps1
+      arguments: Setup-Env
+
+  - task: PowerShell@2
+    displayName: Update assembly info
+    inputs:
+      targetType: 'filePath'
+      filePath: $(Build.SourcesDirectory)/_config/tools.ps1
+      arguments: 'Update-AssemblyInfo ${{ parameters.component }}'    
+
+  - task: PowerShell@2
+    displayName: Display host info
+    inputs:
+      targetType: 'filePath'
+      filePath: $(Build.SourcesDirectory)/${{ parameters.component }}/scripts/tools.ps1
+      arguments: Show-Host-Info ${{ parameters.python_version }}
+    continueOnError: true
+
+  # Check if build is allowed for this branch
+  # Create work folder 
+  - task: PowerShell@2
+    displayName: Prepare build area 
+    inputs:
+      targetType: 'filePath'
+      filePath: $(Build.SourcesDirectory)/${{ parameters.component }}/scripts/tools.ps1
+      arguments: Prepare-Build-Area '$(Build.BinariesDirectory)/${{ parameters.doc_portal_dir }}' $(Build.SourceBranch)
+
+  - task: PowerShell@2
+    displayName: Run Checks 
+    inputs:
+      targetType: 'filePath'
+      filePath: $(Build.SourcesDirectory)/${{ parameters.component }}/scripts/tools.ps1
+      arguments: Check-Links '$(Build.SourcesDirectory)'
+
+  # - task: DotNetCoreCLI@2
+  #   displayName: 'Prepare project area'
+  #   inputs:
+  #     version: 6.x
+  #     command: run
+  #     projects: '_docs/scripts/mkdocs-builder/src/mkdocs-builder.csproj'
+  #     arguments: '-- $(Build.SourcesDirectory)\${{ parameters.component }}'
+  #   continueOnError: false
+
+  - task: PowerShell@2
+    displayName: Resolve python version
+    inputs:
+      targetType: 'filePath'
+      filePath: $(Build.SourcesDirectory)/${{ parameters.component }}/scripts/tools.ps1
+      arguments: Check-Python-Version ${{ parameters.python_version }}  
+    condition: ne(variables['DOC_VERSION_NB'], '')
+
+  - task: PowerShell@2
+    displayName: install python ${{ parameters.python_version }}
+    inputs:
+      targetType: 'filePath'
+      filePath: $(Build.SourcesDirectory)/${{ parameters.component }}/scripts/tools.ps1
+      arguments: Install-Python ${{ parameters.python_version }}  
+    condition: ne(variables['DOC_VERSION_NB'], '')
+
+  - task: UsePythonVersion@0
+    inputs:
+      versionSpec: $(PYTHON_VER)
+    condition: ne(variables['DOC_VERSION_NB'], '')
+
+  - pwsh: |
+      Write-Output $env:PATH
+      python -v
+      python -m venv .venv
+      if (! $?) {
+        Write-Output "##vso[task.logissue type=error]Failed to create Python virtual environment"
+        exit 1
+      }
+
+      "[global]" > .venv/pip.ini
+      "index-url = https://$(PULLER_USER):$(PULLER_PASSWORD)@us2204aartd.jfrog.io/artifactory/api/pypi/pip-dev-local/simple" >> .venv/pip.ini
+      "extra-index-url = https://$(PULLER_USER):$(PULLER_PASSWORD)@us2204aartd.jfrog.io/artifactory/api/pypi/pip-pypi-remote/simple" >> .venv/pip.ini
+      "[search]" >> .venv/pip.ini
+      "index = https://$(PULLER_USER):$(PULLER_PASSWORD)@us2204aartd.jfrog.io/artifactory/api/pypi/pip-dev-local/simple" >> .venv/pip.ini
+
+      .venv/Scripts/Activate.ps1
+
+      #TODO: may need to add a flag to allow installing old pip for 3.5 deps
+      # Limit pip version < 21.0 until Python 3.5 dependencies are removed
+      # Install pip==20.2.4 to avoid issues with new dependency resolver
+      # Use setuptools version <58
+      python -m pip --disable-pip-version-check install --upgrade pip${{ parameters.pip_versionstring }} setuptools${{ parameters.setuptools_versionstring }} wheel
+      if (! $?) {
+        Write-Output "##vso[task.logissue type=error;]Failed to install or upgrade packages"
+        exit 1
+      }
+    displayName: Create python virtual env
+    workingDirectory: $(Build.SourcesDirectory)/${{ parameters.component }}
+    condition: ne(variables['DOC_VERSION_NB'], '')
+
+  - pwsh: |
+      .venv/Scripts/Activate.ps1
+
+      python -m pip --disable-pip-version-check install --upgrade -e .
+
+      if (! $?) {
+        Write-Output "##vso[task.logissue type=error;]Failed to find install dependencies"
+        exit 1
+      }
+      python -m pip --disable-pip-version-check freeze --exclude-editable > requirements.txt
+      python -m pip --disable-pip-version-check list -v
+    displayName: Install dependencies
+    workingDirectory: $(Build.SourcesDirectory)/${{ parameters.component }}
+    condition: ne(variables['DOC_VERSION_NB'], '')
+
+  - task: PowerShell@2
+    displayName: Clone doc repo
+    inputs:
+      targetType: 'filePath'
+      filePath: $(Build.SourcesDirectory)/${{ parameters.component }}/scripts/tools.ps1
+      arguments: Clone-Doc-Repo '$(Build.BinariesDirectory)/${{ parameters.doc_portal_dir }}' $(BUILDER_PAT)
+    condition: ne(variables['DOC_VERSION_NB'], '')
+
+  - task: PowerShell@2
+    displayName: remove previous version
+    inputs:
+      targetType: inline
+      script: |
+        $folder = "$(Build.BinariesDirectory)/${{ parameters.doc_portal_dir }}/planck-doc-portal/docs/$(DOC_VERSION_NB)"
+        Write-Output "Create work folder: $folder"
+        if (Test-Path -Path $folder) {
+          Remove-Item -Recurse -Force $folder
+          Write-Output "Folder already exist. Delete it first."
+        }
+    condition: ne(variables['DOC_VERSION_NB'], '')
+
+  # Build the static web site 
+  - pwsh: |
+      ${{ parameters.component }}/.venv/Scripts/Activate.ps1
+      
+      mkdocs build --clean --config-file mkdocs.yml --site-dir "$(Build.BinariesDirectory)/${{ parameters.doc_portal_dir }}/planck-doc-portal/docs/$(DOC_VERSION_NB)"
+    displayName: 'build project'
+    workingDirectory: $(Build.SourcesDirectory)
+    condition: ne(variables['DOC_VERSION_NB'], '')
+
+  - task: PowerShell@2
+    displayName: Push to doc repo
+    inputs:
+      targetType: 'filePath'
+      filePath: $(Build.SourcesDirectory)/${{ parameters.component }}/scripts/tools.ps1
+      arguments: Push-To-Doc-Repo '$(Build.BinariesDirectory)/${{ parameters.doc_portal_dir }}' $(BUILDER_PAT)
+    condition: ne(variables['DOC_VERSION_NB'], '')
+
+  # Generate the archive (task for debug purpose)
+  - task: ArchiveFiles@2
+    displayName: 'Zip Doc'
+    inputs:
+      rootFolderOrFile: '$(Build.BinariesDirectory)/${{ parameters.doc_portal_dir }}'
+      archiveType: 'zip'
+      archiveFile: '$(Build.ArtifactStagingDirectory)/${{ parameters.artifact_name }}-$(Build.SourceBranchName)-$(PLNKCI_PACKAGE_VERSION).zip'
+    condition: ne(variables['DOC_VERSION_NB'], '')
+
+  # Publish the archive as an artifact (task for debug purpose)
+  - task: PublishBuildArtifacts@1
+    displayName: 'Publish Artifact'
+    inputs:
+      PathtoPublish: '$(Build.ArtifactStagingDirectory)/${{ parameters.artifact_name }}-$(Build.SourceBranchName)-$(PLNKCI_PACKAGE_VERSION).zip'
+      ArtifactName: drillops-doc
+    condition: ne(variables['DOC_VERSION_NB'], '')

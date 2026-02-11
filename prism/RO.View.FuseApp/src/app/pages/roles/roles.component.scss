@@ -1,0 +1,49 @@
+$input-background-color: var(--sdo-background-color);
+$input-color: var(--sdo-filled-text-color);
+$input-disable-color: var(--sdo-disabled-text-color);
+$placeholder-color: var(--sdo-placeholder-text-color);
+$icon-size: var(--sdo-icon-size-xs);
+
+:host {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+sdo-page-with-action-bar {
+  margin-right: 0;
+  margin-bottom: 0;
+}
+
+.sdo-action-button {
+  margin-left: 1.4rem;
+  padding-right: 1rem;
+}
+
+sdo-icon {
+  width: 2rem;
+  height: 2rem;
+}
+
+.align-center {
+  text-align: center;
+}
+
+.cdk-column-edit {
+  flex: 0 0 5%;
+}
+
+.cdk-column-remove {
+  flex: 0 0 5%;
+}
+
+
+
+sdo-icon {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.toggle-field {
+  min-width: 25rem;
+}

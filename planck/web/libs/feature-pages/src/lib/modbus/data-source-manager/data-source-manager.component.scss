@@ -1,0 +1,58 @@
+@import "@sdo/web-components/theming";
+
+.data-source-footer {
+    button {
+        float: right;
+        margin: 0 1rem;
+    }
+}
+
+sdo-async-loader {
+    font-size: 2rem;
+    color: var(--sdo-theme-grey-light-900-contrast);
+}
+
+.mat-icon-button {
+    align-self: stretch;
+}
+
+.action-bar-buttons {
+    border-right: 0.2rem solid var(--sdo-theme-background-background);
+}
+.action-items {
+    display: flex;
+}
+
+.action-item {
+    margin-left : 1rem;
+}
+
+sdo-button {
+    margin-left: 1rem;
+}
+
+
+.sdo-system-settings__toggle-group.mat-button-toggle-group {
+    line-height: 3;
+    border-right: 0.1rem solid var(--sdo-theme-grey-300);
+
+    .mat-button-toggle {
+        border-width: 0;
+        background: transparent;
+        text-transform: capitalize;
+        min-width: unset;
+
+        .mat-icon{
+            margin-right: 0.5rem;
+        }
+    }
+
+    .mat-button-toggle-checked {
+        color: var(--sdo-primary-color);
+        border-bottom: 0.2rem solid var(--sdo-primary-color);
+    }
+
+    mat-button-toggle .mat-button-toggle-focus-overlay {
+        border: 0;
+    }
+}

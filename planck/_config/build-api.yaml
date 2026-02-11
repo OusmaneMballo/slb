@@ -1,0 +1,123 @@
+parameters:
+- name: job_name
+  type: string
+- name: path
+  type: string
+- name: component
+  type: string
+- name: messages
+  type: string
+
+steps:
+- pwsh: |
+    $(Agent.ToolsDirectory)/planck-api-build-tool/.venv/Scripts/Activate.ps1
+
+    Write-Output "############################################## Clean ###############################################"
+    [void](git clean -xffd)
+    Get-ChildItem $(Build.ArtifactStagingDirectory) -Recurse | Remove-Item
+
+    Write-Output "############################### Get component version from info.json ###############################"
+    $COMPONENT_VERSION=python -m api_build_tool.main get-version ${{ parameters.component }}
+    Write-Output $COMPONENT_VERSION
+
+    Write-Output "######################################## Create directories ########################################"
+    $DUMMY_SRC_PATH="$(Agent.TempDirectory)/${{ parameters.component }}/src"
+    [void](New-Item $DUMMY_SRC_PATH -ItemType Directory)
+    $DUMMY_BIN_PATH="$(Agent.TempDirectory)/${{ parameters.component }}/bin"
+    [void](New-Item $DUMMY_BIN_PATH -ItemType Directory)
+    $SRC_PATH="$(PLANCK_MASTER)/${{ parameters.path }}/src/Messages.Python"
+    if (-not (Test-Path $SRC_PATH -PathType Container)) {
+      [void](New-Item $SRC_PATH -ItemType Directory)
+    }
+
+    Write-Output "##### Build a dummy C# app that includes the component message libraries as project references #####"
+    @"
+    internal static class Program
+    {
+        public static void Main()
+        {
+        }
+    }
+    "@ | Out-File $DUMMY_SRC_PATH/Dummy.cs
+
+    @"
+    <Project Sdk="Microsoft.NET.Sdk">
+
+      <PropertyGroup>
+        <TargetFramework>net5.0</TargetFramework>
+        <OutputType>Exe</OutputType>
+      </PropertyGroup>
+
+      <ItemGroup>
+    "@ | Out-File $DUMMY_SRC_PATH/Dummy.csproj
+
+    foreach ($message in "${{ parameters.messages }}".Split(",")) {
+      Add-Content -Path $DUMMY_SRC_PATH/Dummy.csproj -Value "    <PackageReference Include=""$message"" Version=""$COMPONENT_VERSION"" />"
+    }
+
+    @"
+      </ItemGroup>
+
+    </Project>
+    "@ | Out-File $DUMMY_SRC_PATH/Dummy.csproj -Append
+
+    dotnet build -o $DUMMY_BIN_PATH $DUMMY_SRC_PATH/Dummy.csproj
+    if (! $?) {
+      Write-Output "##vso[task.logissue type=error;]Failed to restore ${{ parameters.component }}"
+      exit 1
+    }
+
+    Write-Output "##################### Generate Python API from C# component message libraries ######################"
+
+    git status
+    Set-Location $DUMMY_BIN_PATH
+    $PARAMS = @("Python", "${{ parameters.path }}", "$SRC_PATH", "$COMPONENT_VERSION", "--rm")
+
+    # Add DLL extension and space separate
+    $MESSAGES = "${{ parameters.messages }}".Split(",")
+    for ($i = 0; $i -lt $MESSAGES.Count; $i++) {
+      $MESSAGES[$i] = $MESSAGES[$i] + ".dll"
+    }
+    $PARAMS += $MESSAGES
+
+    &"PlanckMessageConverter" $PARAMS
+    if (! $?) {
+      Write-Output "##vso[task.logissue type=error;]Failed to convert ${{ parameters.component }}"
+      exit 1
+    }
+
+    Write-Output "######################################## Commit Python API #########################################"
+    Set-Location $(PLANCK_MASTER)
+    git config core.autocrlf true
+    git config core.safecrlf false
+    git add -u
+    git add "$(PLANCK_MASTER)/${{ parameters.path }}/*"
+    git status
+    git commit -m "[skip ci] ${{ parameters.path }} $COMPONENT_VERSION Python API"
+
+    Write-Output "######################################### Build Python API #########################################"
+    Set-Location $SRC_PATH
+
+    $PACKAGES=$(python -c "from setuptools import find_packages; print(' '.join(find_packages()))").Split(" ")
+    foreach ($PACKAGE in $PACKAGES) {
+      stubgen -p $PACKAGE -o .
+      if (! $?) {
+        Write-Output "##vso[task.logissue type=error;]Failed to generate type hint stubs $PACKAGE"
+        exit 1
+      }
+    }
+
+    python -m pip --disable-pip-version-check wheel -w $(Build.ArtifactStagingDirectory) --no-deps .
+    if (! $?) {
+      Write-Output "##vso[task.logissue type=error;]Failed to build Python wheel"
+      exit 1
+    }
+
+    python -m twine upload --repository-url $(ARTIFACTORY_SAAS_URL)api/pypi/pip-dev-local -u $(PUSHER_USER) -p "$(PUSHER_PASSWORD)" --cert "$(PLANCK_MASTER)/_config/cacert-slb.pem" --disable-progress-bar $(Build.ArtifactStagingDirectory)/*.whl
+    if (! $?) {
+      Write-Output "##vso[task.logissue type=error;]Failed to upload wheel"
+      exit 1
+    }
+  displayName: ${{ parameters.path }}
+  workingDirectory: $(PLANCK_MASTER)
+  condition: or(contains(variables['TOUCHED'], '-all-'), contains(variables['TOUCHED'], '${{ parameters.path }}'))

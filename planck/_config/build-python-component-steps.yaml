@@ -1,0 +1,591 @@
+parameters:
+- name: python_version
+  type: string
+  default: 3
+- name: allowSonarQubeAnalysis
+  type: boolean
+  default: true
+- name: build_wheel
+  type: boolean
+  default: false
+- name: build_sdist
+  type: boolean
+  default: false
+- name: upload_sdist
+  type: boolean
+  default: false
+- name: preBuild
+  type: stepList
+  default: []
+- name: pylint_min_score
+  type: number
+  default: 9
+- name: job_name
+  type: string
+- name: component
+  type: string
+  default: -skip-
+- name: build_app
+  type: boolean
+  default: false
+- name: app_name
+  type: string
+  default:
+- name: app_package_name
+  type: string
+  default:
+- name: app_entry
+  type: string
+  default:
+- name: app_data
+  type: string
+  default: "[]"
+- name: app_binaries
+  type: string
+  default: "[]"
+- name: app_icon
+  type: string
+  default:
+- name: app_version_file
+  type: string
+  default:
+- name: app_path
+  type: string
+  default: 
+- name: app_exclude_module
+  type: string
+  default: 
+- name: app_single_exe
+  type: boolean
+  default: true
+- name: nsis_installer
+  type: boolean
+  default: false
+- name: uac_request_elevation
+  type: boolean
+  default: false
+- name: feed
+  type: string
+  default: pip-dev-local
+- name: skipWhiteSource
+  type: boolean
+  default: false
+- name: safety_extra_arguments
+  type: string
+  default:
+- name: type_hint_stubs
+  type: boolean
+  default: false
+- name: subfolder
+  type: string
+  default: ""
+- name: setuptools_versionstring
+  type: string
+  default: <69.0.0
+- name: pip_versionstring
+  type: string
+  default: ==24.2
+- name: publishArtifacts
+  type: boolean
+  default: true
+  
+
+steps:
+- checkout: self
+  fetchDepth: 1
+  clean: true
+  lfs: true
+
+- powershell: |
+    git lfs fetch
+    git lfs pull
+  displayName: Get LFS objects
+
+- pwsh: |
+    Write-Output "------------------------------------- OS -------------------------------------"
+    Write-Output "$(Agent.Name)"
+    Get-CimInstance Win32_OperatingSystem | Select-Object Caption, OSArchitecture, BuildNumber | ForEach-Object {$_.Caption + " " + $_.OSArchitecture + " Build " + $_.BuildNumber}
+    Write-Output "---------------------------------- Network -----------------------------------"
+    Get-CimInstance Win32_NetworkAdapterConfiguration -Filter IPEnabled=TRUE | Select-Object @{Name='IP Address'; Expression={$_.IPAddress -join ', '}}, Description | Format-Table -AutoSize
+    Write-Output "---------------------------------- Versions ----------------------------------"
+    py -${{ parameters.python_version }} -VV
+    Write-Output "PowerShell $([string]$PSVersionTable.PSVersion)"
+    git --version
+    & "$(JAVA_HOME)\bin\java.exe" -version
+    $VS_NAME=& "${Env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" -products * -latest -property displayName
+    $VS_VERSION=& "${Env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" -products * -latest -property catalog_productDisplayVersion
+    $VS_PATH=& "${Env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" -products * -latest -property installationPath
+    Write-Output "##vso[task.setvariable variable=VS_PATH]$VS_PATH"
+    Write-Output "$VS_NAME $VS_VERSION"
+    Write-Output "-------------------------------- Environment ---------------------------------"
+    Get-ChildItem Env: | Format-Table -Wrap
+
+    Write-Output "---------------------------------- Tools -------------------------------------"
+    Get-ChildItem "$(Agent.ToolsDirectory)"
+  displayName: Build host info
+  continueOnError: true
+  failOnStderr: false
+
+- task: NuGetAuthenticate@1
+
+- pwsh: |
+    Write-Output $env:PATH
+    $ver = "${{ parameters.python_version }}"
+    $allVers = Find-Package -AllVersions -source https://nuget.org/api/v2/ -Name Python | foreach { $_.Version } | Where-Object {$_ -notlike '*-*' }
+    if (@($allVers | % { $_ -eq $ver } | select-string True).count -gt 0) {
+      $resolvedVer = $ver
+    }
+    else {
+      $verSplit = $ver.split('.')
+      $byMinor = @($allVers | % { if ($_.startswith($ver)) { $_ } else { } } )
+      $resolvedVer = $byMinor[0]
+    }
+    $ver = $resolvedVer
+    Write-Output "Python version resolved to $ver"
+    Write-Output "##vso[task.setvariable variable=PYTHON_VER]$ver"
+  displayName: resolve python version
+  workingDirectory: $(Build.SourcesDirectory)/${{ parameters.component }}/${{ parameters.subfolder }}
+
+
+- pwsh: |
+    Write-Output $env:PATH
+    $ver = "$(PYTHON_VER)"
+
+    if (-not $(Test-Path "$(Agent.ToolsDirectory)\python\$ver\x64")) {
+      nuget.exe install python -Version  $ver -OutputDirectory "$(Agent.ToolsDirectory)\python"
+      Write-Output "---------------------------------- Tool Dir -------------------------------------"
+      Get-ChildItem "$(Agent.ToolsDirectory)\python" -Recurse -Filter python.exe
+
+      # Move to the dir structure expected for UsePythonVersion@0 task below
+      ren "$(Agent.ToolsDirectory)\python\python.$ver" "$(Agent.ToolsDirectory)\python\$ver"
+      ren "$(Agent.ToolsDirectory)\python\$ver\tools" "$(Agent.ToolsDirectory)\python\$ver\x64"
+      New-Item -ItemType File $(Agent.ToolsDirectory)\python\$ver\x64.complete
+
+      Write-Output "---------------------------------- Updated Tool Dir -------------------------------------"
+      Get-ChildItem "$(Agent.ToolsDirectory)\python" -Recurse -Filter python.exe
+  
+    }
+    else {
+      Write-Output "Version $ver already installed"
+    }
+  displayName: install python ${{ parameters.python_version }}
+  workingDirectory: $(Build.SourcesDirectory)/${{ parameters.component }}/${{ parameters.subfolder }}
+
+
+- task: UsePythonVersion@0
+  inputs:
+    versionSpec: $(PYTHON_VER)
+
+- pwsh: |
+    Write-Output $env:PATH
+    python -v
+    python -m venv .venv
+    if (! $?) {
+      Write-Output "##vso[task.logissue type=error]Failed to create Python virtual environment"
+      exit 1
+    }
+
+    "[global]" > .venv/pip.ini
+    "index-url = https://$(PULLER_USER):$(PULLER_PASSWORD)@us2204aartd.jfrog.io/artifactory/api/pypi/pip-dev-local/simple" >> .venv/pip.ini
+    "extra-index-url = https://$(PULLER_USER):$(PULLER_PASSWORD)@us2204aartd.jfrog.io/artifactory/api/pypi/pip-pypi-remote/simple" >> .venv/pip.ini
+    "[search]" >> .venv/pip.ini
+    "index = https://$(PULLER_USER):$(PULLER_PASSWORD)@us2204aartd.jfrog.io/artifactory/api/pypi/pip-dev-local/simple" >> .venv/pip.ini
+
+    .venv/Scripts/Activate.ps1
+
+    python -m pip --disable-pip-version-check install --upgrade pip${{ parameters.pip_versionstring }} setuptools${{ parameters.setuptools_versionstring }} wheel
+    if (! $?) {
+      Write-Output "##vso[task.logissue type=error;]Failed to install or upgrade packages"
+      exit 1
+    }
+  displayName: Create virtual environment
+  workingDirectory: $(Build.SourcesDirectory)/${{ parameters.component }}/${{ parameters.subfolder }}
+
+- pwsh: |
+    .venv/Scripts/Activate.ps1
+
+    python -m pip --disable-pip-version-check install --upgrade -e .
+
+    if (! $?) {
+      Write-Output "##vso[task.logissue type=error;]Failed to find install dependencies"
+      exit 1
+    }
+    python -m pip --disable-pip-version-check freeze --exclude-editable > requirements.txt
+    python -m pip --disable-pip-version-check list -v
+  displayName: Install dependencies
+  workingDirectory: $(Build.SourcesDirectory)/${{ parameters.component }}/${{ parameters.subfolder }}
+
+- pwsh: |
+    .venv/Scripts/Activate.ps1
+
+    $ROOT_PACKAGE=python -c "from setuptools import find_packages; import os; print(next(pkg for pkg in find_packages()))"
+    if (! $?) {
+      Write-Output "##vso[task.logissue type=error;]Failed to find Python package"
+      exit 1
+    }
+
+    Write-Output "##vso[task.setvariable variable=ROOT_PACKAGE]$ROOT_PACKAGE"
+    Write-Output "Package = $ROOT_PACKAGE"
+  displayName: Find root package
+  workingDirectory: $(Build.SourcesDirectory)/${{ parameters.component }}/${{ parameters.subfolder }}
+
+- pwsh: |
+    .venv/Scripts/Activate.ps1
+
+    $MASTER_PACKAGE_VERSION=python -c "import $(ROOT_PACKAGE); print($(ROOT_PACKAGE).__version__)"
+    if (! $?) {
+      Write-Output "##vso[task.logissue type=error;]Failed to read $(ROOT_PACKAGE).__version__"
+      exit 1
+    }
+    Write-Output "##vso[task.setvariable variable=MASTER_PACKAGE_VERSION]$MASTER_PACKAGE_VERSION"
+
+    if ( "$(Build.SourceBranchName)" -eq "master" -or "$(Build.SourceBranch)" -like "refs/heads/release/*" ) {
+      $PACKAGE_VERSION=$MASTER_PACKAGE_VERSION
+    } else {
+      $PACKAGE_VERSION="${MASTER_PACKAGE_VERSION}dev$(Build.BuildId)"
+      $PACKAGE_VERSION > VERSION
+    }
+    Write-Output "##vso[task.setvariable variable=PACKAGE_VERSION]$PACKAGE_VERSION"
+    Write-Output "Version = $PACKAGE_VERSION"
+
+    $PACKAGE_NAME=python $(Build.SourcesDirectory)/_config/python/cfg-read.py name
+    if (! $?) {
+      Write-Output "##vso[task.logissue type=error;sourcepath=_config/python/cfg-read.py]Failed to read name from setup.cfg"
+      exit 1
+    }
+    Write-Output "##vso[task.setvariable variable=PACKAGE_NAME]$PACKAGE_NAME"
+  displayName: Get version
+  workingDirectory: $(Build.SourcesDirectory)/${{ parameters.component }}/${{ parameters.subfolder }}
+
+- pwsh: |
+    $SECURE_PASSWORD=ConvertTo-SecureString $(PULLER_PASSWORD) -AsPlainText -Force
+    $CREDENTIAL=New-Object System.Management.Automation.PSCredential("$(PULLER_USER)", $SECURE_PASSWORD)
+    $RESULT=Invoke-RestMethod -Uri "$(ARTIFACTORY_SAAS_URL)api/search/prop?pypi.name=$(PACKAGE_NAME)&pypi.version=$(MASTER_PACKAGE_VERSION)&repos=pip-dev-local" -Credential $CREDENTIAL
+    if (! $?) {
+      Write-Output "##vso[task.logissue type=error;]Artifactory search for existing package version failed"
+      exit 1
+    }
+    $COUNT=$RESULT.results.Count
+
+    if ($COUNT -gt 0) {
+      if ("$(Build.SourceBranchName)" -eq "master") {
+        Write-Output "##vso[task.logissue type=error;]Artifactory already contains $(MASTER_PACKAGE_VERSION) of $(PACKAGE_NAME)"
+        exit 1
+      } else {
+        Write-Output "##vso[task.logissue type=warning;]Artifactory already contains $(MASTER_PACKAGE_VERSION) of $(PACKAGE_NAME)"
+        Write-Output "##vso[task.complete result=SucceededWithIssues;]"
+      }
+    }
+  displayName: Check if version already exists in Artifactory
+  workingDirectory: $(Build.SourcesDirectory)/${{ parameters.component }}/${{ parameters.subfolder }}
+
+- template: /_config/download_whitesource_agent_windows.yaml
+
+- pwsh: |
+    .venv/Scripts/Activate.ps1
+
+    & '$(JAVA_HOME)\bin\java.exe' -server -Xmx8g -jar $(Agent.ToolsDirectory)\wss-unified-agent.jar -c $(Build.SourcesDirectory)/_config/wss-unified-agent.config -d $PWD -project ${{ parameters.component }}
+  displayName: WhiteSource
+  workingDirectory: $(Build.SourcesDirectory)/${{ parameters.component }}/${{ parameters.subfolder }}
+  condition: and(succeeded(), eq(variables['Build.SourceBranchName'], 'master'), not(${{ parameters.skipWhiteSource }}))
+
+- pwsh: |
+    .venv/Scripts/Activate.ps1
+
+    python -m pip --disable-pip-version-check install --upgrade -e .[dev]
+
+    
+    if (! $?) {
+      Write-Output "##vso[task.logissue type=error;]Failed to install or upgrade packages"
+      exit 1
+    }
+    python -m pip --disable-pip-version-check list -v
+  displayName: Install dev packages
+  workingDirectory: $(Build.SourcesDirectory)/${{ parameters.component }}/${{ parameters.subfolder }}
+
+- pwsh: |
+    .venv/Scripts/Activate.ps1
+
+    $PSDefaultParameterValues['*:Encoding'] = 'utf8'
+    $Env:PYTHONIOENCODING = "UTF-8"
+
+    # installing here so each package doesn't need to depend on it
+    # specifying the version for commercial licensing reasons
+    python -m pip install "safety==1.10.3"
+    python -m safety check --full-report -r requirements.txt ${{ parameters.safety_extra_arguments }}
+    if (! $?) {
+      if ("$(Build.SourceBranchName)" -eq "master") {
+        Write-Output "##vso[task.logissue type=error;]Dependencies contain security vulnerabilities"
+        exit 1
+      } else {
+        Write-Output "##vso[task.logissue type=warning;]Dependencies contain security vulnerabilities"
+        Write-Output "##vso[task.complete result=SucceededWithIssues;]"
+        exit 0
+      }
+    }
+  displayName: Checking dependencies for security vulnerabilities
+  workingDirectory: $(Build.SourcesDirectory)/${{ parameters.component }}/${{ parameters.subfolder }}
+
+- pwsh: |
+    .venv/Scripts/Activate.ps1
+    $env:PYTHONPATH = "$(ROOT_PACKAGE)"
+    Write-Output "Running tests with code coverage"
+    python -m pytest --rootdir=$(ROOT_PACKAGE) -v --cov=$(ROOT_PACKAGE) --cov-report xml:$(Build.ArtifactStagingDirectory)/${{ parameters.component }}_coverage.xml --cov-report term-missing --junitxml=$(Build.ArtifactStagingDirectory)/${{ parameters.component }}_testresults.xml
+    if ($LASTEXITCODE -eq 0 -or $LASTEXITCODE -eq 5 ) {
+      exit 0
+    }
+  displayName: Run tests
+  workingDirectory: $(Build.SourcesDirectory)/${{ parameters.component }}/${{ parameters.subfolder }}
+  continueOnError: false
+
+- task: PublishTestResults@2
+  inputs:
+    testResultsFormat: xUnit
+    testResultsFiles: ${{ parameters.component }}_testresults.xml
+    searchFolder: $(Build.ArtifactStagingDirectory)
+    publishRunAttachments: true
+    testRunTitle: ${{ parameters.component }}
+    mergeTestResults: true
+    failTaskOnFailedTests: true
+  continueOnError: true
+
+- task: PublishCodeCoverageResults@1
+  inputs:
+    codeCoverageTool: cobertura
+    summaryFileLocation: $(Build.ArtifactStagingDirectory)/${{ parameters.component }}_coverage.xml
+
+- pwsh: |
+    .venv/Scripts/Activate.ps1
+
+    $SCORE=python $(Build.SourcesDirectory)/_config/python/lint.py -o $(Build.ArtifactStagingDirectory)/${{ parameters.component }}_pylint.txt $(ROOT_PACKAGE)
+    $SCORE=[Math]::Round($SCORE, 2)
+    if (! $?) {
+      Write-Output "##vso[task.logissue type=error;]Failed to lint package $(ROOT_PACKAGE)"
+      exit 1
+    }
+    Get-Content $(Build.ArtifactStagingDirectory)/${{ parameters.component }}_pylint.txt
+    $ISCORE=[Math]::Round($SCORE, 0)
+    if ($ISCORE -lt ${{ parameters.pylint_min_score }}) {
+      Write-Output "##vso[task.logissue type=error;]Lint score $SCORE is lower than required score of ${{ parameters.pylint_min_score }}"
+      exit 1
+    }
+  displayName: Lint source code
+  workingDirectory: $(Build.SourcesDirectory)/${{ parameters.component }}/${{ parameters.subfolder }}
+
+- pwsh: |
+    .venv/Scripts/Activate.ps1
+
+    stubgen -v -p $(ROOT_PACKAGE) -o .
+    if (! $?) {
+      Write-Output "##vso[task.logissue type=error;]Failed to generate type hint stubs $(ROOT_PACKAGE)"
+      exit 1
+    }
+  displayName: Generate type hint stubs
+  workingDirectory: $(Build.SourcesDirectory)/${{ parameters.component }}/${{ parameters.subfolder }}
+  condition: and(succeeded(), ${{ parameters.type_hint_stubs }})
+
+- task: SonarQubePrepare@6
+  displayName: Prepare SonarQube analysis
+  inputs:
+    SonarQube: slb-slm-sonarqube-server
+    scannerMode: CLI
+    configMode: manual
+    cliProjectKey: DrillOps.Rig.${{ parameters.component }}
+    cliProjectName: DrillOps.Rig.${{ parameters.component }}
+    cliSources: $(Build.SourcesDirectory)/${{ parameters.component }}
+    extraProperties: |
+      sonar.exclusions=**/.venv/**, **/third_party/**
+      sonar.coverage.exclusions=**/tests/**, **/third_party/**
+      sonar.python.xunit.reportPath=${{ parameters.component }}_testresults.xml
+      sonar.python.xunit.skipDetails=true
+      sonar.python.coverage.reportPaths=$(Build.ArtifactStagingDirectory)/${{ parameters.component }}_coverage.xml
+      # sonar.log.level=TRACE
+  condition: and(succeeded(), ${{ parameters.allowSonarQubeAnalysis }})
+
+- task: SonarQubeAnalyze@6
+  displayName: Run SonarQube analysis
+  timeoutInMinutes: 10
+  condition: and(succeeded(), ${{ parameters.allowSonarQubeAnalysis }})
+
+- ${{ parameters.preBuild }}
+
+# - pwsh:
+#     .venv/Scripts/Activate.ps1 
+
+#     Get-Location;
+#     Write-Output "get location";
+#     Write-Output "$(Build.SourcesDirectory)/${{ parameters.component }}/${{ parameters.subfolder }}";
+#     Write-Output "get directory";
+
+#     $MessagesLibraryObjs = Get-ChildItem  -Path "$(Build.SourcesDirectory)/${{ parameters.component }}/${{ parameters.subfolder }}" -Include $include -File -Recurse | where {$_.Name -eq "requirements.txt" };
+#     Write-Output "Search Count:";
+#     Write-Output $MessagesLibraryObjs.Count;
+#     $MessagesLibraryObjs | Foreach-Object {   Write-Host "PIP file to scan - $($_.FullName)"  }
+
+#     if ([string]::IsNullOrEmpty($env:MY_SNYK_AUTH)) {
+#         Write-Error "snyk_auth is not defined!"
+#     }
+#     elseif($MessagesLibraryObjs.Count -lt 1) {
+#         Write-Error "fail to find pip requirement.txt!"
+#     }
+#     else {
+#         Invoke-Expression "npm install snyk -g exit 0";
+#         Invoke-Expression "snyk auth $env:MY_SNYK_AUTH";
+#         Invoke-Expression "snyk test --fail-on=upgradable";
+#         Invoke-Expression "snyk monitor";
+#     }
+#   env:
+#     MY_SNYK_AUTH: $(SNYK_AUTH)
+#   displayName: Snyk Scan 
+#   workingDirectory: $(Build.SourcesDirectory)/${{ parameters.component }}/${{ parameters.subfolder }}  
+
+- pwsh: |
+    .venv/Scripts/Activate.ps1
+
+    python -m pip --disable-pip-version-check wheel -w dist --no-deps .
+    if (! $?) {
+      Write-Output "##vso[task.logissue type=error;]Failed to build Python wheel"
+      exit 1
+    }
+  displayName: Build wheel
+  workingDirectory: $(Build.SourcesDirectory)/${{ parameters.component }}/${{ parameters.subfolder }}
+  condition: and(succeeded(), ${{ parameters.build_wheel }})
+
+- pwsh: |
+    .venv/Scripts/Activate.ps1
+
+    python setup.py sdist
+    if (! $?) {
+      Write-Output "##vso[task.logissue type=error;]Failed to build source distribution"
+      exit 1
+    }
+  displayName: Build source distribution
+  workingDirectory: $(Build.SourcesDirectory)/${{ parameters.component }}/${{ parameters.subfolder }}
+  condition: and(succeeded(), ${{ parameters.build_sdist }})
+
+- pwsh: |
+    .venv/Scripts/Activate.ps1
+
+    if ('${{ parameters.app_entry }}' -eq '') {
+      Write-Output "##vso[task.logissue type=error;]Parameter app_entry must be specified"
+      exit 1
+    }
+
+    $tmpBin = "$(Agent.TempDirectory)\pyinstaller\bin"
+    python -m pip --disable-pip-version-check install --upgrade bump2version pyinstaller
+    if (! $?) {
+      Write-Output "##vso[task.logissue type=error;]Failed to install or upgrade packages"
+      exit 1
+    }
+
+    if ("${{ parameters.app_entry }}".endsWith('.spec')) {
+      $COMMAND = "pyinstaller ${{ parameters.app_entry }} -y --clean --distpath $tmpBin"
+    } else {
+      $COMMAND = "pyinstaller ${{ parameters.app_entry }} -y -n '$(APP_NAME)' --hidden-import=pkg_resources.py2_warn --clean --distpath $tmpBin"
+      if ('${{ parameters.app_icon }}' -ne '') { $COMMAND += " -i '${{ parameters.app_icon }}'" }
+      if ('${{ parameters.app_single_exe }}' -eq 'true') {
+        $COMMAND += " -F" 
+      }
+      else {
+        $COMMAND += " -D" 
+      }
+      if ('${{ parameters.app_version_file }}' -ne '') {
+        bump2version --verbose --allow-dirty --current-version 0.0.0 --new-version $(MASTER_PACKAGE_VERSION) patch '${{ parameters.app_version_file }}'
+        $COMMAND += " --version-file '${{ parameters.app_version_file }}'"
+      }
+      ('${{ parameters.app_data }}' | ConvertFrom-Json) | ForEach-Object {
+        $COMMAND += " --add-data '$_'"
+      }
+      ('${{ parameters.app_binaries }}' | ConvertFrom-Json) | ForEach-Object {
+        $COMMAND += " --add-binary '$_'"
+      }
+      if ('${{ parameters.app_path }}' -ne '') {
+        $COMMAND += " --path $(Join-Path $pwd ${{ parameters.app_path }})"
+      }
+      if ('${{ parameters.app_exclude_module }}' -ne '') {
+        $COMMAND += " --exclude-module '${{ parameters.app_exclude_module }}'"
+      }
+      if ('${{ parameters.uac_request_elevation }}' -eq 'true') {
+        $COMMAND += " --uac-admin"
+      }
+    }
+
+    Write-Output $COMMAND
+    Invoke-Expression $COMMAND
+    Write-Output "Signing Binary"
+    $(Build.SourcesDirectory)/_config/scripts/cdscripts/sign.binary $tmpBin
+    
+    Write-Output "-------------------------------- Spec File(s) ---------------------------------"
+    gci -recurse -name "*.spec" | ForEach-Object { Write-Output $_; cat $_ }
+
+    Write-Output "------------------------------- Create Zip/EXE --------------------------------"
+    
+    New-Item -Path . -Name dist -ItemType Directory -Force | Out-Null
+    if ('${{ parameters.nsis_installer }}' -eq 'true') {
+      $APP_BIN_NAME = "$(APP_PACKAGE_NAME)-$(PACKAGE_VERSION).exe"
+    }
+    else {
+      $APP_BIN_NAME = "$(APP_PACKAGE_NAME)-$(PACKAGE_VERSION).zip"
+    }
+    Write-Output "##vso[task.setvariable variable=APP_BIN_NAME]$APP_BIN_NAME"
+    $APP_BIN_PATH = "dist/$APP_BIN_NAME"
+    Write-Output "##vso[task.setvariable variable=APP_BIN_PATH]$APP_BIN_PATH"
+
+    if ('${{ parameters.app_single_exe }}' -eq 'true') {
+      if ('${{ parameters.nsis_installer }}' -eq 'true') {
+        choco install nsis.portable -y --no-progress
+        makensis.exe -DNAME=$(APP_NAME) -DOUT_FILE="$APP_BIN_PATH" -DINCL_BIN="$tmpBin\$(APP_NAME).exe" installer.nsi
+        Write-Output "Signing Installer"
+        $(Build.SourcesDirectory)/_config/scripts/cdscripts/sign.binary $APP_BIN_PATH
+      }
+      else {
+        Compress-Archive -Path "$tmpBin/$(APP_NAME).exe" -DestinationPath $APP_BIN_PATH
+      }
+    }
+    else {
+      Compress-Archive -Path "$tmpBin/$(APP_NAME)/" -DestinationPath $APP_BIN_PATH
+    }
+    
+
+  displayName: Build installer
+  workingDirectory: $(Build.SourcesDirectory)/${{ parameters.component }}/${{ parameters.subfolder }}
+  env:
+    CERT_SIGN_AZ_KV_SECRET: $(CERT_SIGN_AZ_KV_SECRET)
+  condition: and(succeeded(), ${{ parameters.build_app }})
+
+- ${{ if eq(parameters.publishArtifacts, 'true') }}:
+  - pwsh: |
+      .venv/Scripts/Activate.ps1
+      # installing here so each package doesn't need to depend on it
+      python -m pip install twine
+      python -m twine upload --repository-url $(ARTIFACTORY_SAAS_URL)api/pypi/${{ parameters.feed }} -u $(PUSHER_USER) -p "$(PUSHER_PASSWORD)" --cert "$(Build.SourcesDirectory)/_config/cacert-slb.pem" --disable-progress-bar dist/*.tar.gz
+      if (! $?) {
+        Write-Output "##vso[task.logissue type=error;]Failed to upload source distribution"
+        exit 1
+      }
+    displayName: Upload source distribution
+    workingDirectory: $(Build.SourcesDirectory)/${{ parameters.component }}/${{ parameters.subfolder }}
+    condition: and(succeeded(), or(${{ parameters.build_sdist }}, ${{ parameters.upload_sdist }}), not(eq(variables['Build.SourceBranchName'], 'merge')))
+
+  - pwsh: |
+      .venv/Scripts/Activate.ps1
+      # installing here so each package doesn't need to depend on it
+      python -m pip install twine
+      python -m twine upload --repository-url $(ARTIFACTORY_SAAS_URL)api/pypi/${{ parameters.feed }} -u $(PUSHER_USER) -p "$(PUSHER_PASSWORD)" --cert "$(Build.SourcesDirectory)/_config/cacert-slb.pem" --disable-progress-bar dist/*.whl
+      if (! $?) {
+        Write-Output "##vso[task.logissue type=error;]Failed to upload wheel"
+        exit 1
+      }
+    displayName: Upload wheel
+    workingDirectory: $(Build.SourcesDirectory)/${{ parameters.component }}/${{ parameters.subfolder }}
+    condition: and(succeeded(), ${{ parameters.build_wheel }}, not(eq(variables['Build.SourceBranchName'], 'merge')))
+
+  - pwsh: |
+      Invoke-RestMethod -Method Put -Uri "$(ARTIFACTORY_SAAS_URL)binary-dev-local/$(APP_NAME)/$(APP_BIN_NAME)" -Headers @{'X-JFrog-Art-Api'='$(ARTIFACTORY_SAAS_API_KEY)'} -InFile "$(APP_BIN_PATH)"
+      if (! $?) {
+        Write-Output "##vso[task.logissue type=error;]Failed to upload application"
+        exit 1
+      }
+    displayName: Upload application
+    workingDirectory: $(Build.SourcesDirectory)/${{ parameters.component }}/${{ parameters.subfolder }}
+    condition: and(succeeded(), ${{ parameters.build_app }})

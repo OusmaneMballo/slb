@@ -1,0 +1,271 @@
+jobs:
+- job: windows
+  dependsOn: touched_components
+  condition: >-
+    or(
+      contains(dependencies.touched_components.outputs['touched.TouchedFenced'], '|acquisition-opendsp-library|'), 
+      contains(dependencies.touched_components.outputs['touched.TouchedFenced'], '|acquisition-decompression-library|'),
+      contains(dependencies.touched_components.outputs['touched.TouchedFenced'], '|acquisition-demodulation-library|'),
+      contains(dependencies.touched_components.outputs['touched.TouchedFenced'], '|acquisition-legacyrx5-library|'),
+      contains(dependencies.touched_components.outputs['touched.TouchedFenced'], '|core-rigstatewrapper-library|'),
+      contains(dependencies.touched_components.outputs['touched.TouchedFenced'], '|automation|'),
+      contains(dependencies.touched_components.outputs['touched.TouchedFenced'], '|automation-hmi|'),
+      contains(dependencies.touched_components.outputs['touched.TouchedFenced'], '|planck-tools|'),
+      contains(dependencies.touched_components.outputs['touched.TouchedFenced'], '|core-importexport-service|'),
+      contains(dependencies.touched_components.outputs['touched.TouchedFenced'], '|ddp-samples-library|'),
+      contains(dependencies.touched_components.outputs['touched.TouchedFenced'], '|drillops-config|'),
+      contains(dependencies.touched_components.outputs['touched.TouchedFenced'], '|edr-clients-app|'),
+      contains(dependencies.touched_components.outputs['touched.TouchedFenced'], '|heisenberg-config|'),
+      contains(dependencies.touched_components.outputs['touched.TouchedFenced'], '|web-symphony-dev-config|'),
+      contains(dependencies.touched_components.outputs['touched.TouchedFenced'], '|web-nginx-cbha|'),
+      contains(dependencies.touched_components.outputs['touched.TouchedFenced'], '|web-nginx-drillops|'),
+      contains(dependencies.touched_components.outputs['touched.TouchedFenced'], '|web-core|'),
+      contains(dependencies.touched_components.outputs['touched.TouchedFenced'], '|planck-api-template|'),
+      contains(dependencies.touched_components.outputs['touched.TouchedFenced'], '|_misc/template-plugin|')
+    )
+  variables:
+    Touched: $[ dependencies.touched_components.outputs['touched.Touched'] ]
+    TouchedFenced: $[ dependencies.touched_components.outputs['touched.TouchedFenced'] ]
+  timeoutInMinutes: 120
+  pool:
+    name: $[ coalesce(variables['Agent'], 'Planck-Web') ]
+    demands:
+    - DotNetFramework
+    - Cmd
+
+  steps:
+  - checkout: self
+    fetchDepth: 1
+    clean: true
+
+  - task: PowerShell@1
+    displayName: init
+    inputs:
+      scriptType: inlineScript
+      inlineScript: |
+        # dump network config
+        ipconfig
+
+        # create required folders folders
+        New-Item -ItemType Directory -Force -Path _artifacts/packages
+        New-Item -ItemType Directory -Force -Path _artifacts/logs
+
+        # enable Git long path support
+        git config --system core.longpaths true
+
+  - task: PowerShell@1
+    displayName: setup global environment
+    inputs:
+      scriptName: '_config/tools.ps1'
+      arguments: Setup-GlobalEnv ${{ parameters.codeSigning }}
+
+  - task: PowerShell@1
+    displayName: environment
+    inputs:
+      scriptType: inlineScript
+      inlineScript: |
+        Get-ChildItem env:
+
+  - template: /_config/download_whitesource_agent_windows.yaml
+
+  ################### begin: code scanning / metrics ###################
+
+  - powershell: |
+      # ensure 'scan' folder
+      New-Item -ItemType Directory -Force -Path ../../_artifacts/scan
+
+      # ensure script packages are available
+      iex ".\planck-cli.cmd help"
+    workingDirectory: '_misc/planck-cli'
+    displayName: scan - init
+    condition: and(succeeded(), contains(variables['PLNKCI_SCAN'], 'true'))
+
+  - powershell: |
+      # set variables
+      $root = (Get-Item Env:BUILD_SOURCESDIRECTORY).Value
+      $metricsMd = $root + "\_artifacts\scan\metrics.md"
+
+      # run
+      (iex ".\planck-cli.cmd /no-title code-metrics $root") | Out-File -Encoding UTF8 -filepath $metricsMd
+
+      # echo for easier viewing in vsts logs
+      cat $metricsMd
+
+      # upload summary - seems to not work if file is too large
+      Write-Host "##vso[task.uploadsummary name=metrics;]$metricsMd"
+    workingDirectory: '_misc/planck-cli'
+    displayName: scan - run
+    condition: and(succeeded(), contains(variables['PLNKCI_SCAN'], 'true'))
+
+  ################### end: code scanning / metrics ###################
+
+  ################### begin: components ###################
+
+  - template: '/acquisition-opendsp-library/build-component.yaml'
+    parameters:
+      component: acquisition-opendsp-library
+
+  - template: '/acquisition-decompression-library/build-component.yaml'
+    parameters:
+      component: acquisition-decompression-library
+
+  - template: 'build-cpp-component.yaml'
+    parameters:
+      component: acquisition-demodulation-library
+      vsVersion: 16.0
+      testAssemblies: |
+        Debug\*gtest.exe
+        !Debug\Chameleon.x86.GTest.exe
+
+  - template: 'build-cpp-component.yaml'
+    parameters:
+      component: acquisition-legacyrx5-library
+      platform: x64
+      vsVersion: 17.0
+
+  - template: 'build-cpp-component.yaml'
+    parameters:
+      component: core-rigstatewrapper-library
+      platform: x64
+      vsVersion: 17.0
+
+  - template: /automation/build-component.yaml
+    parameters:
+      component: automation
+
+  - template: /automation-hmi/build-component.yaml
+    parameters:
+      component: automation-hmi
+      unittest: 'false'
+
+  - template: '/planck-tools/build-component.yaml'
+    parameters:
+      component: planck-tools
+      allowSonarQubeAnalysis: 'false'
+
+  - template: '/core-importexport-service/build-component.yaml'
+    parameters:
+      component: core-importexport-service
+      unittest: 'false'
+
+  - template: '/ddp-samples-library/build-component.yaml'
+    parameters:
+      component: ddp-samples-library
+
+  - template: '/drillops-config/build-component.yaml'
+    parameters:
+      component: drillops-config
+
+  - template: '/edr-clients-app/build-component.yaml'
+    parameters:
+      component: edr-clients-app
+
+  - template: '/heisenberg-config/build-component.yaml'
+    parameters:
+      component: heisenberg-config
+
+  - template: '/web-symphony-dev-config/build-component.yaml'
+    parameters:
+      component: web-symphony-dev-config
+      unittest: 'false'
+
+  - template: '/web-nginx-cbha/build-component.yaml'
+    parameters:
+      component: web-nginx-cbha
+      unittest: 'false'
+
+  - template: '/web-nginx-drillops/build-component.yaml'
+    parameters:
+      component: web-nginx-drillops
+      unittest: 'false'
+
+  - template: '/planck-api-template/build-component.yaml'
+    parameters:
+      component: planck-api-template
+      unittest: 'false'
+      
+  - template: '../_misc/template-plugin/build-component.yaml'
+    parameters:
+      component: _misc/template-plugin
+      unittest: 'false'
+
+  ################### end: components ###################
+
+  ### begin: web-planckwebsite-app component ###
+
+  - template: '/web-core/build-component.yaml'
+    parameters:
+      component: web-core
+
+  ### end: web-planckwebsite-app component ###
+
+  ################### begin: build warnings ###################
+
+  - task: PowerShell@1
+    displayName: build warnings
+    inputs:
+      scriptType: inlineScript
+      inlineScript: |
+
+        (Get-ChildItem -Recurse -File _artifacts/logs) | Foreach-Object {
+            $set = New-Object System.Collections.Generic.HashSet[string]
+
+            foreach ($line in Get-Content $_.FullName) {
+                $l = $line.Trim()
+                if ($l.Contains(": warning CS")) {
+                    $set.Add($l) | out-null
+                }
+            }
+
+            Write-Host ""
+            $s = "**********  " + ($_.Name) + " - warnings: " + ($set.Count) + "  **********"
+            if ($set.Count -gt 0) { $s = "##vso[task.logissue type=warning]$s" }
+            Write-Host $s
+            Write-Host ""
+
+            $count = 1
+            foreach ($w in $set) {
+                Write-Host "$count - $w"
+                $count = $count + 1
+            }
+        }
+
+  ################### end: build warnings ###################
+
+  - task: CopyFiles@2
+    displayName: copy artifacts to staging
+    inputs:
+      SourceFolder: _artifacts
+      TargetFolder: '$(build.artifactstagingdirectory)'
+    condition: succeededOrFailed()
+
+  - task: PublishBuildArtifacts@1
+    displayName: push artifacts
+    inputs:
+      PathtoPublish: '$(build.artifactstagingdirectory)'
+      ArtifactName: artifacts
+      publishLocation: Container
+    condition: succeededOrFailed()
+
+  - task: PowerShell@1
+    displayName: cleanup
+    continueOnError: true
+    inputs:
+      scriptType: inlineScript
+      errorActionPreference: continue
+      failOnStderr: false
+      ignoreLASTEXITCODE: true
+      inlineScript: |
+        # check if any test files survived
+        Get-ChildItem .
+        if (Test-Path TestResults) { Get-ChildItem -Recurse TestResults }
+        Get-ChildItem ..
+        if (Test-Path ../TestResults) { Get-ChildItem -Recurse ../TestResults }
+
+        # cleanup
+        if (Test-Path ../TestResults) { del -Recurse ../TestResults }
+        Get-ChildItem ..
+
+        # clean area
+        git clean -x -ff -d
+    condition: succeededOrFailed()

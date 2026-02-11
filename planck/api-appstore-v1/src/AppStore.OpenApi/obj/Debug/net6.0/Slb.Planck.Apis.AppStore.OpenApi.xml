@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>Slb.Planck.Apis.AppStore.OpenApi</name>
+    </assembly>
+    <members>
+        <member name="M:Slb.Planck.Apis.AppStore.OpenApi.AppStoreController.Search(Slb.Planck.Apis.AppStore.V1.Messages.PluginSearchRequest,System.Threading.CancellationToken)">
+            <inheritdoc />
+        </member>
+        <member name="M:Slb.Planck.Apis.AppStore.OpenApi.AppStoreController.Download(System.String,System.String,System.String,System.Threading.CancellationToken)">
+            <inheritdoc />
+        </member>
+        <member name="M:Slb.Planck.Apis.AppStore.OpenApi.AppStoreController.GetPlugin(System.String,System.String,System.String,System.Threading.CancellationToken)">
+            <inheritdoc />
+        </member>
+        <member name="M:Slb.Planck.Apis.AppStore.OpenApi.AppStoreController.PublishToStore(Slb.Planck.Apis.AppStore.V1.Messages.PublishToStoreRequest,System.Threading.CancellationToken)">
+            <inheritdoc />
+        </member>
+        <member name="M:Slb.Planck.Apis.AppStore.OpenApi.AppStoreController.HideFromStore(Slb.Planck.Apis.AppStore.V1.Messages.HideFromProductionRequest,System.Threading.CancellationToken)">
+            <inheritdoc />
+        </member>
+    </members>
+</doc>

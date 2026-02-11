@@ -1,0 +1,74 @@
+
+:host {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.page {
+  display: grid;
+  grid-template-rows: 10rem;
+  width: 100%;
+  height: 100%;
+  flex: 1;
+  padding: 0;
+  margin: 0;
+  background-color: var(--sdo-background-color);
+  color: var(--sdo-text-color);
+  font-family: SLBSansMedium, "Helvetica Neue", sans-serif;
+  background-image: url("../../../../../assets/error_back.png");
+  background-repeat: no-repeat;
+  background-position: bottom;
+  background-size: 100%;
+
+  padding-left: 2rem;
+  padding-right: 2rem;
+  gap: 3rem;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  margin-top: 5rem;
+  margin-left: 10rem;
+  gap: 2rem;
+}
+
+.title {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 1rem;
+  margin-left: 2rem;
+  margin-top: 2rem;
+}
+
+.row {
+  display: flex;
+  flex-direction: row;
+}
+
+.error-code {
+  color: var(--sdo-secondary-text-color);
+  font-weight: bold;
+  font-size: 4rem;
+}
+
+.error {
+  font-weight: bold;
+  font-size: 4rem;
+}
+
+.message {
+  font-weight: normal;
+  font-size: 2rem;
+  max-width: 100rem;
+  white-space: wrap;
+}
+
+button {
+  background-color: #6ba7ff;
+  border: none;
+  width: 6rem;
+  height: 2rem;
+}

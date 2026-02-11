@@ -1,0 +1,25 @@
+schedules:
+- cron: "0 9 * * Mon"
+  displayName: Weekly Check
+  branches:
+    include:
+    - master
+    - /releases/*
+  always: true
+
+# To run ONLY on a schedule, PR and CI triggers must be disabled.
+pr: none
+trigger: none
+
+jobs:
+- job: 
+  pool:
+    name: $[ coalesce(variables['Agent'], 'Planck-Web') ]
+    demands:
+    - DotNetFramework
+    - Cmd
+
+  steps:
+  - pwsh: |
+      .\_misc\check-certificate-expiration\checkCert.ps1 -manual:$false
+    displayName: Check all certificates' expiration dates in plank repo

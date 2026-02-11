@@ -1,0 +1,8 @@
+{
+  "profiles": {
+    "mkdocs-builder": {
+      "commandName": "Project",
+      "commandLineArgs": ""
+    }
+  }
+}

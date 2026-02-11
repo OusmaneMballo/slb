@@ -1,0 +1,17 @@
+site_name: Core APIs
+docs_dir: ./
+nav:
+  - Time/Depth data management:
+    - time-depth/catalog.md
+    - time-depth/use-timedata-service.md
+    - time-depth/depth-data.md
+  - Events/Alarms:
+    - event-log-notifications.md
+  - Units:
+    - units/units-display.md
+  - Prism Gateway:
+    - prism-gateway-architecture.md
+    - prism-gateway-workflow.md
+  - How to:
+    - how-to/how-to-pbin.md
+    - how-to/custom-unit-systems.md

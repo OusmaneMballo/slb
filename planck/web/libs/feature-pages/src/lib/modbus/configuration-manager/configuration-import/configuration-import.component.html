@@ -1,0 +1,52 @@
+<div class="sdo-import-well-monitoring-settings__content">
+  <div
+    class="sdo-import-well-monitoring-settings__file-upload sdo-bg-l2 sdo-border"
+    [ngClass]="{
+      'sdo-import-well-monitoring-settings__import-over': hasBaseDropZoneOver,
+      'sdo-import-well-monitoring-settings__import-error':
+        (importSettingsError$ | async)
+    }"
+    sdoFileDrop
+    (fileDrop)="dropFile($event)"
+    (fileOver)="overDropZone($event)"
+    [uploader]="uploader"
+  >
+    <sdo-icon
+      class="sdo-import-well-monitoring-settings__file-upload-icon"
+      svgIcon="drag-and-drop"
+    ></sdo-icon>
+    <h2 class="sdo-import-well-monitoring-settings__title">
+      Drag a File to Upload
+    </h2>
+    <p
+      *ngIf="!(importSettingsError$ | async); else error"
+      class="sdo-import-well-monitoring-settings__file-upload-paragraph"
+    >
+      Supported Files - JSON
+    </p>
+    <ng-template #error>
+      <p
+        class="sdo-import-well-monitoring-settings__file-upload-paragraph--error"
+      >
+        {{ importSettingsError$ | async }}
+      </p>
+    </ng-template>
+    <p class="sdo-import-well-monitoring-settings__file-upload-paragraph">
+      <sdo-button
+        [type]="ButtonType.Link"
+        [color]="SdoThemePalette.Primary"
+        (click)="onFileUpload()"
+      >
+        Browse File
+      </sdo-button>
+      <input
+        #fileSelector
+        type="file"
+        class="sdo-import-well-monitoring-settings__file-upload-hidden"
+        (change)="onFileSelect($event)"
+        placeholder="Upload file"
+        accept=".json"
+      />
+    </p>
+  </div>
+</div>

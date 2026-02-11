@@ -1,0 +1,29 @@
+site_name: Developer Onboarding
+docs_dir: ./
+nav:
+  - development-environment.md
+  - setup-dev-environment.md
+  - setup-git.md
+  - sonar-lint.md
+  - sonar-qube.md
+  - devops.md
+  - user-interface.md
+  - plugin-store.md
+  - Tools:
+    - Planck CLI: tools/planck-cli.md
+    - Plugin CLI: tools/plugin-cli.md
+    - Planck Plugin Launcher: tools/ppl-tool.md
+  - How to:
+    - how-to/computation.md
+    - how-to/seq-log-aggregation.md
+    - how-to/hpe-deployment.md
+    - how-to/patch-service-on-hpe.md
+    - how-to/uninstalling-cache.md
+  - FAQ:
+    - faq/choco-package-installation-troubleshooting.md
+    - faq/duplicated-messages.md
+    - faq/identity-api-calls-not-found.md
+    - faq/invalid-data-exception-during-proxy.md
+    - faq/services-do-not-start.md
+    - faq/npm-install-unauthorized.md
+    - faq/net8-migration.md

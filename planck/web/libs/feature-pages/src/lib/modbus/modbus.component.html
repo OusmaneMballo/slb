@@ -1,0 +1,8 @@
+<router-outlet *ngIf="isWellActive$ | async"></router-outlet>
+<div *ngIf="(isWellActive$ | async) === false" class="sdo-no-data-workspace">
+  <sdo-no-data-workspace
+    icon="accept-well"
+    header="No data available"
+    reason="No active well"
+  ></sdo-no-data-workspace>
+</div>

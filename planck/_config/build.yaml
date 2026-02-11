@@ -1,0 +1,1600 @@
+trigger:
+  branches:
+    include:
+    - '*'
+    exclude:
+    - dev/*
+  paths:
+    include:
+    - '*'
+    exclude:
+    - 'jazz-*'
+    - '*-docker'
+    - 'docker-*'
+    - 'pipeline*'
+    - ext-linerhanger-plugin
+    - real-time-health-analyzer
+    - heisenberg-installer
+    - telemetry-demon
+    - zededa-profile-server
+
+parameters:
+- name: touch
+  displayName: components to build
+  type: string
+  default: 'auto'
+- name: codeSigning
+  displayName: code signing?
+  type: string
+  default: default
+  values:
+  - default
+  - no
+  - yes
+- name: pluginStoreBaseUrl
+  displayName: base url of 'plugin store'
+  type: string
+  default: 'default'
+
+resources:
+- repo: self
+  clean: true
+  fetchDepth: 1
+
+variables:
+  TESTFAILUREFAILSBUILD: false
+  USE_CHANGES: false
+  USE_REVLIST: true
+  SALT_PYTHON_VERSION: 3.7.9
+
+jobs:
+- job: touched_components
+  pool:
+    demands: Agent.OS -equals Linux
+    name: planck-devops
+
+  steps:
+  - bash: _config/tools.sh Optimize $(Build.SourceVersion) $(Build.BuildId) "${{ parameters.touch }}"
+    name: touched
+    displayName: determine touched components
+
+- template: /_docs/build-component-job.yaml
+
+- template: /_misc/az-fns/build-component-job.yaml
+
+- template: /_misc/fuse-cli/build-component.yaml
+
+- job: planck_cli
+  dependsOn: touched_components
+  condition: contains(dependencies.touched_components.outputs['touched.Touched'], 'planck-cli')
+  pool:
+    name: $[ coalesce(variables['Agent'], 'Planck-Web') ]
+    demands:
+    - DotNetFramework
+    - Cmd
+  timeoutInMinutes: 15
+  steps:
+  - template: '/_misc/planck-cli/build-component.yaml'
+    parameters:
+      component: _misc/planck-cli
+      codeSigning: ${{ parameters.codeSigning }}
+
+- job: plugin_cli
+  dependsOn: touched_components
+  condition: contains(dependencies.touched_components.outputs['touched.Touched'], 'plugin-cli')
+  pool:
+    name: $[ coalesce(variables['Agent'], 'Planck-Web') ]
+    demands:
+    - DotNetFramework
+    - Cmd
+  timeoutInMinutes: 15
+  steps:
+  - template: '/_misc/plugin-cli/build-component.yaml'
+    parameters:
+      component: _misc/plugin-cli
+
+- job: wiki
+  dependsOn: touched_components
+  condition: contains(dependencies.touched_components.outputs['touched.Touched'], 'wiki')
+  pool:
+    name: $[ coalesce(variables['Agent'], 'Planck-Web') ]
+    demands:
+    - DotNetFramework
+    - Cmd
+  timeoutInMinutes: 15
+  steps:
+  - template: '/_wiki/.build/build-component.yaml'
+    parameters:
+      component: _wiki
+
+- template: /drillops-swis/build-component-job.yaml
+  parameters:
+    component: drillops-swis
+    job_name: drillops_swis
+
+- template: build-component-job.yaml
+  parameters:
+    job_name: ext_channel_viewer
+    component: ext-channel-viewer
+    codeSigning: ${{ parameters.codeSigning }}
+    pluginStoreBaseUrl: ${{ parameters.pluginStoreBaseUrl }}
+    npmrcPath: 'web/.npmrc'
+    pkgjsonPath: 'web'
+    createPluginChoco: 'true'
+    allowPluginPublish: true
+
+- template: build-component-job.yaml
+  parameters:
+    job_name: ext_downlink_flowbypassdownlinker
+    component: ext-downlink-flowbypassdownlinker
+    codeSigning: ${{ parameters.codeSigning }}
+    pluginStoreBaseUrl: ${{ parameters.pluginStoreBaseUrl }}
+    allowSonarQubeAnalysis: 'false'
+    runWebQA: true
+    npmrcPath: 'web/.npmrc'
+    pkgjsonPath: 'web'
+
+- template: build-component-job.yaml
+  parameters:
+    job_name: ext_todo_plugin
+    component: ext-todo-plugin
+    codeSigning: ${{ parameters.codeSigning }}
+    pluginStoreBaseUrl: ${{ parameters.pluginStoreBaseUrl }}
+    createPluginChoco: 'true'
+    allowSonarQubeAnalysis: 'false'
+    npmrcPath: 'web/.npmrc'
+    pkgjsonPath: 'web'
+
+- template: build-component-job.yaml
+  parameters:
+    job_name: ext_day2fw_plugin
+    component: ext-day2fw-plugin
+    codeSigning: ${{ parameters.codeSigning }}
+    pluginStoreBaseUrl: ${{ parameters.pluginStoreBaseUrl }}
+    createPluginChoco: 'true'
+    allowSonarQubeAnalysis: 'false'
+    npmrcPath: 'web/.npmrc'
+    pkgjsonPath: 'web'
+    downloadThirdPartyDependencies: 'true'
+    
+- template: build-component-job.yaml
+  parameters:
+    job_name: ext_smartsignalupload_plugin
+    component: ext-smartsignalupload-plugin
+    codeSigning: ${{ parameters.codeSigning }}
+    pluginStoreBaseUrl: ${{ parameters.pluginStoreBaseUrl }}
+    createPluginChoco: 'true'
+    allowSonarQubeAnalysis: 'true'
+    
+- template: build-component-job.yaml
+  parameters:
+    job_name: ext_lagtime_plugin
+    component: ext-lagtime-plugin
+    pluginStoreBaseUrl: ${{ parameters.pluginStoreBaseUrl }}
+    codeSigning: ${{ parameters.codeSigning }}
+    createPluginChoco: 'true'
+
+- template: build-component-job.yaml
+  parameters:
+    job_name: ext_reserval_plugin
+    component: ext-reserval-plugin
+    pluginStoreBaseUrl: ${{ parameters.pluginStoreBaseUrl }}
+    codeSigning: ${{ parameters.codeSigning }}
+    npmrcPath: 'web/.npmrc'
+    pkgjsonPath: 'web'
+    createPluginChoco: 'true'
+
+- template: build-component-job.yaml
+  parameters:
+    job_name: ext_trulink_plugin
+    component: ext-trulink-plugin
+    pluginStoreBaseUrl: ${{ parameters.pluginStoreBaseUrl }}
+    codeSigning: ${{ parameters.codeSigning }}
+    allowSonarQubeAnalysis: 'false'
+
+- template: build-component-job.yaml
+  parameters:
+    job_name: ext_impulse_plugin
+    component: ext-impulse-plugin
+    pluginStoreBaseUrl: ${{ parameters.pluginStoreBaseUrl }}
+    codeSigning: ${{ parameters.codeSigning }}
+    allowSonarQubeAnalysis: 'false'
+
+- template: build-component-job.yaml
+  parameters:
+    job_name: ext_xbolt_plugin
+    component: ext-xbolt-plugin
+    pluginStoreBaseUrl: ${{ parameters.pluginStoreBaseUrl }}
+    codeSigning: ${{ parameters.codeSigning }}
+    allowSonarQubeAnalysis: 'false'
+
+- template: build-component-job.yaml
+  parameters:
+    job_name: ext_telescope_plugin
+    component: ext-telescope-plugin
+    pluginStoreBaseUrl: ${{ parameters.pluginStoreBaseUrl }}
+    codeSigning: ${{ parameters.codeSigning }}
+    allowSonarQubeAnalysis: 'false'
+
+- template: build-component-job.yaml
+  parameters:
+    job_name: ext_powerdrive_plugin
+    component: ext-powerdrive-plugin
+    pluginStoreBaseUrl: ${{ parameters.pluginStoreBaseUrl }}
+    codeSigning: ${{ parameters.codeSigning }}
+    allowSonarQubeAnalysis: 'false'
+
+- template: build-component-job.yaml
+  parameters:
+    job_name: ext_onepd_plugin
+    component: ext-onepd-plugin
+    pluginStoreBaseUrl: ${{ parameters.pluginStoreBaseUrl }}
+    codeSigning: ${{ parameters.codeSigning }}
+    allowSonarQubeAnalysis: 'false'
+
+- template: build-component-job.yaml
+  parameters:
+    job_name: ext_xcel_plugin
+    component: ext-xcel-plugin
+    pluginStoreBaseUrl: ${{ parameters.pluginStoreBaseUrl }}
+    codeSigning: ${{ parameters.codeSigning }}
+    allowSonarQubeAnalysis: 'false'
+
+- template: build-component-job.yaml
+  parameters:
+    job_name: ext_slimpulse_plugin
+    component: ext-slimpulse-plugin
+    pluginStoreBaseUrl: ${{ parameters.pluginStoreBaseUrl }}
+    codeSigning: ${{ parameters.codeSigning }}
+    allowSonarQubeAnalysis: 'false'
+
+- template: build-component-job.yaml
+  parameters:
+    job_name: ext_xem_plugin
+    component: ext-xem-plugin
+    pluginStoreBaseUrl: ${{ parameters.pluginStoreBaseUrl }}
+    codeSigning: ${{ parameters.codeSigning }}
+    allowSonarQubeAnalysis: 'false'
+
+- template: build-component-job.yaml
+  parameters:
+    job_name: ext_telepacer_plugin
+    component: ext-telepacer-plugin
+    pluginStoreBaseUrl: ${{ parameters.pluginStoreBaseUrl }}
+    codeSigning: ${{ parameters.codeSigning }}
+    allowSonarQubeAnalysis: 'false'
+
+- template: build-component-job.yaml
+  parameters:
+    job_name: ext_downlink_mock_plugin
+    component: ext-downlink-mock-plugin
+    codeSigning: ${{ parameters.codeSigning }}
+    allowSonarQubeAnalysis: 'false'
+    npmrcPath: 'web/.npmrc'
+    pkgjsonPath: 'web'
+
+- template: build-component-job.yaml
+  parameters:
+    job_name: ext_drilllink_plugin
+    component: ext-drilllink-plugin
+    codeSigning: ${{ parameters.codeSigning }}
+    pluginStoreBaseUrl: ${{ parameters.pluginStoreBaseUrl }}
+    allowSonarQubeAnalysis: 'false'
+    runWebQA: true
+    npmrcPath: 'web/.npmrc'
+    pkgjsonPath: 'web'
+
+- template: build-component-job.yaml
+  parameters:
+    job_name: ext_redismanager_plugin
+    component: ext-redismanager-plugin
+    codeSigning: ${{ parameters.codeSigning }}
+    pluginStoreBaseUrl: ${{ parameters.pluginStoreBaseUrl }}
+    allowSonarQubeAnalysis: 'false'
+
+- template: build-component-job.yaml
+  parameters:
+    job_name: ext_maxwell_plugin
+    component: ext-maxwell-plugin
+    codeSigning: ${{ parameters.codeSigning }}
+    pluginStoreBaseUrl: ${{ parameters.pluginStoreBaseUrl }}
+    allowSonarQubeAnalysis: 'true'
+    npmrcPath: 'web/.npmrc'
+    pkgjsonPath: 'web'
+
+- template: build-component-job.yaml
+  parameters:
+    job_name: surfacelogging_geology_plugin
+    component: surfacelogging-geology-plugin
+    codeSigning: ${{ parameters.codeSigning }}
+    pluginStoreBaseUrl: ${{ parameters.pluginStoreBaseUrl }}
+    allowSonarQubeAnalysis: 'true'
+    runWebLint: true
+    runWebQA: true
+    npmrcPath: 'web/.npmrc'
+    pkgjsonPath: 'web'
+
+- template: build-component-job.yaml
+  parameters:
+    job_name: ext_modbus_plugin
+    component: ext-modbus-plugin
+    codeSigning: ${{ parameters.codeSigning }}
+    pluginStoreBaseUrl: ${{ parameters.pluginStoreBaseUrl }}
+    allowSonarQubeAnalysis: 'true'
+    runWebQA: true
+    runWebLint: true
+    npmrcPath: 'web/.npmrc'
+    pkgjsonPath: 'web/'
+
+- template: build-component-job.yaml
+  parameters:
+    job_name: acquisition_opcua_plugin
+    component: acquisition-opcua-plugin
+    codeSigning: ${{ parameters.codeSigning }}
+    pluginStoreBaseUrl: ${{ parameters.pluginStoreBaseUrl }}
+    allowSonarQubeAnalysis: 'true'
+
+- template: build-component-job.yaml
+  parameters:
+    job_name: api_opcua_v1
+    component: api-opcua-v1
+    codeSigning: ${{ parameters.codeSigning }}
+    allowSonarQubeAnalysis: false
+    updatePackageJsonVersion: true
+    allowPluginPublish: true
+    pkgjsonPath: 'web'
+    npmrcPath: 'web/.npmrc'
+    unittest: 'false'
+
+# following build waiting for some code - do not remove
+- template: build-component-job.yaml
+  parameters:
+    job_name: ext_downlink_wdp_plugin
+    component: ext-downlink-wdp-plugin
+    codeSigning: ${{ parameters.codeSigning }}
+    pluginStoreBaseUrl: ${{ parameters.pluginStoreBaseUrl }}
+    allowSonarQubeAnalysis: 'true'
+
+# following build waiting for some code - do not remove
+- template: build-component-job.yaml
+  parameters:
+    job_name: surfacelogging_acquisition_plugin
+    component: surfacelogging-acquisition-plugin
+    codeSigning: ${{ parameters.codeSigning }}
+    pluginStoreBaseUrl: ${{ parameters.pluginStoreBaseUrl }}
+    allowSonarQubeAnalysis: 'true'
+    runWebQA: true
+    npmrcPath: 'web/.npmrc'
+    pkgjsonPath: 'web/'
+
+- template: build-component-job.yaml
+  parameters:
+    job_name: ext_taurus_plugin
+    component: ext-taurus-plugin
+    codeSigning: ${{ parameters.codeSigning }}
+    pluginStoreBaseUrl: ${{ parameters.pluginStoreBaseUrl }}
+    runWebQA: true
+    npmrcPath: 'web/.npmrc'
+    pkgjsonPath: 'web/'
+
+- template: '/toru/build-component.yaml'
+  parameters:
+    job_name: toru
+    component: toru
+    allowSonarQubeAnalysis: 'false'
+
+- template: '/planck-longterm-test/build-component.yaml'
+  parameters:
+    job_name: planck_longterm_test
+    component: planck-longterm-test
+    allowSonarQubeAnalysis: 'false'
+
+- template: '/xpop/build-component.yaml'
+  parameters:
+    job_name: xpop
+    component: xpop
+
+- template: '/autumn/build-component.yaml'
+  parameters:
+    job_name: autumn
+    component: autumn
+
+- template: '/prometheus/db-exporter/build-component-job.yaml'
+  parameters:
+    job_name: prometheus_dbexporter
+    component: prometheus/db-exporter
+
+- template: build-docker-component-job.yaml
+  parameters:
+    job_name: toru_docker
+    component: toru
+    imageName: slb-docker-toru
+
+- template: '/pddl/build-component.yaml'
+  parameters:
+    job_name: pddl
+    component: pddl
+    imageName: slb-docker-pddl
+
+- template: build-component-job.yaml
+  parameters:
+    job_name: ddp_format_library
+    component: ddp-format-library
+    codeSigning: ${{ parameters.codeSigning }}
+    maxcpu: '1'
+
+- template: build-component-job.yaml
+  parameters:
+    job_name: signalr_client_library
+    component: signalr-client-library
+    codeSigning: ${{ parameters.codeSigning }}
+    allowSonarQubeAnalysis: 'false'
+    unittest: 'false'
+
+- template: build-component-job.yaml
+  parameters:
+    job_name: acquisition_datascribe_plugin
+    component: acquisition-datascribe-plugin
+    codeSigning: ${{ parameters.codeSigning }}
+    runWebQA: true
+    runWebLint: true
+    npmrcPath: 'web/.npmrc'
+    pkgjsonPath: 'web/'
+
+- template: build-component-job.yaml
+  parameters:
+    job_name: acquisition_pibreader_library
+    component: acquisition-pibreader-library
+    codeSigning: ${{ parameters.codeSigning }}
+
+- template: build-component-job.yaml
+  parameters:
+    job_name: acquisition_xm4reader_library
+    component: acquisition-xm4reader-library
+    codeSigning: ${{ parameters.codeSigning }}
+
+- template: build-component-job.yaml
+  parameters:
+    job_name: acquisition_pbin_library
+    component: acquisition-pbin-library
+    codeSigning: ${{ parameters.codeSigning }}
+
+- template: build-component-job.yaml
+  parameters:
+    job_name: core_prismconnectionmanager_service
+    component: core-prismconnectionmanager-service
+    codeSigning: ${{ parameters.codeSigning }}
+
+- template: build-component-job.yaml
+  parameters:
+    job_name: maestro_dbadapter_library
+    component: maestro-dbadapter-library
+    codeSigning: ${{ parameters.codeSigning }}
+
+- template: build-component-job.yaml
+  parameters:
+    job_name: ddp_consumption_library
+    component: ddp-consumption-library
+    codeSigning: ${{ parameters.codeSigning }}
+
+- template: build-component-job.yaml
+  parameters:
+    job_name: planck_integration_test
+    component: planck-integration-test
+    skipWhiteSource: true
+    codeSigning: yes
+
+- template: build-component-job.yaml
+  parameters:
+    job_name: planck_performance_test
+    component: planck-performance-test
+    allowSonarQubeAnalysis: 'false'
+    skipWhiteSource: true
+    codeSigning: yes
+
+- template: build-component-job.yaml
+  parameters:
+    job_name: core_apihub_messages
+    component: core-apihub-messages
+    allowSonarQubeAnalysis: 'false'
+    codeSigning: ${{ parameters.codeSigning }}
+    unittest: 'false'
+
+- template: build-component-job.yaml
+  parameters:
+    job_name: core_apihub_service
+    component: core-apihub-service
+    codeSigning: ${{ parameters.codeSigning }}
+
+- template: build-component-job.yaml
+  parameters:
+    job_name: core_apigateway_service
+    component: core-apigateway-service
+    codeSigning: ${{ parameters.codeSigning }}
+
+- template: build-component-job.yaml
+  parameters:
+    job_name: core_protocols_service
+    component: core-protocols-service
+    codeSigning: ${{ parameters.codeSigning }}
+    pluginStoreBaseUrl: ${{ parameters.pluginStoreBaseUrl }}
+    npmrcPath: 'web/.npmrc'
+    pkgjsonPath: 'web'
+    createPluginChoco: 'true'
+    allowPluginPublish: true
+
+- template: build-component-job.yaml
+  parameters:
+    job_name: core_witsmlserver_service
+    component: core-witsmlserver-service
+    codeSigning: ${{ parameters.codeSigning }}
+    pluginStoreBaseUrl: ${{ parameters.pluginStoreBaseUrl }}
+    runWebQA: true
+    runWebLint: true
+    npmrcPath: 'web/.npmrc'
+    pkgjsonPath: 'web/'
+    createPluginChoco: 'true'
+
+- template: build-component-job.yaml
+  parameters:
+    job_name: api_wellboregeology_v1
+    component: api-wellboregeology-v1
+    codeSigning: ${{ parameters.codeSigning }}
+    allowSonarQubeAnalysis: false
+    updatePackageJsonVersion: true
+    allowPluginPublish: true
+    pkgjsonPath: 'web'
+    npmrcPath: 'web/.npmrc'
+    unittest: 'false'
+
+- template: build-component-job.yaml
+  parameters:
+    job_name: core_wellboregeology_service
+    component: core-wellboregeology-service
+    codeSigning: ${{ parameters.codeSigning }}
+
+- template: build-component-job.yaml
+  parameters:
+    job_name: core_prismgateway_service
+    component: core-prismgateway-service
+    codeSigning: ${{ parameters.codeSigning }}
+
+- template: build-component-job.yaml
+  parameters:
+    job_name: acquisition_downlink_service
+    component: acquisition-downlink-service
+    codeSigning: ${{ parameters.codeSigning }}
+
+- template: build-component-job.yaml
+  parameters:
+    job_name: core_application_library
+    component: core-application-library
+    codeSigning: ${{ parameters.codeSigning }}
+
+- template: build-component-job.yaml
+  parameters:
+    job_name: automation_plugin
+    component: automation-plugin
+    codeSigning: ${{ parameters.codeSigning }}
+    pluginStoreBaseUrl: ${{ parameters.pluginStoreBaseUrl }}
+    allowSonarQubeAnalysis: 'true'
+    npmrcPath: 'web/.npmrc'
+    pkgjsonPath: 'web'
+    createPluginChoco: 'true'
+    downloadThirdPartyDependencies: 'true'
+    cleanMongo: 'true'
+
+- template: build-component-job.yaml
+  parameters:
+    job_name: automation_friction_engine_plugin
+    component: automation-friction-engine-plugin
+    codeSigning: ${{ parameters.codeSigning }}
+    pluginStoreBaseUrl: ${{ parameters.pluginStoreBaseUrl }}
+    npmrcPath: 'web/.npmrc'
+    pkgjsonPath: 'web'
+
+- template: build-component-job.yaml
+  parameters:
+    job_name: automation_heave_plugin
+    component: automation-heave-plugin
+    codeSigning: ${{ parameters.codeSigning }}
+    pluginStoreBaseUrl: ${{ parameters.pluginStoreBaseUrl }}
+    npmrcPath: 'web/.npmrc'
+    pkgjsonPath: 'web'
+    allowSonarQubeAnalysis: true
+
+- template: build-component-job.yaml
+  parameters:
+    job_name: api_drillermonitoring_v1
+    component: api-drillermonitoring-v1
+    codeSigning: ${{ parameters.codeSigning }}
+    allowSonarQubeAnalysis: false
+    updatePackageJsonVersion: true
+    allowPluginPublish: true
+    pkgjsonPath: 'web'
+    npmrcPath: 'web/.npmrc'
+    unittest: 'false'
+
+- template: build-component-job.yaml
+  parameters:
+    job_name: driller_monitoring_api
+    component: driller-monitoring-api
+    codeSigning: ${{ parameters.codeSigning }}
+    allowSonarQubeAnalysis: false
+    unittest: 'false'
+
+- template: build-component-job.yaml
+  parameters:
+    job_name: driller_monitoring_service
+    component: driller-monitoring-service
+    codeSigning: ${{ parameters.codeSigning }}
+    skipWhiteSource: false
+
+- template: build-component-job.yaml
+  parameters:
+    job_name: drilling_pipetally_service
+    component: drilling-pipetally-service
+    codeSigning: ${{ parameters.codeSigning }}
+    createPluginChoco: 'true'
+    updatePackageJsonVersion: true
+    allowSonarQubeAnalysis: false
+    allowPluginPublish: true
+    npmrcPath: 'web/.npmrc'
+    pkgjsonPath: 'web'
+
+- template: build-component-job.yaml
+  parameters:
+    job_name: api_appstore_v1
+    component: api-appstore-v1
+    codeSigning: ${{ parameters.codeSigning }}
+    allowSonarQubeAnalysis: false
+    unittest: 'false'
+
+- template: build-component-job.yaml
+  parameters:
+    job_name: api_businesses_v1
+    component: api-businesses-v1
+    codeSigning: ${{ parameters.codeSigning }}
+    allowSonarQubeAnalysis: false
+    updatePackageJsonVersion: true
+    allowPluginPublish: true
+    pkgjsonPath: 'web'
+    npmrcPath: 'web/.npmrc'
+    unittest: 'false'
+
+- template: build-component-job.yaml
+  parameters:
+    job_name: api_bhabuilder_v1
+    component: api-bhabuilder-v1
+    codeSigning: ${{ parameters.codeSigning }}
+    allowSonarQubeAnalysis: false
+    updatePackageJsonVersion: true
+    allowPluginPublish: true
+    pkgjsonPath: 'web'
+    npmrcPath: 'web/.npmrc'
+    unittest: 'false'
+
+- template: build-component-job.yaml
+  parameters:
+    job_name: api_prismgateway_v1
+    component: api-prismgateway-v1
+    codeSigning: ${{ parameters.codeSigning }}
+    allowSonarQubeAnalysis: false
+    updatePackageJsonVersion: true
+    allowPluginPublish: true
+    pkgjsonPath: 'web'
+    npmrcPath: 'web/.npmrc'
+    unittest: 'false'
+
+- template: build-component-job.yaml
+  parameters:
+    job_name: api_computationprocesses_v1
+    component: api-computationprocesses-v1
+    codeSigning: ${{ parameters.codeSigning }}
+    allowSonarQubeAnalysis: false
+    updatePackageJsonVersion: true
+    allowPluginPublish: true
+    pkgjsonPath: 'web'
+    npmrcPath: 'web/.npmrc'
+    unittest: 'false'
+
+- template: build-component-job.yaml
+  parameters:
+    job_name: api_comment_v1
+    component: api-comment-v1
+    codeSigning: ${{ parameters.codeSigning }}
+    allowSonarQubeAnalysis: false
+    updatePackageJsonVersion: true
+    allowPluginPublish: true
+    pkgjsonPath: 'web'
+    npmrcPath: 'web/.npmrc'
+    unittest: 'false'
+
+- template: build-component-job.yaml
+  parameters:
+    job_name: api_eventlog_v1
+    component: api-eventlog-v1
+    codeSigning: ${{ parameters.codeSigning }}
+    allowSonarQubeAnalysis: false
+    updatePackageJsonVersion: true
+    allowPluginPublish: true
+    pkgjsonPath: 'web'
+    npmrcPath: 'web/.npmrc'
+    unittest: 'false'
+
+- template: build-component-job.yaml
+  parameters:
+    job_name: api_frictionengine_v1
+    component: api-frictionengine-v1
+    codeSigning: ${{ parameters.codeSigning }}
+    allowSonarQubeAnalysis: false
+    updatePackageJsonVersion: true
+    allowPluginPublish: true
+    pkgjsonPath: 'web'
+    npmrcPath: 'web/.npmrc'
+    unittest: 'false'
+
+- template: build-component-job.yaml
+  parameters:
+    job_name: api_quantities_v1
+    component: api-quantities-v1
+    codeSigning: ${{ parameters.codeSigning }}
+    allowSonarQubeAnalysis: false
+    updatePackageJsonVersion: true
+    allowPluginPublish: true
+    pkgjsonPath: 'web'
+    npmrcPath: 'web/.npmrc'
+    unittest: 'false'
+
+- template: build-component-job.yaml
+  parameters:
+    job_name: api_channelcatalog_v1
+    component: api-channelcatalog-v1
+    codeSigning: ${{ parameters.codeSigning }}
+    allowSonarQubeAnalysis: false
+    updatePackageJsonVersion: true
+    allowPluginPublish: true
+    pkgjsonPath: 'web'
+    npmrcPath: 'web/.npmrc'
+    unittest: 'false'
+
+- template: build-component-job.yaml
+  parameters:
+    job_name: api_autodownlink_v1
+    component: api-autodownlink-v1
+    codeSigning: ${{ parameters.codeSigning }}
+    allowSonarQubeAnalysis: false
+    unittest: 'false'
+
+- template: build-component-job.yaml
+  parameters:
+    job_name: api_downholetool_v1
+    component: api-downholetool-v1
+    codeSigning: ${{ parameters.codeSigning }}
+    allowSonarQubeAnalysis: false
+    unittest: 'false'
+
+- template: build-component-job.yaml
+  parameters:
+    job_name: api_downholetoolrmprocessing_v1
+    component: api-downholetoolrmprocessing-v1
+    codeSigning: ${{ parameters.codeSigning }}
+    allowSonarQubeAnalysis: false
+    unittest: 'false'
+
+- template: build-component-job.yaml
+  parameters:
+    job_name: api_downlink_v2
+    component: api-downlink-v2
+    codeSigning: ${{ parameters.codeSigning }}
+    allowSonarQubeAnalysis: false
+    updatePackageJsonVersion: true
+    allowPluginPublish: true
+    pkgjsonPath: 'web'
+    npmrcPath: 'web/.npmrc'
+    unittest: 'false'
+
+- template: build-component-job.yaml
+  parameters:
+    job_name: api_heave_v1
+    component: api-heave-v1
+    codeSigning: ${{ parameters.codeSigning }}
+    allowSonarQubeAnalysis: false
+    updatePackageJsonVersion: true
+    allowPluginPublish: true
+    pkgjsonPath: 'web'
+    npmrcPath: 'web/.npmrc'
+    unittest: 'false'
+
+- template: build-component-job.yaml
+  parameters:
+    job_name: api_automation_v1
+    component: api-automation-v1
+    codeSigning: ${{ parameters.codeSigning }}
+    allowSonarQubeAnalysis: false
+    updatePackageJsonVersion: true
+    allowPluginPublish: true
+    pkgjsonPath: 'web'
+    npmrcPath: 'web/.npmrc'
+    unittest: 'false'
+
+- template: build-component-job.yaml
+  parameters:
+    job_name: api_riskmanager_v1
+    component: api-riskmanager-v1
+    codeSigning: ${{ parameters.codeSigning }}
+    allowSonarQubeAnalysis: false
+    updatePackageJsonVersion: true
+    allowPluginPublish: true
+    pkgjsonPath: 'web'
+    npmrcPath: 'web/.npmrc'
+    unittest: 'false'
+
+- template: build-component-job.yaml
+  parameters:
+    job_name: api_logmemory_v1
+    component: api-logmemory-v1
+    codeSigning: ${{ parameters.codeSigning }}
+    allowSonarQubeAnalysis: false
+    updatePackageJsonVersion: true
+    allowPluginPublish: true
+    pkgjsonPath: 'web'
+    npmrcPath: 'web/.npmrc'
+    unittest: 'false'
+
+- template: build-component-job.yaml
+  parameters:
+    job_name: api_dnmacquisition_v1
+    component: api-dnmacquisition-v1
+    codeSigning: ${{ parameters.codeSigning }}
+    allowSonarQubeAnalysis: false
+    updatePackageJsonVersion: true
+    allowPluginPublish: true
+    pkgjsonPath: 'web'
+    npmrcPath: 'web/.npmrc'
+    unittest: 'false'
+
+- template: build-component-job.yaml
+  parameters:
+    job_name: api_emdownlink_v1
+    component: api-emdownlink-v1
+    codeSigning: ${{ parameters.codeSigning }}
+    allowSonarQubeAnalysis: false
+    updatePackageJsonVersion: true
+    allowPluginPublish: true
+    pkgjsonPath: 'web'
+    npmrcPath: 'web/.npmrc'
+    unittest: 'false'
+
+- template: build-component-job.yaml
+  parameters:
+    job_name: api_spectrogram_v1
+    component: api-spectrogram-v1
+    codeSigning: ${{ parameters.codeSigning }}
+    allowSonarQubeAnalysis: false
+    updatePackageJsonVersion: true
+    allowPluginPublish: true
+    pkgjsonPath: 'web'
+    npmrcPath: 'web/.npmrc'
+    unittest: 'false'
+
+- template: build-component-job.yaml
+  parameters:
+    job_name: api_opendsp_v1
+    component: api-opendsp-v1
+    codeSigning: ${{ parameters.codeSigning }}
+    allowSonarQubeAnalysis: false
+    updatePackageJsonVersion: true
+    allowPluginPublish: true
+    pkgjsonPath: 'web'
+    npmrcPath: 'web/.npmrc'
+    unittest: 'false'
+
+- template: build-component-job.yaml
+  parameters:
+    job_name: api_telemetry_v1
+    component: api-telemetry-v1
+    codeSigning: ${{ parameters.codeSigning }}
+    allowSonarQubeAnalysis: false
+    updatePackageJsonVersion: true
+    allowPluginPublish: true
+    pkgjsonPath: 'web'
+    npmrcPath: 'web/.npmrc'
+    unittest: 'false'
+
+- template: build-component-job.yaml
+  parameters:
+    job_name: core_businesses_service
+    component: core-businesses-service
+    codeSigning: ${{ parameters.codeSigning }}
+
+- template: build-component-job.yaml
+  parameters:
+    job_name: api_cloudtodevice_v1
+    component: api-cloudtodevice-v1
+    codeSigning: ${{ parameters.codeSigning }}
+    allowSonarQubeAnalysis: false
+    unittest: 'false'
+
+- template: build-component-job.yaml
+  parameters:
+    job_name: cementing_cemops_service
+    component: cementing-cemops-service
+    codeSigning: ${{ parameters.codeSigning }}
+    pluginStoreBaseUrl: ${{ parameters.pluginStoreBaseUrl }}
+    runWebQA: true
+    runWebLint: true
+    npmrcPath: 'web/.npmrc'
+    pkgjsonPath: 'web/'
+
+- template: build-component-job.yaml
+  parameters:
+    job_name: cementing_report_service
+    component: cementing-report-service
+    codeSigning: ${{ parameters.codeSigning }}
+    pluginStoreBaseUrl: ${{ parameters.pluginStoreBaseUrl }}
+    injectAuthToken: true
+    runWebQA: true
+    runWebLint: true
+    npmrcPath: 'web/.npmrc'
+    pkgjsonPath: 'web/'
+
+- template: build-component-job.yaml
+  parameters:
+    job_name: cementing_activities_service
+    component: cementing-activities-service
+    codeSigning: ${{ parameters.codeSigning }}
+    pluginStoreBaseUrl: ${{ parameters.pluginStoreBaseUrl }}
+    injectAuthToken: true
+    runWebQA: true
+    runWebLint: true
+    allowPluginPublish: true
+    npmrcPath: 'web/.npmrc'
+    pkgjsonPath: 'web/'
+
+- template: build-component-job.yaml
+  parameters:
+    job_name: common_messages_library
+    component: common-messages-library
+    codeSigning: ${{ parameters.codeSigning }}
+
+- template: build-component-job.yaml
+  parameters:
+    job_name: core_comment_service
+    component: core-comment-service
+    codeSigning: ${{ parameters.codeSigning }}
+
+- template: build-component-job.yaml
+  parameters:
+    job_name: core_common_library
+    component: core-common-library
+    codeSigning: ${{ parameters.codeSigning }}
+
+- template: build-component-job.yaml
+  parameters:
+    job_name: core_common_misc
+    component: core-common-misc
+    codeSigning: ${{ parameters.codeSigning }}
+    allowSonarQubeAnalysis: false
+    unittest: 'false'
+
+- template: build-component-job.yaml
+  parameters:
+    job_name: api_databackup_v1
+    component: api-databackup-v1
+    codeSigning: ${{ parameters.codeSigning }}
+    allowSonarQubeAnalysis: false
+    updatePackageJsonVersion: true
+    allowPluginPublish: true
+    pkgjsonPath: 'web'
+    npmrcPath: 'web/.npmrc'
+    unittest: 'false'
+
+- template: build-component-job.yaml
+  parameters:
+    job_name: core_databackup_service
+    component: core-databackup-service
+    codeSigning: ${{ parameters.codeSigning }}
+
+- template: build-component-job.yaml
+  parameters:
+    job_name: core_eventlog_service
+    component: core-eventlog-service
+    codeSigning: ${{ parameters.codeSigning }}
+
+- template: build-component-job.yaml
+  parameters:
+    job_name: api_healthmonitoring_v1
+    component: api-healthmonitoring-v1
+    codeSigning: ${{ parameters.codeSigning }}
+    allowSonarQubeAnalysis: false
+    updatePackageJsonVersion: true
+    allowPluginPublish: true
+    pkgjsonPath: 'web'
+    npmrcPath: 'web/.npmrc'
+    unittest: 'false'
+
+- template: build-component-job.yaml
+  parameters:
+    job_name: core_healthmonitoring_service
+    component: core-healthmonitoring-service
+    codeSigning: ${{ parameters.codeSigning }}
+
+- template: build-component-job.yaml
+  parameters:
+    job_name: api_plugins_v1
+    component: api-plugins-v1
+    codeSigning: ${{ parameters.codeSigning }}
+    allowSonarQubeAnalysis: false
+    updatePackageJsonVersion: true
+    allowPluginPublish: true
+    pkgjsonPath: 'web'
+    npmrcPath: 'web/.npmrc'
+    unittest: 'false'
+
+- template: build-component-job.yaml
+  parameters:
+    job_name: api_usermanagement_v1
+    component: api-usermanagement-v1
+    codeSigning: ${{ parameters.codeSigning }}
+    allowSonarQubeAnalysis: false
+    updatePackageJsonVersion: true
+    allowPluginPublish: true
+    pkgjsonPath: 'web'
+    npmrcPath: 'web/.npmrc'
+    unittest: 'false'
+
+- template: build-component-job.yaml
+  parameters:
+    job_name: core_identity_library
+    component: core-identity-library
+    codeSigning: ${{ parameters.codeSigning }}
+    allowSonarQubeAnalysis: false
+    unittest: 'false'
+
+- template: build-component-job.yaml
+  parameters:
+    job_name: core_identity_service
+    component: core-identity-service
+    codeSigning: ${{ parameters.codeSigning }}
+    runWebQA: true
+    runWebLint: true
+    npmrcPath: 'web/.npmrc'
+    pkgjsonPath: 'web/'
+
+- template: build-component-job.yaml
+  parameters:
+    job_name: acquisition_logmemory_service
+    component: acquisition-logmemory-service
+    codeSigning: ${{ parameters.codeSigning }}
+
+- template: build-component-job.yaml
+  parameters:
+    job_name: acquisition_telemetry_service
+    component: acquisition-telemetry-service
+    codeSigning: ${{ parameters.codeSigning }}
+
+- template: build-component-job.yaml
+  parameters:
+    job_name: udx_library
+    component: udx-library
+    codeSigning: ${{ parameters.codeSigning }}
+    allowSonarQubeAnalysis: false
+
+- template: build-component-job.yaml
+  parameters:
+    job_name: core_computationprocesses_service
+    component: core-computationprocesses-service
+    codeSigning: ${{ parameters.codeSigning }}
+
+- template: build-component-job.yaml
+  parameters:
+    job_name: api_kpi_v1
+    component: api-kpi-v1
+    codeSigning: ${{ parameters.codeSigning }}
+    allowSonarQubeAnalysis: false
+    updatePackageJsonVersion: true
+    allowPluginPublish: true
+    pkgjsonPath: 'web'
+    npmrcPath: 'web/.npmrc'
+    unittest: 'false'
+
+- template: build-component-job.yaml
+  parameters:
+    job_name: core_kpi_service
+    component: core-kpi-service
+    codeSigning: ${{ parameters.codeSigning }}
+
+- template: build-component-job.yaml
+  parameters:
+    job_name: api_localization_v1
+    component: api-localization-v1
+    codeSigning: ${{ parameters.codeSigning }}
+    allowSonarQubeAnalysis: false
+    updatePackageJsonVersion: true
+    allowPluginPublish: true
+    pkgjsonPath: 'web'
+    npmrcPath: 'web/.npmrc'
+    unittest: 'false'
+
+- template: build-component-job.yaml
+  parameters:
+    job_name: core_localization_service
+    component: core-localization-service
+    codeSigning: ${{ parameters.codeSigning }}
+
+- template: build-component-job.yaml
+  parameters:
+    job_name: core_quantities_service
+    component: core-quantities-service
+    codeSigning: ${{ parameters.codeSigning }}
+
+- template: build-component-job.yaml
+  parameters:
+    job_name: presto_flowdownlinker_library
+    component: presto-flowdownlinker-library
+    codeSigning: ${{ parameters.codeSigning }}
+
+- template: build-component-job.yaml
+  parameters:
+    job_name: api_settings_v1
+    component: api-settings-v1
+    codeSigning: ${{ parameters.codeSigning }}
+    allowSonarQubeAnalysis: false
+    updatePackageJsonVersion: true
+    allowPluginPublish: true
+    pkgjsonPath: 'web'
+    npmrcPath: 'web/.npmrc'
+    unittest: 'false'
+
+- template: build-component-job.yaml
+  parameters:
+    job_name: core_settings_service
+    component: core-settings-service
+    codeSigning: ${{ parameters.codeSigning }}
+    runWebQA: true
+    runWebLint: true
+    npmrcPath: 'web/.npmrc'
+    pkgjsonPath: 'web/'
+
+- template: build-component-job.yaml
+  parameters:
+    job_name: api_depthdata_v1
+    component: api-depthdata-v1
+    codeSigning: ${{ parameters.codeSigning }}
+    allowSonarQubeAnalysis: false
+    updatePackageJsonVersion: true
+    allowPluginPublish: true
+    pkgjsonPath: 'web'
+    npmrcPath: 'web/.npmrc'
+    unittest: 'true'
+
+- template: build-component-job.yaml
+  parameters:
+    job_name: api_depthlog_v1
+    component: api-depthlog-v1
+    codeSigning: ${{ parameters.codeSigning }}
+    allowSonarQubeAnalysis: false
+    updatePackageJsonVersion: true
+    allowPluginPublish: true
+    pkgjsonPath: 'web'
+    npmrcPath: 'web/.npmrc'
+    unittest: 'false'
+
+- template: build-component-job.yaml
+  parameters:
+    job_name: api_timedata_v1
+    component: api-timedata-v1
+    codeSigning: ${{ parameters.codeSigning }}
+    allowSonarQubeAnalysis: false
+    updatePackageJsonVersion: true
+    allowPluginPublish: true
+    pkgjsonPath: 'web'
+    npmrcPath: 'web/.npmrc'
+    unittest: 'true'
+
+- template: build-component-job.yaml
+  parameters:
+    job_name: core_timedata_service
+    component: core-timedata-service
+    codeSigning: ${{ parameters.codeSigning }}
+    
+- template: build-component-job.yaml
+  parameters:
+    job_name: core_depthdata_service
+    component: core-depthdata-service
+    codeSigning: ${{ parameters.codeSigning }}
+
+- template: build-component-job.yaml
+  parameters:
+    job_name: api_trajectory_v1
+    component: api-trajectory-v1
+    codeSigning: ${{ parameters.codeSigning }}
+    allowSonarQubeAnalysis: false
+    updatePackageJsonVersion: true
+    allowPluginPublish: true
+    pkgjsonPath: 'web'
+    npmrcPath: 'web/.npmrc'
+    unittest: 'false'
+
+- template: build-component-job.yaml
+  parameters:
+    job_name: core_trajectory_service
+    component: core-trajectory-service
+    codeSigning: ${{ parameters.codeSigning }}
+    npmrcPath: 'web/.npmrc'
+    pkgjsonPath: 'web'
+    runWebQA: true
+    runWebLint: true
+    allowPluginPublish: true
+
+- template: build-component-job.yaml
+  parameters:
+    job_name: api_activities_v1
+    component: api-activities-v1
+    codeSigning: ${{ parameters.codeSigning }}
+    allowSonarQubeAnalysis: false
+    updatePackageJsonVersion: true
+    allowPluginPublish: true
+    pkgjsonPath: 'web'
+    npmrcPath: 'web/.npmrc'
+    unittest: 'false'
+
+- template: build-component-job.yaml
+  parameters:
+    job_name: api_drillstring_v1
+    component: api-drillstring-v1
+    codeSigning: ${{ parameters.codeSigning }}
+    allowSonarQubeAnalysis: false
+    updatePackageJsonVersion: true
+    allowPluginPublish: true
+    pkgjsonPath: 'web'
+    npmrcPath: 'web/.npmrc'
+    unittest: 'false'
+
+- template: build-component-job.yaml
+  parameters:
+    job_name: api_tubularstring_v1
+    component: api-tubularstring-v1
+    codeSigning: ${{ parameters.codeSigning }}
+    allowSonarQubeAnalysis: false
+    updatePackageJsonVersion: true
+    allowPluginPublish: true
+    pkgjsonPath: 'web'
+    npmrcPath: 'web/.npmrc'
+    unittest: 'false'
+
+- template: build-component-job.yaml
+  parameters:
+    job_name: api_tubularstring_v2
+    component: api-tubularstring-v2
+    codeSigning: ${{ parameters.codeSigning }}
+    allowSonarQubeAnalysis: false
+    updatePackageJsonVersion: true
+    allowPluginPublish: true
+    pkgjsonPath: 'web'
+    npmrcPath: 'web/.npmrc'
+    unittest: 'true'
+
+- template: build-component-job.yaml
+  parameters:
+    job_name: core_tubularstring_service
+    component: core-tubularstring-service
+    codeSigning: ${{ parameters.codeSigning }}
+    npmrcPath: 'web/.npmrc'
+    pkgjsonPath: 'web'
+    runWebLint: true
+    allowPluginPublish: true
+
+- template: build-component-job.yaml
+  parameters:
+    job_name: api_sensutools_v1
+    component: api-sensutools-v1
+    codeSigning: ${{ parameters.codeSigning }}
+    allowSonarQubeAnalysis: false
+    updatePackageJsonVersion: true
+    allowPluginPublish: true
+    pkgjsonPath: 'web'
+    npmrcPath: 'web/.npmrc'
+    unittest: 'false'
+
+- template: build-component-job.yaml
+  parameters:
+    job_name: sensu_tools_service
+    component: sensu-tools-service
+    codeSigning: ${{ parameters.codeSigning }}
+
+- template: build-component-job.yaml
+  parameters:
+    job_name: core_shockvibration_service
+    component: core-shockvibration-service
+    codeSigning: ${{ parameters.codeSigning }}
+
+- template: build-component-job.yaml
+  parameters:
+    job_name: downhole_computations_library
+    component: downhole-computations-library
+    codeSigning: ${{ parameters.codeSigning }}
+
+- template: build-component-job.yaml
+  parameters:
+    job_name: iris_client_library
+    component: iris-client-library
+    codeSigning: ${{ parameters.codeSigning }}
+
+- template: build-component-job.yaml
+  parameters:
+    job_name: core_symphony_messages
+    component: core-symphony-messages
+    codeSigning: ${{ parameters.codeSigning }}
+    allowSonarQubeAnalysis: false
+    unittest: 'false'
+
+- template: build-component-job.yaml
+  parameters:
+    job_name: core_witsml_library
+    component: core-witsml-library
+    codeSigning: ${{ parameters.codeSigning }}
+
+- template: build-component-job.yaml
+  parameters:
+    job_name: core_witsml_client
+    component: core-witsml-client
+    codeSigning: ${{ parameters.codeSigning }}
+    allowSonarQubeAnalysis: 'true'
+    unittest: 'true'
+
+- template: build-component-job.yaml
+  parameters:
+    job_name: api_wellprogrammanager_v1
+    component: api-wellprogrammanager-v1
+    codeSigning: ${{ parameters.codeSigning }}
+    allowSonarQubeAnalysis: false
+    updatePackageJsonVersion: true
+    allowPluginPublish: true
+    pkgjsonPath: 'web'
+    npmrcPath: 'web/.npmrc'
+    unittest: 'false'
+
+- template: build-component-job.yaml
+  parameters:
+    job_name: wellprogram_manager_service
+    component: wellprogram-manager-service
+    codeSigning: ${{ parameters.codeSigning }}
+
+- template: build-component-job.yaml
+  parameters:
+    job_name: orca_service
+    component: orca-service
+    codeSigning: ${{ parameters.codeSigning }}
+    pluginStoreBaseUrl: ${{ parameters.pluginStoreBaseUrl }}
+    allowSonarQubeAnalysis: true
+    createPluginChoco: 'true'
+    updatePackageJsonVersion: true
+    allowPluginPublish: true
+    npmrcPath: 'web/.npmrc'
+    pkgjsonPath: 'web'
+    runWebLint: true
+    runWebQA: true
+
+- template: build-component-job.yaml
+  parameters:
+    job_name: presto_riggateway_plugin
+    component: presto-riggateway-plugin
+    codeSigning: ${{ parameters.codeSigning }}
+    pluginStoreBaseUrl: ${{ parameters.pluginStoreBaseUrl }}
+    npmrcPath: 'web/.npmrc'
+    pkgjsonPath: 'web'
+    createPluginChoco: 'true'
+
+- template: build-component-job.yaml
+  parameters:
+    job_name: presto_nabors_downlink_plugin
+    component: presto-nabors-downlink-plugin
+    codeSigning: ${{ parameters.codeSigning }}
+    pluginStoreBaseUrl: ${{ parameters.pluginStoreBaseUrl }}
+    npmrcPath: 'web/.npmrc'
+    pkgjsonPath: 'web'
+    createPluginChoco: 'true'
+    allowSonarQubeAnalysis: false
+
+- template: build-component-job.yaml
+  parameters:
+    job_name: presto_drillsync_downlink_plugin
+    component: presto-drillsync-downlink-plugin
+    codeSigning: ${{ parameters.codeSigning }}
+    pluginStoreBaseUrl: ${{ parameters.pluginStoreBaseUrl }}
+    npmrcPath: 'web/.npmrc'
+    pkgjsonPath: 'web'
+    createPluginChoco: 'true'
+    allowSonarQubeAnalysis: false
+
+- template: build-component-job.yaml
+  parameters:
+    job_name: api_riggateway_v1
+    component: api-riggateway-v1
+    codeSigning: ${{ parameters.codeSigning }}
+    allowSonarQubeAnalysis: false
+    updatePackageJsonVersion: true
+    allowPluginPublish: true
+    pkgjsonPath: 'web'
+    npmrcPath: 'web/.npmrc'
+    unittest: 'false'
+
+- template: build-component-job.yaml
+  parameters:
+    job_name: core_unitconverter_library
+    component: core-unitconverter-library
+    codeSigning: ${{ parameters.codeSigning }}
+
+- template: build-component-job.yaml
+  parameters:
+    job_name: api_demo_v1
+    component: api-demo-v1
+    codeSigning: ${{ parameters.codeSigning }}
+    allowSonarQubeAnalysis: false
+    updatePackageJsonVersion: true
+    allowPluginPublish: true
+    pkgjsonPath: 'web'
+    npmrcPath: 'web/.npmrc'
+    unittest: 'false'
+
+- template: build-component-job.yaml
+  parameters:
+    job_name: api_system_v1
+    component: api-system-v1
+    codeSigning: ${{ parameters.codeSigning }}
+    allowSonarQubeAnalysis: false
+    updatePackageJsonVersion: true
+    allowPluginPublish: true
+    pkgjsonPath: 'web'
+    npmrcPath: 'web/.npmrc'
+    unittest: 'false'
+
+- template: build-component-job.yaml
+  parameters:
+    job_name: nginx_windows
+    component: nginx-windows
+    codeSigning: ${{ parameters.codeSigning }}
+    allowSonarQubeAnalysis: 'false'
+
+- template: build-windows-job.yaml
+  parameters:
+    codeSigning: ${{ parameters.codeSigning }}
+
+- template: build-component-job.yaml
+  parameters:
+    job_name: web_core_typescript_generator
+    component: web-core-typescript-generator
+    codeSigning: false
+    allowSonarQubeAnalysis: true
+    publishArtifacts: false
+
+- template: build-component-job.yaml
+  parameters:
+    job_name: automation_dataquality_library
+    component: automation-dataquality-library
+    unittest: false
+    allowSonarQubeAnalysis: false
+
+- template: build-component-job.yaml
+  parameters:
+    job_name: automation_toru_library
+    component: automation-toru-library
+    unittest: false
+    allowSonarQubeAnalysis: false
+
+- template: build-component-job.yaml
+  parameters:
+    job_name: automation_integration_library
+    component: automation-integration-library
+    unittest: false
+    allowSonarQubeAnalysis: false
+
+- template: build-component-job.yaml
+  parameters:
+    job_name: automation_common_library
+    component: automation-common-library
+
+- template: build-component-job.yaml
+  parameters:
+    job_name: automation_execution_library
+    component: automation-execution-library
+    allowSonarQubeAnalysis: false
+
+- template: build-component-job.yaml
+  parameters:
+    job_name: steering_app
+    component: steering-app
+    codeSigning: ${{ parameters.codeSigning }}
+    pluginStoreBaseUrl: ${{ parameters.pluginStoreBaseUrl }}
+    allowSonarQubeAnalysis: true
+    createPluginChoco: 'true'
+    updatePackageJsonVersion: true
+    allowPluginPublish: true
+    npmrcPath: 'web/.npmrc'
+    pkgjsonPath: 'web'
+    runWebLint: true
+    runWebQA: true
+
+- template: build-component-job.yaml
+  parameters:
+    job_name: core_riskmanager_service
+    component: core-riskmanager-service
+    codeSigning: ${{ parameters.codeSigning }}
+    skipWhiteSource: false
+    allowSonarQubeAnalysis: false
+    unittest: 'false'
+
+- template: build-component-job.yaml
+  parameters:
+    job_name: core_bhabuilder_service
+    component: core-bhabuilder-service
+    codeSigning: ${{ parameters.codeSigning }}
+    skipWhiteSource: true
+    allowSonarQubeAnalysis: false
+    
+- template: build-component-job.yaml
+  parameters:
+    job_name: core_openapi_library
+    component: core-openapi-library
+    codeSigning: ${{ parameters.codeSigning }}
+    skipWhiteSource: false
+    allowSonarQubeAnalysis: false
+
+- template: build-component-job.yaml
+  parameters:
+    job_name: sourcegen_api
+    component: sourcegen-api
+    codeSigning: ${{ parameters.codeSigning }}
+    skipWhiteSource: true
+    allowSonarQubeAnalysis: false
+
+- job: web_apps
+  dependsOn: touched_components
+  variables:
+    Touched: $[ dependencies.touched_components.outputs['touched.Touched'] ]
+  condition: contains(dependencies.touched_components.outputs['touched.TouchedFenced'], '|web-apps|')
+  timeoutInMinutes: 120
+  pool:
+    name: $[ coalesce(variables['Agent'], 'Planck-Web') ]
+    demands:
+      - DotNetFramework
+      - Cmd
+      - Agent.Queue -equals Web-Apps
+
+  steps:
+    - task: PowerShell@1
+      displayName: init
+      inputs:
+        scriptType: inlineScript
+        inlineScript: |
+          # dump network config
+          ipconfig
+
+          # create required folders folders
+          New-Item -ItemType Directory -Force -Path _artifacts/packages
+          New-Item -ItemType Directory -Force -Path _artifacts/logs
+
+          # enable Git long path support
+          git config --system core.longpaths true
+
+    - template: '/web-apps/build-component.yaml'
+      parameters:
+        component: web-apps
+
+- job: web
+  dependsOn: touched_components
+  variables:
+    Touched: $[ dependencies.touched_components.outputs['touched.Touched'] ]
+  condition: contains(dependencies.touched_components.outputs['touched.TouchedFenced'], '|web|')
+  timeoutInMinutes: 120
+  pool:
+    name: $[ coalesce(variables['Agent'], 'Planck-Web') ]
+    demands:
+      - Agent.Queue -equals Web-Apps
+
+  steps:
+    - template: '/web/build.yaml'
+      parameters:
+        component: web

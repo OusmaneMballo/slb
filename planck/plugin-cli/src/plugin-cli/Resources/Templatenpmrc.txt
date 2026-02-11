@@ -1,0 +1,4 @@
+registry=https://pkgs.dev.azure.com/slb1-swt/_packaging/drillops_npm/npm/registry/
+always-auth=true
+node-options="--max-old-space-size=4096" 
+legacy-peer-deps=true

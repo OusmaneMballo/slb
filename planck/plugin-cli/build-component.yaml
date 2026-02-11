@@ -1,0 +1,115 @@
+parameters:
+  component: '-skip-'
+  configuration: 'release'
+  maxcpu: '4'
+  allowSonarQubeAnalysis: 'false'
+  testArguments: '/Platform:x64'
+  testAssemblies: ''
+  deployFolder: 'plugin-cli'
+
+steps:
+- checkout: self
+  fetchDepth: 1
+  clean: true
+  
+- task: PowerShell@1
+  displayName: setup
+  env:
+    P_COMPONENT: ${{ parameters.component }}
+    P_CONFIGURATION: ${{ parameters.configuration }}
+    P_MAXCPU: ${{ parameters.maxcpu }}
+    P_SONARQUBE: ${{ parameters.allowSonarQubeAnalysis }}
+    P_TESTARGS: ${{ parameters.testArguments }}
+  inputs:
+    scriptName: '_config/tools.ps1'
+    arguments: Setup-Env
+
+- task: PowerShell@2
+  displayName: Display host info
+  inputs:
+    targetType: 'filePath'
+    filePath: $(Build.SourcesDirectory)/${{ parameters.component }}/scripts/tools.ps1
+    arguments: Show-Host-Info
+  continueOnError: true
+
+- task: PowerShell@1
+  displayName: update assembly info
+  inputs:
+    scriptName: '_config/tools.ps1'
+    arguments: 'Update-AssemblyInfo $(PLNKCI_COMPONENT)'
+
+- task: PowerShell@2
+  displayName: Clean binaries
+  inputs:
+    targetType: 'filePath'
+    filePath: $(Build.SourcesDirectory)/${{ parameters.component }}/scripts/tools.ps1
+    arguments: 'Clean-Binaries "$(Build.BinariesDirectory)\${{ parameters.deployFolder }}"'
+  continueOnError: true
+
+- task: CopyFiles@2
+  displayName: Prepare choco package
+  inputs:
+    SourceFolder: '$(PLNKCI_COMPONENT)/scripts/choco'
+    Contents: '*.*'
+    TargetFolder: '$(Build.BinariesDirectory)/${{ parameters.deployFolder }}'
+
+- task: PowerShell@1
+  displayName: update nuspec
+  inputs:
+    scriptName: '_config/tools.ps1'
+    arguments: 'Update-Nuspec "$(Build.BinariesDirectory)/${{ parameters.deployFolder }}"'
+
+- task: NuGetCommand@2
+  displayName: 'NuGet restore'
+  inputs:
+    command: custom
+    arguments: 'restore $(PLNKCI_COMPONENT)/plugin-cli.sln'
+
+- task: VSBuild@1
+  displayName: build
+  inputs:
+    vsVersion: 17.0
+    solution: '$(PLNKCI_COMPONENT)/plugin-cli.sln'
+    configuration: Release
+    maximumCpuCount: true
+
+- task: DotNetCoreCLI@2
+  displayName: 'Build Tests'
+  condition: succeededOrFailed()
+  inputs:
+    command: build
+    projects: '$(PLNKCI_COMPONENT)/tests/**/*.csproj'
+    arguments: '--configuration ${{ parameters.configuration }}'
+    
+- task: DotNetCoreCLI@2
+  displayName: 'Run Tests'
+  condition: succeededOrFailed()
+  inputs:
+    command: test
+    projects: '$(PLNKCI_COMPONENT)/tests/**/*.csproj'
+    arguments: '--configuration ${{ parameters.configuration }}'
+
+- task: CopyFiles@2
+  displayName: prepare binaries
+  inputs:
+    SourceFolder: '$(PLNKCI_COMPONENT)/src/plugin-cli/bin/Release/net8.0'
+    Contents: '*.*'
+    TargetFolder: '$(Build.BinariesDirectory)/${{ parameters.deployFolder }}/bin'
+
+- task: CmdLine@2
+  displayName: pack
+  inputs:
+    script: 'choco pack'
+    workingDirectory: '$(Build.BinariesDirectory)/${{ parameters.deployFolder }}'
+
+# - task: PublishBuildArtifacts@1
+#   displayName: 'Publish artifact'
+#   inputs:
+#     PathtoPublish: '$(Build.BinariesDirectory)/${{ parameters.deployFolder }}/plugin-cli-$(PLNKCI_PACKAGE_VERSION).nupkg'
+#     ArtifactName: plugin-cli
+
+- task: PowerShell@1
+  displayName: Publish package
+  inputs:
+    scriptName: '_config\tools.ps1'
+    arguments: 'Push-NuGetPackages "$(Build.BinariesDirectory)\${{ parameters.deployFolder }}" "$(ARTIFACTORY_SAAS_URL)choco-dev-local"'

@@ -1,0 +1,11 @@
+{
+  "Version": 1,
+  "Hash": "YbXiSVfToFniUHJufzYiDIZ+07IPd5I6r1O9LdZo8bI=",
+  "Source": "Slb.Planck.Apis.AppStore.OpenApi",
+  "BasePath": "_content/Slb.Planck.Apis.AppStore.OpenApi",
+  "Mode": "Default",
+  "ManifestType": "Build",
+  "ReferencedProjectsConfiguration": [],
+  "DiscoveryPatterns": [],
+  "Assets": []
+}

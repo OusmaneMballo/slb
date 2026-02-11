@@ -1,0 +1,32 @@
+
+.main-content {
+  overflow: hidden;
+}
+
+.row {
+  display: flex;
+  flex-direction: row;
+  gap: 1rem;
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.comment-title {
+  font-size: small;
+}
+
+.comment-date {
+  font-size: 1rem;
+  opacity: 0.75;
+}
+
+.comment-content {
+  margin-top: 0.8rem;
+  margin-bottom: 0.8rem;
+  font-size: small;
+  word-wrap: break-word;
+}

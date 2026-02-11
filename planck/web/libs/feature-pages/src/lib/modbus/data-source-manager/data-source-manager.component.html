@@ -1,0 +1,60 @@
+<sdo-page-with-action-bar>
+  <sdo-action-bar class="sdo-panel">
+    <mat-button-toggle-group
+      class="sdo-system-settings__toggle-group"
+      #group="matButtonToggleGroup"
+      [(value)]="selectedTab"
+      left
+    >
+      <mat-button-toggle value="sources" routerLink="sources">
+        <mat-icon svgIcon="data-device"></mat-icon>Sources
+      </mat-button-toggle>
+      <mat-button-toggle value="configurations" routerLink="configurations">
+        <mat-icon svgIcon="setting-outline"></mat-icon>Configurations
+      </mat-button-toggle>
+    </mat-button-toggle-group>
+    <div left class="action-items">
+      <ng-container *ngIf="selectedTab === 'sources'">
+        <sdo-button
+          [type]="ButtonType.Link"
+          [color]="SdoThemePalette.Primary"
+          (buttonClick)="addSource()"
+        >
+          <sdo-icon svgIcon="add"></sdo-icon>
+          Add Device
+        </sdo-button>
+      </ng-container>
+      <ng-container *ngIf="selectedTab === 'configurations'">
+        <div class="action-item">
+          <sdo-button
+            [disabled]="selectedConfigurations.length <= 0"
+            [type]="ButtonType.Link"
+            [color]="SdoThemePalette.Primary"
+            (click)="onExportConfiguration()"
+          >
+            <sdo-icon svgIcon="export"></sdo-icon>
+            Export
+          </sdo-button>
+        </div>
+        <div class="action-item">
+          <sdo-button
+            [disabled]="selectedConfigurations.length <= 0"
+            [type]="ButtonType.Link"
+            [color]="SdoThemePalette.Primary"
+            (click)="onRemoveConfiguration()"
+          >
+            <sdo-icon svgIcon="delete"></sdo-icon>
+            Remove
+          </sdo-button>
+        </div>
+      </ng-container>
+    </div>
+  </sdo-action-bar>
+  <ng-container main-content>
+    <router-outlet></router-outlet>
+  </ng-container>
+</sdo-page-with-action-bar>
+
+<ng-template>
+  <sdo-add-source></sdo-add-source>
+</ng-template>

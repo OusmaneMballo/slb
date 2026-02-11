@@ -1,0 +1,62 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.4.33205.214
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Slb.Prism.RO.Service.Fuse.IntegrationTests", "Fuse.IntegrationTests\Slb.Prism.RO.Service.Fuse.IntegrationTests.csproj", "{466CDAFF-53E5-44D4-B4B3-FD454A6729EE}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution Items", "{30F7D4F6-D72E-442F-988A-520C159343AE}"
+	ProjectSection(SolutionItems) = preProject
+		.dockerignore = .dockerignore
+		azure-pipelines-ci.yml = azure-pipelines-ci.yml
+		Dockerfile = Dockerfile
+		pipeline.json = pipeline.json
+		SharedAssemblyInfo.cs = SharedAssemblyInfo.cs
+		Slb.Prism.RO.Service.Fuse.nuspec = Slb.Prism.RO.Service.Fuse.nuspec
+		sonar-project.properties = sonar-project.properties
+	EndProjectSection
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Slb.Prism.RO.Service.Fuse.UnitTests", "Fuse.UnitTests\Slb.Prism.RO.Service.Fuse.UnitTests.csproj", "{AD9B79E8-6287-4A86-8894-84D8798CD875}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Slb.Prism.RO.Service.Fuse.WebApi", "Fuse.WebApi\Slb.Prism.RO.Service.Fuse.WebApi.csproj", "{687705ED-1216-43A0-A2A5-5059B589C878}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Debug|x64 = Debug|x64
+		Release|Any CPU = Release|Any CPU
+		Release|x64 = Release|x64
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{466CDAFF-53E5-44D4-B4B3-FD454A6729EE}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{466CDAFF-53E5-44D4-B4B3-FD454A6729EE}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{466CDAFF-53E5-44D4-B4B3-FD454A6729EE}.Debug|x64.ActiveCfg = Debug|x64
+		{466CDAFF-53E5-44D4-B4B3-FD454A6729EE}.Debug|x64.Build.0 = Debug|x64
+		{466CDAFF-53E5-44D4-B4B3-FD454A6729EE}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{466CDAFF-53E5-44D4-B4B3-FD454A6729EE}.Release|Any CPU.Build.0 = Release|Any CPU
+		{466CDAFF-53E5-44D4-B4B3-FD454A6729EE}.Release|x64.ActiveCfg = Release|x64
+		{466CDAFF-53E5-44D4-B4B3-FD454A6729EE}.Release|x64.Build.0 = Release|x64
+		{AD9B79E8-6287-4A86-8894-84D8798CD875}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{AD9B79E8-6287-4A86-8894-84D8798CD875}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{AD9B79E8-6287-4A86-8894-84D8798CD875}.Debug|x64.ActiveCfg = Debug|x64
+		{AD9B79E8-6287-4A86-8894-84D8798CD875}.Debug|x64.Build.0 = Debug|x64
+		{AD9B79E8-6287-4A86-8894-84D8798CD875}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{AD9B79E8-6287-4A86-8894-84D8798CD875}.Release|Any CPU.Build.0 = Release|Any CPU
+		{AD9B79E8-6287-4A86-8894-84D8798CD875}.Release|x64.ActiveCfg = Release|x64
+		{AD9B79E8-6287-4A86-8894-84D8798CD875}.Release|x64.Build.0 = Release|x64
+		{687705ED-1216-43A0-A2A5-5059B589C878}.Debug|Any CPU.ActiveCfg = Debug|x64
+		{687705ED-1216-43A0-A2A5-5059B589C878}.Debug|Any CPU.Build.0 = Debug|x64
+		{687705ED-1216-43A0-A2A5-5059B589C878}.Debug|x64.ActiveCfg = Debug|x64
+		{687705ED-1216-43A0-A2A5-5059B589C878}.Debug|x64.Build.0 = Debug|x64
+		{687705ED-1216-43A0-A2A5-5059B589C878}.Release|Any CPU.ActiveCfg = Release|x64
+		{687705ED-1216-43A0-A2A5-5059B589C878}.Release|Any CPU.Build.0 = Release|x64
+		{687705ED-1216-43A0-A2A5-5059B589C878}.Release|x64.ActiveCfg = Release|x64
+		{687705ED-1216-43A0-A2A5-5059B589C878}.Release|x64.Build.0 = Release|x64
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {F70FF33F-29C9-41AC-ACAE-5D6FCE9E22CF}
+	EndGlobalSection
+EndGlobal

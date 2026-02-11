@@ -1,0 +1,21 @@
+{
+    "env": {
+        "name": "deploy"
+    },
+    "appInsights": {
+        "instrumentationKey": ""
+    },
+    "logging": {
+        "console": true,
+        "appInsights": true
+    },
+    "aad": {
+        "requireAuth": true,
+        "tenant": "41ff26dc-250f-4b13-8981-739be8610c21",
+        "clientId": "58c97475-7ab5-4ac7-8264-6dc3afd00838"
+    },
+    "apiServer": {
+        "metadata": "",
+        "rule": ""
+    }
+}

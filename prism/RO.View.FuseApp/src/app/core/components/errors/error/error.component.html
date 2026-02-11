@@ -1,0 +1,17 @@
+<div class="page">
+  <div>
+    <div class="title" *ngIf="!hideBranding">
+      <img src="../assets/delfi-logo.svg" width="30" height="30" />
+      <h1>DrillOps Fuse</h1>
+    </div>
+  </div>
+  <div>
+    <div class="content">
+      <span class="error-code">{{code}}</span>
+      <span class="error">{{title}}</span>
+      <span class=" message" *ngFor="let message of getMessages()">{{message}}</span>
+      <sdo-button [color]="'primary'" (buttonClick)="navigate()">{{buttonText}}</sdo-button>
+    </div>
+  </div>
+
+</div>

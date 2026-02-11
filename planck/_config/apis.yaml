@@ -1,0 +1,148 @@
+steps:
+- template: build-api.yaml
+  parameters:
+    job_name: acquisition_downlink_api
+    path: acquisition-downlink-api
+    component: acquisition-downlink-service
+    messages: Slb.Planck.Acquisition.Downlink.Messages
+
+- template: build-api.yaml
+  parameters:
+    job_name: acquisition_logmemory_api
+    path: acquisition-logmemory-api
+    component: acquisition-logmemory-service
+    messages: Slb.Planck.Acquisition.LogMemory.Messages
+
+- template: build-api.yaml
+  parameters:
+    job_name: acquisition_telemetry_api
+    path: acquisition-telemetry-api
+    component: acquisition-telemetry-service
+    messages: Slb.Planck.Acquisition.DnMAcquisition.Messages,Slb.Planck.Acquisition.EmDownlink.Messages,Slb.Planck.Acquisition.OpenDsp.Messages,Slb.Planck.Acquisition.Pbin.Messages,Slb.Planck.Acquisition.Spectrogram.Messages,Slb.Planck.Acquisition.Telemetry.Messages
+
+- template: build-api.yaml
+  parameters:
+    job_name: core_comment_api
+    path: core-comment-api
+    component: core-comment-service
+    messages: Slb.Planck.Core.Comment.Messages
+
+- template: build-api.yaml
+  parameters:
+    job_name: core_databackup_api
+    path: core-databackup-api
+    component: core-databackup-service
+    messages: Slb.Planck.Core.DataBackup.Messages
+
+- template: build-api.yaml
+  parameters:
+    job_name: core_eventlog_api
+    path: core-eventlog-api
+    component: core-eventlog-service
+    messages: Slb.Planck.Core.EventLog.Messages
+
+- template: build-api.yaml
+  parameters:
+    job_name: core_healthmonitoring_api
+    path: core-healthmonitoring-api
+    component: core-healthmonitoring-service
+    messages: Slb.Planck.Core.HealthMonitoring.Messages
+
+- template: build-api.yaml
+  parameters:
+    job_name: core_identity_api
+    path: core-identity-api
+    component: core-identity-service
+    messages: Slb.Planck.Core.Identity.Messages
+
+- template: build-api.yaml
+  parameters:
+    job_name: core_kpi_api
+    path: core-kpi-api
+    component: core-kpi-service
+    messages: Slb.Planck.Core.Kpi.Messages
+
+- template: build-api.yaml
+  parameters:
+    job_name: core_localization_api
+    path: core-localization-api
+    component: core-localization-service
+    messages: Slb.Planck.Core.Localization.Messages
+
+- template: build-api.yaml
+  parameters:
+    job_name: core_quantities_api
+    path: core-quantities-api
+    component: core-quantities-service
+    messages: Slb.Planck.Core.Quantities.Messages
+
+- template: build-api.yaml
+  parameters:
+    job_name: core_settings_api
+    path: core-settings-api
+    component: core-settings-service
+    messages: Slb.Planck.Core.Settings.Messages
+
+- template: build-api.yaml
+  parameters:
+    job_name: core_timedata_api
+    path: core-timedata-api
+    component: core-timedata-service
+    messages: Slb.Planck.Core.DepthData.Messages,Slb.Planck.Core.TimeData.Messages
+
+- template: build-api.yaml
+  parameters:
+    job_name: core_trajectory_api
+    path: core-trajectory-api
+    component: core-trajectory-service
+    messages: Slb.Planck.Core.Trajectory.Messages
+
+- template: build-api.yaml
+  parameters:
+    job_name: core_tubularstring_api
+    path: core-tubularstring-api
+    component: core-tubularstring-service
+    messages: Slb.Planck.Core.Activities.Messages,Slb.Planck.Core.Drillstring.Messages,Slb.Planck.Core.TubularString.Messages
+
+- template: build-api.yaml
+  parameters:
+    job_name: core_wellboregeology_api
+    path: core-wellboregeology-api
+    component: core-wellboregeology-service
+    messages: Slb.Planck.Core.WellboreGeology.Messages
+
+- template: build-api.yaml
+  parameters:
+    job_name: driller_monitoring_api
+    path: driller-monitoring-api
+    component: driller-monitoring-service
+    messages: Slb.Planck.DrillerMonitoring.Messages
+
+- template: build-api.yaml
+  parameters:
+    job_name: maxwell_mediator_api
+    path: maxwell-mediator-api
+    component: maxwell-mediator-service
+    messages: Slb.Maxwell.Mediator.Messages
+
+- template: build-api.yaml
+  parameters:
+    job_name: orca_api
+    path: orca-api
+    component: orca-service
+    messages: Slb.Planck.Orca.Messages
+
+- template: build-api.yaml
+  parameters:
+    job_name: steering_api
+    path: steering-api
+    component: steering-app
+    messages: Slb.Planck.Steering.Messages
+
+- template: build-api.yaml
+  parameters:
+    job_name: wellprogram_manager_api
+    path: wellprogram-manager-api
+    component: wellprogram-manager-service
+    messages: Slb.Planck.WellprogramManager.Messages
+

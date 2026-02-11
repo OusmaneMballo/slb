@@ -1,0 +1,19 @@
+{
+  "profiles": {
+    "Plugin PluginName": {
+      "commandName": "Project",
+      "dotnetRunMessages": true,
+      "commandLineArgs": "--console",
+      "environmentVariables": {
+        "HttpPort": "PORT_NB",
+        "ASPNETCORE_ENVIRONMENT": "Development"
+      }
+    },
+    "Run with PPL": {
+      "commandName": "Executable",
+      "executablePath": "C:\\Planck\\planck-tools\\planck-plugin-launcher\\net48\\ppl.exe",
+      "commandLineArgs": "--port=PORT_NB"
+    }
+  }
+
+}

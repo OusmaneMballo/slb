@@ -1,0 +1,6 @@
+{
+  "ProjectType": "aspnetcoreapp",
+  "choco": "standard",
+  "MSBuildVersion": "17",
+  "version": "{{release}}.1.2"
+}

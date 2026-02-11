@@ -1,0 +1,6 @@
+{
+  "extends": "./tsconfig.json",
+  "files": ["src/app/async-bootstrap.ts"],
+  "include": ["./src/environments/*"],
+  "exclude": ["jest.config.ts"]
+}

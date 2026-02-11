@@ -1,0 +1,17 @@
+site_name: Architecture
+docs_dir: ./
+nav:
+  - DrillOps Architecture:    
+    - Introduction: drillops/architecture.md  
+    - drillops/apis.md
+    - drillops/rpc.md
+    - drillops/events.md
+    - drillops/reverse-proxy.md
+    - drillops/user-authentication.md
+    - drillops/feature-management.md
+    - drillops/logging.md
+    - drillops/framework-services.md
+  - Plugin Architecture:
+    - plugin/plugin-architecture.md
+  - CI/CD Pipelines:
+    - pipeline/pipelines.md  

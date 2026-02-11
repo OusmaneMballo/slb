@@ -1,0 +1,112 @@
+<sdo-page-with-action-bar [isLoading]="ps.loading()" [loaderText]="'Loading plugin packs...'">
+  <sdo-action-bar class="sdo-panel">
+    <sdo-button class="sdo-action-button right-border" left [color]="'primary'" [type]="'link'"
+      [routerLink]="['/plugin-packs/new']" [disabled]="ps.loading() || uis.isReader()">
+      <sdo-icon svgIcon="add"></sdo-icon>
+      Add Plugin Pack
+    </sdo-button>
+    <div left>
+      <sdo-search [placeholder]="'Search'" (change)="onSearchChange($event.target.value)" [disabled]="ps.loading()"
+        [text]="ps.filter().searchString"></sdo-search>
+    </div>
+    <sdo-button-toggle-group value="{{ps.filter().toggleType}}" right (change)="onToggleChanged($event.value)"
+      [disabled]="ps.loading()">
+      <span class="label">Show</span>
+      <sdo-button-toggle *ngFor="let type of toggleTypes" value="{{type.toLowerCase()}}">{{type}}</sdo-button-toggle>
+    </sdo-button-toggle-group>
+  </sdo-action-bar>
+
+  <div main-content class="table-container sdo-panel sdo-bg-l2">
+    <table mat-table [dataSource]="tableDataSource()" matSort matSortActive="createdDate" matSortDirection="desc"
+      #sort="matSort">
+      <!-- Pin Column -->
+      <ng-container cdkColumnDef="fav">
+        <mat-header-cell *matHeaderCellDef>&nbsp;</mat-header-cell>
+        <mat-cell *matCellDef="let plugin">
+          <sdo-button [type]="'icon'" (click)="addToFavorites(plugin)">
+            <sdo-icon [svgIcon]="'key-activity'" [color]="getFavoritesIconColor(plugin.id)"></sdo-icon>
+          </sdo-button>
+          <sdo-button *ngIf="checkRequiringAttention(plugin) !== ''" [type]="'icon'"
+            (buttonClick)="routeToBuild(plugin)" sdoTooltip [message]="getAttentionTooltip(plugin?.id)">
+            <sdo-icon [svgIcon]="'event-other'" [color]="SdoThemePalette.Danger"></sdo-icon>
+          </sdo-button>
+        </mat-cell>
+      </ng-container>
+
+      <!-- Name Column -->
+      <ng-container cdkColumnDef="name">
+        <mat-header-cell *matHeaderCellDef mat-sort-header sortActionDescription="Sort by name">
+          Name
+        </mat-header-cell>
+        <mat-cell *matCellDef="let plugin">
+          <sdo-button [type]="'link'" [color]="'primary'" [routerLink]="['../', plugin?.id]"
+            (buttonClick)="loadPlugin(plugin)">
+            {{ plugin?.name }}
+          </sdo-button>
+        </mat-cell>
+      </ng-container>
+
+      <!-- Name Column -->
+      <ng-container cdkColumnDef="status">
+        <mat-header-cell *matHeaderCellDef mat-sort-header sortActionDescription="Sort by status">
+          Plugin Pack Status
+        </mat-header-cell>
+        <mat-cell *matCellDef="let plugin">
+          <sdo-status-light [statusInfo]="pluginStatusMap()[plugin?.status]"></sdo-status-light>
+        </mat-cell>
+      </ng-container>
+
+      <!-- Date Added Column -->
+      <ng-container cdkColumnDef="createdDate">
+        <mat-header-cell *matHeaderCellDef mat-sort-header sortActionDescription="Sort by added date">
+          Created Date
+        </mat-header-cell>
+        <mat-cell *matCellDef="let plugin">
+          {{ plugin?.createdDate | dateFormatPipe }}
+        </mat-cell>
+      </ng-container>
+
+      <!-- Date Modified Column -->
+      <ng-container cdkColumnDef="modifiedDate">
+        <mat-header-cell *matHeaderCellDef mat-sort-header sortActionDescription="Sort by last modified">
+          Last Modified
+        </mat-header-cell>
+        <mat-cell *matCellDef="let plugin">
+          {{ plugin?.modifiedDate | dateFormatPipe }}
+        </mat-cell>
+      </ng-container>
+
+
+      <!-- Created By Column -->
+      <ng-container cdkColumnDef="createdBy">
+        <mat-header-cell *matHeaderCellDef mat-sort-header sortActionDescription="Sort by created user">
+          Created By
+        </mat-header-cell>
+        <mat-cell *matCellDef="let plugin">
+          {{ plugin?.createdBy?.displayName }}
+        </mat-cell>
+      </ng-container>
+
+
+      <mat-header-row *matHeaderRowDef="columnsToDisplay; sticky:true"></mat-header-row>
+      <mat-row *matRowDef="let plugin; columns: columnsToDisplay"></mat-row>
+
+
+
+      <!-- Row shown when there is no matching data. -->
+      <tr class="mat-row" *matNoDataRow>
+        <td class="mat-cell align-center" colspan="columnsToDisplay.length">
+          {{ps.getNoDataMessage()}}</td>
+      </tr>
+    </table>
+
+  </div>
+</sdo-page-with-action-bar>
+
+
+<ng-container *appTitle>
+  <div class="app-sub-header">
+    <sdo-icon [svgIcon]="'plugins'"></sdo-icon><span>Plugin Packs </span><span
+      *ngIf="!ps.loading()">({{ps.filteredPluginPacks().length}})</span>
+  </div>
+</ng-container>

@@ -1,0 +1,114 @@
+<div class="main-content">
+  <div class="header-with-icon">
+    <ng-container *ngIf="getIconOnBase64(sbs.build()?.icon) !== '' ;else showPluginIcon">
+      <div class="header-img"><img [src]="getIconOnBase64(sbs.build()?.icon)"></div>
+    </ng-container>
+    <ng-template #showPluginIcon>
+      <div class="header-img">
+        <sdo-icon [svgIcon]="'plugins'"></sdo-icon>
+      </div>
+    </ng-template>
+    <sdo-sub-header [title]="'Release - ' + sbs.build()?.version" [statusInfo]="getStatus(build().releaseStatus)"
+      [loading]="sbs.isWorking()" subTitle="Last modified: {{getLastModifiedDate() | dateFormatPipe}}">
+      <div toolbar>
+        <sdo-button left class="sdo-action-button right-border" [color]="SdoThemePalette.Primary"
+          [type]="ButtonType.Link" (buttonClick)="submit()" [disabled]="!(this.isValid$ | async) || sbs.isWorking()"
+          [hidden]="!this.uis.isContributor()">
+          <sdo-icon svgIcon="save"></sdo-icon>
+          Save
+        </sdo-button>
+        <sdo-button left class="sdo-action-button right-border" [color]="SdoThemePalette.Primary"
+          [type]="ButtonType.Link" (buttonClick)="archiveBuilds()" [disabled]="sbs.isWorking()"
+          [hidden]="!this.uis.isContributor()">
+          <sdo-icon svgIcon="selected-package"></sdo-icon>
+          Archive
+        </sdo-button>
+        <sdo-button left class="sdo-action-button right-border" [color]="SdoThemePalette.Primary"
+          [type]="ButtonType.Link" [disabled]="sbs.isWorking()" [hidden]="!this.uis.isContributor()"
+          (click)="onDownload()">
+          <sdo-icon svgIcon="download"></sdo-icon>
+          Download
+        </sdo-button>
+        <sdo-button left class="sdo-action-button right-border" [color]="SdoThemePalette.Primary"
+          [type]="ButtonType.Link" (buttonClick)="hideReleaseFromStore()" [disabled]="sbs.isWorking()"
+          [hidden]="!this.uis.isContributor() || !this.sbs.releaseStatusAvailableInStore() || this.sbs.build().isHidden">
+          <sdo-icon svgIcon="no-preview"></sdo-icon>
+          Hide from store
+        </sdo-button>
+        <sdo-button left class="sdo-action-button right-border" [color]="SdoThemePalette.Primary"
+          [type]="ButtonType.Link" (buttonClick)="restoreReleaseToStore()" [disabled]="sbs.isWorking()"
+          [hidden]="!this.uis.isContributor() || !this.sbs.releaseStatusAvailableInStore() || !this.sbs.build().isHidden">
+          <sdo-icon svgIcon="redo"></sdo-icon>
+          Restore to store
+        </sdo-button>
+        <sdo-button left class="sdo-action-button right-border" [color]="SdoThemePalette.Primary"
+          [type]="ButtonType.Link" [disabled]="sbs.isWorking()" (buttonClick)="submitForReview()"
+          [hidden]="!sbs.releaseStatusNew() || !this.uis.isContributor()">
+          <sdo-icon svgIcon="save"></sdo-icon>
+          Submit for review
+        </sdo-button>
+        <sdo-button left class="sdo-action-button right-border" [color]="SdoThemePalette.Primary"
+          [type]="ButtonType.Link" [disabled]="sbs.isWorking()" (buttonClick)="submitForStore()"
+          [hidden]="!sbs.releaseStatusPendingRelease() || !this.uis.isContributor()">
+          <sdo-icon svgIcon="save"></sdo-icon>
+          Submit for store
+        </sdo-button>
+        <sdo-button left class="sdo-action-button right-border" [color]="SdoThemePalette.Primary"
+          (buttonClick)="approveOrReject(ApprovalType.QualityAssurance)" [type]="ButtonType.Link"
+          [disabled]="sbs.isWorking() || getApprovalDisabled(ApprovalType.QualityAssurance)"
+          [hidden]="this.sbs.releaseStatusNew() || this.sbs.releaseStatusAvailableInStore() || this.qaApproval() || !this.uis.isQA()">
+          <sdo-icon svgIcon="save"></sdo-icon>
+          QA Approval
+        </sdo-button>
+        <sdo-button left class="sdo-action-button right-border" [color]="SdoThemePalette.Primary"
+          (buttonClick)="approveOrReject(ApprovalType.Architect)" [type]="ButtonType.Link"
+          [disabled]="sbs.isWorking() || getApprovalDisabled(ApprovalType.Architect)"
+          [hidden]="this.sbs.releaseStatusNew() || this.sbs.releaseStatusAvailableInStore() || this.architectApproval() || !this.uis.isDeploymentEngineer()">
+          <sdo-icon svgIcon="save"></sdo-icon>
+          Architect Approval
+        </sdo-button>
+
+        <sdo-button left class="sdo-action-button right-border" [color]="SdoThemePalette.Danger"
+          (buttonClick)="revokeApproval(ApprovalType.QualityAssurance)" [type]="ButtonType.Link"
+          [disabled]="sbs.isWorking()" [hidden]="!this.qaApproval() || this.sbs.releaseStatusAvailableInStore()">
+          <sdo-icon svgIcon="reset"></sdo-icon>
+          Revoke QA Approval
+        </sdo-button>
+
+        <sdo-button left class="sdo-action-button right-border" [color]="SdoThemePalette.Danger"
+          (buttonClick)="revokeApproval(ApprovalType.Architect)" [type]="ButtonType.Link" [disabled]="sbs.isWorking()"
+          [hidden]="!this.architectApproval() || this.sbs.releaseStatusAvailableInStore()">
+          <sdo-icon svgIcon="reset"></sdo-icon>
+          Revoke Architect Approval
+        </sdo-button>
+      </div>
+    </sdo-sub-header>
+  </div>
+
+
+
+  <sdo-tab-group [smallMode]="true">
+    <sdo-tab [label]="'Plugin info'">
+      <div class="form-content ">
+        <sdo-form #form [value]="build()">
+        </sdo-form>
+      </div>
+    </sdo-tab>
+    <sdo-tab [label]="'Raw Manifest'">
+      <div class="form-content ">
+        <ngx-json-viewer [json]="buildManifest()"></ngx-json-viewer>
+      </div>
+    </sdo-tab>
+    <sdo-tab [label]="'Release Status'">
+      <sdo-release-status>
+      </sdo-release-status>
+    </sdo-tab>
+    <sdo-tab [label]="'Audit Logs'">
+      <sdo-audit-logs [auditLogs]="auditLogs()">
+      </sdo-audit-logs>
+    </sdo-tab>
+  </sdo-tab-group>
+
+
+
+</div>

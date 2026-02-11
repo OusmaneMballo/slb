@@ -1,0 +1,39 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <TargetFramework>net6.0</TargetFramework>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <Nullable>enable</Nullable>
+
+        <IsPackable>false</IsPackable>
+        <IsTestProject>true</IsTestProject>
+        <Copyright>Copyright © SLB 2023</Copyright>
+        <Version>1.0.0.0</Version>
+        <AssemblyVersion>1.0.0.0</AssemblyVersion>
+        <FileVersion>1.0.0.0</FileVersion>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <PackageReference Include="Microsoft.AspNetCore.TestHost" Version="6.0.28" />
+        <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="8.0.1" />
+        <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.6.0" />
+        <PackageReference Include="coverlet.collector" Version="6.0.0" />
+        <PackageReference Include="NSubstitute" Version="5.1.0" />
+        <PackageReference Include="xunit" Version="2.4.2" />
+        <PackageReference Include="xunit.runner.visualstudio" Version="2.4.5" />
+        <PackageReference Include="Slb.Planck.Extensions.Application.Testing.Library" Version="34.28.2" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\..\..\..\api-opcua-v1\src\OpcUa.Client\OpcUa.Client.csproj" />
+        <ProjectReference Include="..\..\..\src\OpcUa.Plugin\OpcUa.Plugin.csproj" />
+    </ItemGroup>
+
+    <Target Name="UnzipArchive" BeforeTargets="Build">
+        <Unzip SourceFiles="server\OpcUaTestServer.zip" DestinationFolder="$(OutputPath)" OverwriteReadOnlyFiles="true" />
+    </Target>
+    <Target Name="EnsureUIFolder" AfterTargets="Build">
+        <MakeDir Directories="$(OutDir)ui" />
+    </Target>
+
+</Project>

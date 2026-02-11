@@ -1,0 +1,41 @@
+<div class="loader" *ngIf="sps.loading() && !refetch()">
+  <sdo-async-loader></sdo-async-loader>
+</div>
+
+<sdo-page-with-nav [menuItems]="menuItems$ | async" [pageTitle]="pageTitle$ | async"
+  [navLayout]="DashboardLayoutState.Closed" *ngIf="(!sps.loading() || refetch()) && !sps.loadingError()">
+  <router-outlet content class="sdo-page-dashboard__content--hidden"></router-outlet>
+</sdo-page-with-nav>
+
+<sdo-plugin-not-found-error *ngIf="!sps.loading() &&  sps.loadingError()"></sdo-plugin-not-found-error>
+
+<ng-container *appTitle>
+  <div *ngIf="!sps.loading()" class="row">
+    <sdo-button left class="sdo-action-button right-border" [color]="SdoThemePalette.Primary" [type]="ButtonType.Link"
+      [disabled]="sps.isWorking()" [routerLink]="['/plugin-packs', 'list']">
+      <sdo-icon svgIcon="back"></sdo-icon>
+      Back
+    </sdo-button>
+    <div>
+      <sdo-button class="margin-1" [color]="SdoThemePalette.Primary" [type]="ButtonType.Link"
+        [disabled]="sps.isWorking()" [routerLink]="['info']">
+        {{sps.pack()?.name}}
+      </sdo-button>
+
+    </div>
+    <div>
+      <sdo-button class="margin-1" [color]="SdoThemePalette.Primary" [type]="ButtonType.Link" [disabled]="true">
+        <sdo-icon svgIcon="chevron-right" class="chevron-icon"></sdo-icon>
+      </sdo-button>
+    </div>
+    <div>
+      <sdo-button class="margin-1" [color]="SdoThemePalette.Primary" [type]="ButtonType.Link" [disabled]="true">
+        {{pageTitle$ | async}}
+      </sdo-button>
+    </div>
+  </div>
+
+  <div *ngIf="sps.loading()" class="row">
+    <sdo-async-loader *ngIf="sps.isWorking()" loaderSize="small"></sdo-async-loader>
+  </div>
+</ng-container>

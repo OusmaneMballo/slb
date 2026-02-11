@@ -1,0 +1,119 @@
+parameters:
+- name: python_version
+  type: string
+  default: 3
+- name: allowSonarQubeAnalysis
+  type: boolean
+  default: true
+- name: build_wheel
+  type: boolean
+  default: false
+- name: build_sdist
+  type: boolean
+  default: false
+- name: upload_sdist
+  type: boolean
+  default: false
+- name: preBuild
+  type: stepList
+  default: []
+- name: pylint_min_score
+  type: number
+  default: 9
+- name: job_name
+  type: string
+- name: component
+  type: string
+- name: build_app
+  type: boolean
+  default: false
+- name: app_name
+  type: string
+  default:
+- name: app_package_name
+  type: string
+  default:
+- name: app_entry
+  type: string
+  default:
+- name: app_data
+  type: string
+  default: "[]"
+- name: app_binaries
+  type: string
+  default: "[]"
+- name: app_icon
+  type: string
+  default:
+- name: app_version_file
+  type: string
+  default:
+- name: app_path
+  type: string
+  default: 
+- name: app_exclude_module
+  type: string
+  default:
+- name: app_single_exe
+  type: boolean
+  default: true
+- name: nsis_installer
+  type: boolean
+  default: false
+- name: uac_request_elevation
+  type: boolean
+  default: false
+- name: feed
+  type: string
+  default: pip-dev-local
+- name: skipWhiteSource
+  type: boolean
+  default: false
+- name: safety_extra_arguments
+  type: string
+  default:
+- name: type_hint_stubs
+  type: boolean
+  default: false
+
+jobs:
+- job: ${{ parameters.job_name }}
+  dependsOn: touched_components
+  condition: contains(dependencies.touched_components.outputs['touched.TouchedFenced'], '|${{ parameters.component }}|')
+  pool:
+    name: $[ coalesce(variables['Agent'], 'Planck-Web') ]
+  variables:
+    APP_NAME: ${{ coalesce(parameters.app_name, parameters.component) }}
+    APP_PACKAGE_NAME: ${{ coalesce(parameters.app_package_name, parameters.app_name, parameters.component) }}
+    VSCMD_SKIP_SENDTELEMETRY: 1
+
+
+  steps:
+  - template: build-python-component-steps.yaml
+    parameters:
+      job_name: ${{ parameters.job_name }}
+      component: ${{ parameters.component }}
+      python_version: ${{ parameters.python_version }}
+      allowSonarQubeAnalysis: ${{ parameters.allowSonarQubeAnalysis }}
+      build_wheel: ${{ parameters.build_wheel }}
+      build_sdist: ${{ parameters.build_sdist }}
+      upload_sdist: ${{ parameters.upload_sdist }}
+      preBuild: ${{ parameters.preBuild }}
+      pylint_min_score: ${{ parameters.pylint_min_score }}
+      build_app: ${{ parameters.build_app }}
+      app_name: ${{ parameters.app_name }}
+      app_package_name: ${{ parameters.app_package_name }}
+      app_entry: ${{ parameters.app_entry }}
+      app_data: ${{ parameters.app_data }}
+      app_binaries: ${{ parameters.app_binaries }}
+      app_icon: ${{ parameters.app_icon }}
+      app_version_file: ${{ parameters.app_version_file }}
+      app_path: ${{ parameters.app_path }}
+      app_exclude_module: ${{ parameters.app_exclude_module }}
+      app_single_exe: ${{ parameters.app_single_exe }}
+      nsis_installer: ${{ parameters.nsis_installer }}
+      uac_request_elevation: ${{ parameters.uac_request_elevation }}
+      feed: ${{ parameters.feed }}
+      skipWhiteSource: ${{ parameters.skipWhiteSource }}
+      safety_extra_arguments: ${{ parameters.safety_extra_arguments }}
+      type_hint_stubs: ${{ parameters.type_hint_stubs }}

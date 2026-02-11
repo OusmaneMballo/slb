@@ -1,0 +1,33 @@
+site_name: DrillOps Technical Documentation
+site_author: SLB
+copyright: Copyright &copy; 2024 SLB. All rights reserved.
+docs_dir: idp
+use_directory_urls: true
+
+repo_name: Planck
+repo_url: https://slb1-swt.visualstudio.com/Planck/_git/planck
+
+nav:
+  - Overview:
+      Overview: index.md
+      Architecture overview: architecture-overview.md
+      Support and Feedback: support-feedback.md
+  - Architecture: '!include ./public/architecture/mkdocs.yml'
+  - Local Development: '!include ./public/developer-onboarding/mkdocs.yml'
+  - Core APIs: '!include ./public/core-api/mkdocs.yml'
+  - Extensibility: '!include ./public/extensibility/mkdocs.yml'
+  - Shared Modules: '!include ./public/shared-modules/mkdocs.yml'
+
+plugins:
+  - techdocs-core
+  - monorepo
+  - search
+
+theme:
+  name: material
+  features:
+    - toc.follow
+    # - navigation.sections
+    - navigation.top
+    - navigation.footer
+    - navigation.indexes

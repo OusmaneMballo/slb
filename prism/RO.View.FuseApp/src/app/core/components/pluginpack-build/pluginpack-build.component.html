@@ -1,0 +1,18 @@
+<div class="pluginpack-build-dialog">
+  <div matDraggable>
+
+    <h3 mat-dialog-title>Create Plugin Pack Build</h3>
+  
+    <sdo-dialog-content>
+      <sdo-form #form [value]="dialogSettings.initialData">
+      </sdo-form>
+    </sdo-dialog-content>
+  
+    <sdo-dialog-actions>
+      <sdo-button [mat-dialog-close]="undefined">Cancel</sdo-button>
+      <sdo-button [color]="dialogSettings.submitButtonColor" (click)="onSubmit()"
+        [disabled]="!(isValid$ | async)">Create</sdo-button>
+    </sdo-dialog-actions>
+
+  </div>
+</div>

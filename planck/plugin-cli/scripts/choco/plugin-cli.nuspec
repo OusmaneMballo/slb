@@ -1,0 +1,18 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2010/07/nuspec.xsd">
+    <metadata>
+        <!-- Required elements-->
+        <id>plugin-cli</id>
+        <version>$version$</version>
+        <description>plugin cli</description>
+        <authors>SLB</authors>
+        <copyright>Copyright 2023</copyright>
+        <!-- Optional elements -->
+        <title>plugin-cli</title>
+        <dependencies/>
+    </metadata>
+    <!-- Optional 'files' node -->
+    <files>
+        <file src="bin\**" target="bin"/>
+    </files>
+</package>

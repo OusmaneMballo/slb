@@ -1,0 +1,41 @@
+<div class="item-dialog">
+  <div class="header">Device Creation</div>
+
+  <div class="form-body">
+    <sdo-form [value]="formModel" #addDevice>
+      <sdo-text-field
+        name="displayName"
+        label="Device Name"
+        placeholder="My Device"
+        [sdoRequired]
+        [sdoMinLength]="3"
+      ></sdo-text-field>
+      <sdo-text-field
+        name="ipAddress"
+        label="IP Address"
+        placeholder="x.x.x.x"
+        [sdoRequired]
+        [sdoPattern]="ipAddressRegex"
+        [sdoPatternCustomMessage]="'Please enter a valid IP Address.'"
+      ></sdo-text-field>
+      <sdo-text-field
+        name="port"
+        label="Port"
+        placeholder="502"
+        [sdoRequired]
+        [sdoMin]="0"
+        [sdoMax]="65535"
+      ></sdo-text-field>
+    </sdo-form>
+  </div>
+
+  <div class="form-actions">
+    <sdo-button (click)="cancel()">Cancel</sdo-button>
+    <sdo-button
+      [disabled]="!(addDevice.isValid$ | async)"
+      [color]="SdoThemePalette.Primary"
+      (click)="addParameters()"
+      >Create</sdo-button
+    >
+  </div>
+</div>

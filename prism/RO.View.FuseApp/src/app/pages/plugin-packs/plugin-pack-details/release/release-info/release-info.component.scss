@@ -1,0 +1,80 @@
+:host {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+
+.header-with-icon {
+  display: grid;
+  grid-template-columns: 4rem 1fr;
+  gap: 1rem;
+}
+
+
+.main-content {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  margin-left: 1rem;
+  gap: 1rem;
+}
+
+
+.right-border {
+  border-right: var(--sdo-border);
+}
+
+.sdo-action-button {
+  padding-left: 1rem;
+  padding-right: 2rem;
+}
+
+
+.form-content {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  max-width: 50%;
+  padding: 1.5rem;
+}
+
+::ng-deep .mat-tab-body {
+  position: absolute !important;
+}
+
+
+.row {
+  display: flex;
+  flex-direction: row;
+  gap: 5rem;
+}
+
+
+
+.status {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+
+
+.header-img {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+
+  img {
+    width: 4rem;
+    height: 4rem;
+  }
+
+  .sdo-icon {
+    width: 4rem;
+    height: 4rem;
+  }
+}

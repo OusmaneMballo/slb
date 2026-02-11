@@ -1,0 +1,27 @@
+<div class="status-light">
+  <ng-container [ngSwitch]="statusInfo?.status">
+    <sdo-icon *ngSwitchCase="StatusLightStatus.Approved"
+      class="status-light-status-icon status-light-status-icon--green" [ngClass]="iconSize" svgIcon="save"></sdo-icon>
+    <sdo-icon *ngSwitchCase="StatusLightStatus.Hidden" class="status-light-status-icon status-light-status-icon--gray"
+      [ngClass]="iconSize" svgIcon="no-preview"></sdo-icon>
+    <sdo-icon *ngSwitchCase="StatusLightStatus.Ready" class="status-light-status-icon status-light-status-icon--gray"
+      [ngClass]="iconSize" svgIcon="save"></sdo-icon>
+    <sdo-icon *ngSwitchCase="StatusLightStatus.Warning"
+      class="status-light-status-icon status-light-status-icon--yellow" [ngClass]="iconSize"
+      svgIcon="warning-fill"></sdo-icon>
+    <sdo-icon *ngSwitchCase="StatusLightStatus.Alert" class="status-light-status-icon status-light-status-icon--orange"
+      [ngClass]="iconSize" svgIcon="alert-fill"></sdo-icon>
+    <sdo-icon *ngSwitchCase="StatusLightStatus.Error" class="status-light-status-icon status-light-status-icon--red"
+      [ngClass]="iconSize" svgIcon="error-fill"></sdo-icon>
+    <sdo-icon *ngSwitchCase="StatusLightStatus.Draft" class="status-light-status-icon status-light-status-icon--gray"
+      [ngClass]="iconSize" svgIcon="valve-open"></sdo-icon>
+    <sdo-icon *ngSwitchCase="StatusLightStatus.Pending"
+      class="status-light-status-icon status-light-status-icon--orange" [ngClass]="iconSize" svgIcon="time">
+    </sdo-icon>
+    <sdo-icon *ngSwitchCase="StatusLightStatus.Rejected" class="status-light-status-icon status-light-status-icon--red"
+      [ngClass]="iconSize" svgIcon="error-fill"></sdo-icon>
+    <sdo-icon *ngSwitchCase="StatusLightStatus.New" class="status-light-status-icon status-light-status-icon--gray"
+      [ngClass]="iconSize" svgIcon="valve-open"></sdo-icon>
+  </ng-container>
+  <span class="title" *ngIf="!hideText">{{statusInfo?.title}}</span>
+</div>

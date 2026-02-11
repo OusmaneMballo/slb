@@ -1,0 +1,292 @@
+h1 {
+  margin: 0;
+  padding: 0;
+}
+
+/* Maximum space for text block
+.md-grid {
+  max-width: 100%;
+} */
+
+.hero-content {
+  width: 70%;
+  min-height: 200px;
+  padding-block: 2rem;
+  padding-inline-end: 3rem;
+  z-index: 1;
+}
+
+.hero-header {
+  background-color: var(--md-default-bg-color--light);
+  padding: 0.5rem;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+}
+
+.hero-header-image-container {
+  padding-right: 1rem;
+  padding-left: 1rem;
+}
+
+.hero-header-image {
+  width: 276px;
+  height: 200px;
+}
+
+.custom-grid {
+  margin-left: auto;
+  margin-right: auto;
+  min-width: 61rem;
+}
+
+.title {
+  font-weight: 600;
+  line-height: 1.125;
+  word-break: break-word;
+  margin-bottom: 1.5rem;
+  color: var(--md-default-fg-color);
+
+  &.is-1 {
+    font-size: 1.75rem;
+  }
+
+  &.is-2 {
+    font-size: 1.5rem;
+  }
+
+  &.is-3 {
+    font-size: 1.25rem;
+  }
+}
+
+.supertitle {
+  font-size: .8rem;
+  line-height: 1.6;
+  color: var(--md-default-fg-color);
+}
+
+.subtitle {
+  font-size: .8rem;
+  line-height: 1.6;
+  color: var(--md-default-fg-color);
+}
+
+.row {
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-start;
+  padding: 0.5rem;
+}
+
+.row-wrap {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  padding: 0.5rem;
+}
+
+.row-wrap>* {
+  flex: 0 0 33.3333%;
+}
+
+
+
+.column {
+  display: flex;
+  flex-direction: column;
+  padding: 0.5rem;
+}
+
+.card {
+  width: 28rem;
+  height: 5rem;
+  display: grid;
+  grid-template-columns: 1fr 5fr;
+  padding: 0.5rem;
+  margin: 0.5rem;
+  margin-bottom: 1rem;
+  background-color: var(--md-default-bg-color--light);
+  border-color: var(--sdo-border-color);
+  border-radius: 0.4rem;
+  border-width: 0.01rem;
+  border-style: solid;
+}
+
+
+.card-single {
+  width: 18rem;
+  display: grid;
+  grid-template-columns: 1fr;
+  padding: 0.5rem;
+  margin-bottom: 1rem;
+  background-color: var(--md-default-bg-color--light);
+  border-color: var(--sdo-border-color);
+  border-radius: 0.4rem;
+  border-width: 0.01rem;
+  border-style: solid;
+}
+
+.card:hover,
+.card-single:hover {
+  box-shadow: 0 8px 16px 0 var(--sdo-card-hover-color);
+}
+
+.card-title {
+  font-size: .9rem;
+  line-height: 1.6;
+  color: var(--md-default-fg-color);
+}
+
+.card-description {
+  font-size: .7rem;
+  line-height: 1.6;
+  color: var(--md-default-fg-color);
+}
+
+.card-image {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0.5rem;
+}
+
+.card-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  margin-left: 0.1rem;
+}
+
+
+
+b {
+  padding: 2px 16px;
+}
+
+[data-md-color-scheme="light"] {
+  --md-primary-fg-color: #051464;
+  --md-primary-fg-color--light: #051464;
+  --md-primary-bg-color: #ffffff;
+  --md-primary-bg-color--light: #ffffff;
+  --md-accent-fg-color: #0014dc;
+  --md-accent-bg-color: #009fc2;
+  --md-default-bg-color: #f8f8f8;
+  --md-default-bg-color--light: #CCCFDE;
+  --md-default-bg-color--lighter: #435CC8;
+  --md-default-bg-color--lightest: #435CC8;
+  --md-default-fg-color: #1e2329;
+  --md-default-fg-color--light: #39414d;
+  --md-default-fg-color--lighter: #98a2b2;
+  --md-default-fg-color--lightest: #98a2b2c0;
+  --md-footer-bg-color: #051464;
+  --md-footer-bg-color--light: #000B9E;
+  --md-code-fg-color: var(--md-default-fg-color);
+  --md-code-bg-color: #ebecf2;
+  --md-admonition-fg-color: var(--md-default-fg-color);
+  --md-admonition-bg-color: var(--md-default-bg-color);
+  --md-code-hl-color: #0b5877;
+  --md-code-hl-number-color: #d34c4b;
+  --md-code-hl-special-color: #ef6c00;
+  --md-code-hl-function-color: #a24fa4;
+  --md-code-hl-constant-color: #522d54;
+  --md-code-hl-keyword-color: #60ad98;
+  --md-code-hl-string-color: #8dc058;
+  --md-code-hl-name-color: var(--md-code-fg-color);
+  --md-code-hl-operator-color: var(--md-default-fg-color--light);
+  --md-code-hl-punctuation-color: var(--md-default-fg-color--light);
+  --md-code-hl-comment-color: var(--md-default-fg-color--light);
+  --md-code-hl-generic-color: var(--md-default-fg-color--light);
+  --md-code-hl-variable-color: var(--md-default-fg-color--light);
+  --md-typeset-mark-color: #0b5877;
+  --md-typeset-color: var(--md-default-fg-color);
+  --md-typeset-a-color: var(--md-accent-fg-color);
+  --md-shadow-z1: 0 0.2rem 0.5rem #0003, 0 0 0.05rem #0000001a;
+  --md-shadow-z2: 0 0.2rem 0.5rem #0000004d, 0 0 0.05rem #00000040;
+  --md-shadow-z3: 0 0.2rem 0.5rem #0006, 0 0 0.05rem #00000059;
+  --md-typeset-table-color: #dbdfe5;
+  --md-typeset-table-color--light: #dbdfe5;
+  --md-typeset-kbd-color: hsla(232, 15%, 94%, 0.12);
+  --md-typeset-kbd-accent-color: hsla(232, 15%, 94%, 0.2);
+  --md-typeset-kbd-border-color: hsla(232, 15%, 14%, 1);
+  --sdo-border-color: #6c7191;
+  --sdo-card-hover-color: rgba(0, 0, 0, 0.2);
+}
+
+
+[data-md-color-scheme="dark"] {
+  --md-primary-fg-color: #051464;
+  --md-primary-fg-color--light: #051464;
+  --md-primary-bg-color: #ffffff;
+  --md-primary-bg-color--light: #ffffff;
+  --md-accent-fg-color: #8cb6fc;
+  --md-accent-bg-color: #009fc2;
+  --md-default-bg-color: #131629;
+  --md-default-bg-color--light: #383d5c;
+  --md-default-bg-color--lighter: #98a2b2;
+  --md-default-bg-color--lightest: #f0f0f0;
+  --md-default-fg-color: #ffffff;
+  --md-default-fg-color--light: #eeeff0;
+  --md-default-fg-color--lighter: #dbdfe5;
+  --md-default-fg-color--lightest: #39414d;
+  --md-footer-bg-color: #051464;
+  --md-footer-bg-color--light: #051464;
+  --md-code-fg-color: var(--md-default-fg-color);
+  --md-code-bg-color: #505575;
+  --md-admonition-fg-color: var(--md-default-fg-color);
+  --md-admonition-bg-color: var(--md-default-bg-color);
+  --md-code-hl-color: #0b5877;
+  --md-code-hl-number-color: #d34c4b;
+  --md-code-hl-special-color: #ef6c00;
+  --md-code-hl-function-color: #a24fa4;
+  --md-code-hl-constant-color: #522d54;
+  --md-code-hl-keyword-color: #60ad98;
+  --md-code-hl-string-color: #8dc058;
+  --md-code-hl-name-color: var(--md-code-fg-color);
+  --md-code-hl-operator-color: var(--md-default-fg-color--light);
+  --md-code-hl-punctuation-color: var(--md-default-fg-color--light);
+  --md-code-hl-comment-color: var(--md-default-fg-color--light);
+  --md-code-hl-generic-color: var(--md-default-fg-color--light);
+  --md-code-hl-variable-color: var(--md-default-fg-color--light);
+  --md-typeset-mark-color: #0b5877;
+  --md-typeset-color: var(--md-default-fg-color);
+  --md-typeset-a-color: var(--md-accent-fg-color);
+  --md-shadow-z1: 0 0.2rem 0.5rem #0003, 0 0 0.05rem #0000001a;
+  --md-shadow-z2: 0 0.2rem 0.5rem #0000004d, 0 0 0.05rem #00000040;
+  --md-shadow-z3: 0 0.2rem 0.5rem #0006, 0 0 0.05rem #00000059;
+  --md-typeset-table-color: #3d4653;
+  --md-typeset-table-color--light: #3d4653;
+  --md-typeset-kbd-color: hsla(232, 15%, 94%, 0.12);
+  --md-typeset-kbd-accent-color: hsla(232, 15%, 94%, 0.2);
+  --md-typeset-kbd-border-color: hsla(232, 15%, 14%, 1);
+  --sdo-border-color: #adb1c7;
+  --sdo-card-hover-color: rgba(209, 211, 220, 0.2);
+}
+
+[data-md-color-scheme="dark"] .swagger-ui h1, [data-md-color-scheme="dark"] .swagger-ui h2, [data-md-color-scheme="dark"] .swagger-ui h3 {
+  color: var(--md-typeset-color) !important;
+}
+
+[data-md-color-scheme="dark"] .models-control {
+  color: var(--md-typeset-color) !important;
+}
+
+
+[data-md-color-scheme="dark"] .swagger-ui .header-example, [data-md-color-scheme="dark"] .swagger-ui p, [data-md-color-scheme="dark"] .swagger-ui td, [data-md-color-scheme="dark"]  .header-col, [data-md-color-scheme="dark"]  .response-col_status, [data-md-color-scheme="dark"]  .tabitem, [data-md-color-scheme="dark"]  .response-col_links, [data-md-color-scheme="dark"]  .response-col_description, [data-md-color-scheme="dark"]  .response+ .response p, [data-md-color-scheme="dark"]  tr+ tr .parameters-col_name, [data-md-color-scheme="dark"]  .parameter__in,  [data-md-color-scheme="dark"]  .parameter__type, [data-md-color-scheme="dark"]  .col_header, [data-md-color-scheme="dark"]  .model-box, [data-md-color-scheme="dark"]  .model-title__text, [data-md-color-scheme="dark"]  .model-title, [data-md-color-scheme="dark"]  .prop-enum, [data-md-color-scheme="dark"]  .opblock-summary-path, [data-md-color-scheme="dark"]  .opblock-summary-description, [data-md-color-scheme="dark"]  .info__license {
+  color: var(--md-typeset-color) !important;
+}
+
+.opblock-summary-path {
+  max-width: 100% !important;
+}
+
+.microlight{
+  padding: 0 !important;
+  min-height: 0em !important;
+}
+
+.language-json{
+  background-color: #2e353e !important;
+  color: #ffffff !important;
+}
+

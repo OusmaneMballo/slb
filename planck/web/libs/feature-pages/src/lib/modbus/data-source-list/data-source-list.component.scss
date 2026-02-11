@@ -1,0 +1,39 @@
+@import "@sdo/web-components/theming";
+
+.content-panel {
+    height: 100%;
+
+    .data-source-no-device-icon {
+        height: auto;
+        width: 100%;
+
+        color: var(--sdo-theme-foreground-icon);
+    }
+
+    .items {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .loader-container {
+        height: 100%;
+        width: 100%;
+        position: absolute;
+        top: 0;
+        right: 0;
+        z-index: $zindex-navbar;
+
+        & .bha-loader {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+    }
+
+    &.no-items {
+        display: flex;
+        align-items: center;
+    }
+}

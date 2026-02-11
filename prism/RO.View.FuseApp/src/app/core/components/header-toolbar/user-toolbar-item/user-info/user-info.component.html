@@ -1,0 +1,13 @@
+<sdo-dashboard-drawer-header>
+  {{currentUser()?.displayName}}
+  <div class="role">{{uis.currentGroup()}}</div>
+</sdo-dashboard-drawer-header>
+<sdo-select-role></sdo-select-role>
+<sdo-select-theme></sdo-select-theme>
+
+<div class="logout-button">
+  <div class="flex-btn">
+    <div *ngIf="!isNotOnlyReader()"><sdo-button  (click)="logout()" [color]="'primary'">Logout</sdo-button></div>
+    <div *ngIf="isNotOnlyReader()"><sdo-button (click)="requestAccess()" [color]="'primary'">Request Access</sdo-button></div>
+  </div>
+</div>

@@ -1,0 +1,11 @@
+{
+  "version": 2,
+  "dgSpecHash": "Zj3qN+WMjyT28f2kWW5PRwLoezLUAYON+LFwiuO6r0957d9oW7Ut1vTm6XquPThrQoFPXBLQus/wdtCK7QJXXA==",
+  "success": true,
+  "projectFilePath": "C:\\Users\\OMballo\\source\\planck\\api-appstore-v1\\src\\AppStore.V1.Messages\\AppStore.V1.Messages.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\OMballo\\.nuget\\packages\\microsoft.netcore.platforms\\1.1.0\\microsoft.netcore.platforms.1.1.0.nupkg.sha512",
+    "C:\\Users\\OMballo\\.nuget\\packages\\netstandard.library\\2.0.3\\netstandard.library.2.0.3.nupkg.sha512"
+  ],
+  "logs": []
+}

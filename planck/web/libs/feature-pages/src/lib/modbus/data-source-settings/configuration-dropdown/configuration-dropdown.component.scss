@@ -1,0 +1,63 @@
+@import "@sdo/web-components/theming";
+
+// autocomplete option font size
+$autocomplete-option-font-size: 1.2rem;
+// field-height
+$field-height-dialog-content: 3rem;
+
+.sdo-configuration-dropdown {
+    display: grid;
+    grid-template: "configurationLabel configurationValue" 1fr;
+    gap: 1rem;
+    overflow: hidden;
+    position: relative;
+
+    mat-form-field {
+        height: $field-height-dialog-content;
+        align-self: center;
+    }
+}
+
+.sdo-configuration-dropdown__configuration-label {
+    grid-area: configurationLabel;
+    font-family: var(--sdo-font-family-bold);
+}
+
+.sdo-configuration-dropdown__configuration-value {
+    grid-area: configurationValue;
+    font-family: var(--sdo-font-family);
+    align-items: center;
+
+    .configuration-modified {
+        font-style: italic;
+    }
+}
+
+.sdo-configuration-dropdown__autocomplete {
+    .sdo-configuration-dropdown__autocomplete-option {
+        height: $field-height-dialog-content;
+        line-height: $field-height-dialog-content;
+    }
+
+    .sdo-configuration-dropdown__autocomplete-text {
+        font-size: $autocomplete-option-font-size;
+        margin: 0;
+    }
+
+    .sdo-configuration-dropdown__autocomplete-text .highlighted {
+        font-family: var(--sdo-font-family-bold);
+    }
+}
+
+.sdo-configuration-dropdown__error {
+    position: absolute;
+    font-size: 75%;
+    color: var(--sdo-danger-color);
+    top: 0;
+    height: 1.4rem;
+    transition: all 0.2s;
+
+    &.active {
+        transform: translateY(1.4rem);
+    }
+}

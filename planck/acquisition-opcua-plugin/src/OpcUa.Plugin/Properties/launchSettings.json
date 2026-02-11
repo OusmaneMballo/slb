@@ -1,0 +1,18 @@
+{
+  "profiles": {
+    "Plugin Connect.OpcUa.Plugin": {
+      "commandName": "Project",
+      "dotnetRunMessages": true,
+      "commandLineArgs": "--console",
+      "environmentVariables": {
+        "HttpPort": "54321",
+        "ASPNETCORE_ENVIRONMENT": "Development"
+      }
+    },
+    "Run with PPL": {
+      "commandName": "Executable",
+      "executablePath": "C:\\Planck\\planck-tools\\planck-plugin-launcher\\net48\\ppl.exe",
+      "commandLineArgs": "--port=54321"
+    }
+  }
+}

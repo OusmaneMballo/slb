@@ -1,0 +1,39 @@
+site_name: Extensibility
+docs_dir: ./
+nav:
+  - introduction.md
+  - Governance: 
+    - Introduction: governance.md
+    - DPM: governance/plugin-dpm.md
+  - plugin-examples.md
+  - commercials-release.md
+  - Fuse Platform: 
+    - Introduction: fuse/introduction.md
+    - Users Management: fuse/user-management.md
+    - Plugins Workflow: fuse/plugin-workflow.md
+    - Plugins Pack Workflow: fuse/plugin-pack-workflow.md
+  - Getting Started:
+    - Introduction: getting-started/plugin-introduction.md
+    - Creating your first plugin: getting-started/create-plugin.md
+    - Add SQLite Database to a plugin: getting-started/plugin-database.md
+    - Apis use case: getting-started/use-apis.md
+    - Manipulating DrillOps channels from a plugin: getting-started/channels-in-plugin.md
+    - Adding a python module to a plugin: getting-started/python-plugin.md
+    - Activate Quality Control:  getting-started/plugin-qa.md
+  - How to:
+    - how-to/install-plugin.md
+    - how-to/add-plugin-dependencies.md
+    - how-to/plugin-manifest.md
+    - how-to/witsml-users-roles.md
+    - how-to/debug-plugin.md
+    - how-to/dev-on-release-branch.md
+    - how-to/integration-test.md
+    - how-to/plugin-backend-troubleshoot.md
+    - how-to/view-sqlite-db.md
+    - how-to/python-plugin.md
+    - how-to/localization.md
+  - FAQ:
+    - faq/bad-plugin-block-localhost.md
+    - faq/invalid-credentials-id.md
+    - faq/no-ip-address-could-be-resolved.md
+

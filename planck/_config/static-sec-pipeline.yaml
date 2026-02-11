@@ -1,0 +1,58 @@
+resources:
+- repo: self
+  clean: true
+queue:
+  name: planck-clusters
+  demands: PIPELINE_MODE -equals prod
+  timeoutInMinutes: 0
+  cancelTimeoutInMinutes: 5
+
+variables:
+  PLANCK_TOOLS_VERSION: 0.3.0
+
+steps:
+- task: Docker@0
+  displayName: 'Download Unified Agent'
+  inputs:
+    containerregistrytype: 'Container Registry'
+    dockerRegistryConnection: 'saas-artifactory-docker-remote'
+    action: 'Run an image'
+    imageName: 'appropriate/curl'
+    containerName: 'whitesource-alpine-curl'
+    volumes: '$(System.DefaultWorkingDirectory):/work'
+    workDir: /work
+    containerCommand: '-LJO https://github.com/whitesource/unified-agent-distribution/raw/master/standAlone/wss-unified-agent.jar'
+    detached: false
+
+- task: CopyFiles@2
+  displayName: 'Copy config file'
+  inputs:
+    SourceFolder: $(System.DefaultWorkingDirectory)/_config
+    Contents: 'wss-unified-agent.config'
+    TargetFolder: $(System.DefaultWorkingDirectory)
+
+- task: Docker@0
+  displayName: 'Execute Unified Agent'
+  inputs:
+    containerregistrytype: 'Container Registry'
+    dockerRegistryConnection: 'saas-artifactory-docker-remote'
+    action: 'Run an image'
+    imageName: 'openjdk:13-alpine'
+    volumes: '$(System.DefaultWorkingDirectory):/work'
+    workDir: /work
+    containerCommand: 'java -jar wss-unified-agent.jar -proxy.user $(BUILDER_USER) -proxy.pass $(BUILDER_PAT)'
+    detached: false
+
+- task: CopyFiles@2
+  displayName: 'Copy whitesource Report to Staging'
+  inputs:
+    SourceFolder: '$(System.DefaultWorkingDirectory)/whitesource'
+    Contents: '*'
+    TargetFolder: '$(Build.ArtifactStagingDirectory)'
+    continueOnError: true
+
+- task: PublishBuildArtifacts@1
+  displayName: 'Publish Artifacts'
+  inputs:
+    PathtoPublish: '$(Build.StagingDirectory)'
+    ArtifactName: TestResults

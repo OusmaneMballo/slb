@@ -1,0 +1,14 @@
+{
+  "type": "InternalImagePfeCloud",
+  "name": "RO.View.FuseApp",
+  "compile.sharedPackageInfo": "package.json",
+  "pkg.nuspecPath": "Slb.Prism.RO.View.FuseApp.nuspec",
+  "pkg.projectPath": "/package.json",
+  "qc.utCoverageThreshold": "0",
+  "qc.duplicatedCodeThreshold": 0,
+  "it.envPrefix": "int.ro",
+  "compile.framework": "net451",
+  "qc.runs": "NoRun",
+  "buildAgent.queue": "Prism-CI",
+  "pipelineTemplateVersion": "v3"
+}

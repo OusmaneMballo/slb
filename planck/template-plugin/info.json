@@ -1,0 +1,5 @@
+{
+    "serviceName": "Slb.Planck.Template.Plugin",
+    "choco": "standard",
+    "version": "{{release}}.0.42"
+}

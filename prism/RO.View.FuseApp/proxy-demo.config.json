@@ -1,0 +1,17 @@
+{
+  "/localdev": {
+    "target": "https://demo.nam.drillops.slb.com/",
+    "secure": false,
+    "changeOrigin": true
+  },
+  "/api/common": {
+    "target": "https://demo.nam.drillops.slb.com/",
+    "secure": false,
+    "changeOrigin": true
+  },
+  "/logout": {
+    "target": "https://demo.nam.drillops.slb.com/",
+    "secure": false,
+    "changeOrigin": true
+  }
+}

@@ -1,0 +1,11 @@
+# For more info on HTTP files go to https://aka.ms/vs/httpfile
+
+@version = v1
+@hostname = localhost
+@port = PORT_NB
+@base_url =  http://{{hostname}}:{{port}}/api/{{version}}/pluginname
+
+### Get message
+GET {{base_url}}/message
+Content-Type: application/json
+{}

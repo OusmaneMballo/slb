@@ -1,0 +1,16 @@
+<div class="comment-dialog" matDraggable>
+
+  <h3 mat-dialog-title>{{dialogSettings.title}}</h3>
+
+  <mat-dialog-content>
+    <sdo-form #form [value]="dialogSettings.initialData">
+    </sdo-form>
+  </mat-dialog-content>
+
+  <mat-dialog-actions>
+    <sdo-button [mat-dialog-close]="undefined">Cancel</sdo-button>
+    <sdo-button [color]="dialogSettings.submitButtonColor" (click)="onSubmit()"
+      [disabled]="!(isValid$ | async)">{{dialogSettings.submitButtonName}}</sdo-button>
+  </mat-dialog-actions>
+
+</div>
