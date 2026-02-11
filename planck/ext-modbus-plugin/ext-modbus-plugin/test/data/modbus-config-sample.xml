@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<modBus_Equipment_Definition date="string" encodingType="text" version="1.0" xsi:noNamespaceSchemaLocation="ModBus_Equipment_Definition.xsd" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+	<!--modbusFunctionCode: HOLDING 3, INPUT 4, COIL 1, DISCRETE	2 ModbusMapXmlParser.cs: IsValidFunctionRegister-->
+	<register slaveId="1" length="9" startAddress="0" modbusFunctionCode="holding" pollRate="1000" phase="0">
+		<equipment serialNumber="701" name="SEPLE" version="1.0" type="Separator" status="no">
+			<channel>
+				<value modbusDataType="Int16SB" modbusAddress="1" acquisitionUnit="cm" measurementType="" name="Total_Liq_Lev" scaling="" status="">
+					<range lower="0" upper=""/>
+					<scaling toMax="" max="" toMin="" min=""/>
+				</value>
+			</channel>
+			<channel>
+				<value modbusDataType="Int16SB" modbusAddress="2" acquisitionUnit="" measurementType="" name="Level_P1" scaling="" status="">
+					<range lower="0" upper=""/>
+					<scaling toMax="" max="" toMin="" min=""/>
+				</value>
+			</channel>
+			<channel>
+				<value modbusDataType="Float" modbusAddress="3" acquisitionUnit="kg/s" measurementType="" name="Mixt_q_GL" scaling="" status="">
+					<range lower="0" upper=""/>
+					<scaling toMax="" max="" toMin="" min=""/>
+				</value>
+			</channel>
+			<channel>
+				<value modbusDataType="Float" modbusAddress="4" acquisitionUnit="" measurementType="" name="Level_P3" scaling="" status="">
+					<range lower="0" upper=""/>
+					<scaling toMax="" max="" toMin="" min=""/>
+				</value>
+			</channel>
+			<channel>
+				<value modbusDataType="Float" modbusAddress="5" acquisitionUnit="cm" measurementType="" name="Oil_Layer_Thick" scaling="" status="">
+					<range lower="0" upper=""/>
+					<scaling toMax="" max="" toMin="" min=""/>
+				</value>
+			</channel>
+			<channel>
+				<value modbusDataType="Float" modbusAddress="6" acquisitionUnit="kg/m3" measurementType="" name="MixtDen_WL" scaling="" status="">
+					<range lower="0" upper=""/>
+					<scaling toMax="" max="" toMin="" min=""/>
+				</value>
+			</channel>
+			<channel>
+				<value modbusDataType="Float" modbusAddress="7" acquisitionUnit="kg/s" measurementType="Mass_Per_Time" name="Mixt_q_WL" scaling="" status="" path="Path_Mixt_q_WL">
+					<range lower="0" upper=""/>
+					<scaling toMax="" max="" toMin="" min=""/>
+				</value>
+			</channel>
+			<channel>
+				<value modbusDataType="Float" modbusAddress="8" acquisitionUnit="%" measurementType="Ratio" name="MixtDriveGain_WL" scaling="" status="" path="Path_MixtDriveGain_WL">
+					<range lower="0" upper=""/>
+					<scaling toMax="" max="" toMin="" min=""/>
+				</value>
+			</channel>
+		</equipment>
+	</register>
+</modBus_Equipment_Definition>

@@ -1,0 +1,16 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Library</OutputType>
+    <TargetFrameworks>net8.0</TargetFrameworks>
+    <AssemblyName>Slb.Planck.Modbus.IModbusPackage</AssemblyName>
+    <RootNamespace>Slb.Planck.Modbus.IModbusPackage</RootNamespace>
+    <Authors>Schlumberger</Authors>
+    <Description>Slb.Planck.Modbus.IModbusPackage</Description>
+    <Company>SLB</Company>
+    <Product>Planck</Product>
+    <Copyright>Copyright © SLB 2023</Copyright>
+    <Version>1.0.0.0</Version>
+    <AssemblyVersion>1.0.0.0</AssemblyVersion>
+    <FileVersion>1.0.0.0</FileVersion>
+  </PropertyGroup>
+</Project>

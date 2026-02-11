@@ -1,0 +1,46 @@
+# For more info on HTTP files go to https://aka.ms/vs/httpfile
+
+@hostname = localhost
+@port = 12321
+@version = v2
+# URL to use when calling the service API directly
+@base_url =  http://{{hostname}}:{{port}}/api/{{version}}/modbus/configurations
+
+# URL to use when calling the service API through APIGateway
+# @base_url =  http://{{hostname}}:9301/apis/slb-acquisition-modbus/api/{{version}}/modbus/configurations
+
+# one you have a valid id you can copy it here
+@Id = fce49e00-937c-42b8-a99d-dabc6bddede8
+
+### Get all Configurations
+GET {{base_url}}
+Content-Type: application/json
+
+### Get 1 Configuration
+GET {{base_url}}/{{Id}}
+Content-Type: application/file
+
+### Create Configuration
+Post {{base_url}}
+Content-Type: application/json
+
+{
+  "Title": "my config 5",
+  "Configuration":"{\"Equipments\":[{\"Name\":\"Scanner-1\",\"ServerId\":0,\"PollRate\":1000,\"FunctionCode\":3,\"Channels\":[{\"DataType\":3,\"Address\":1,\"ChannelName\":\"Modbus.Rate.1\",\"Unit\":\"unitless\"},{\"DataType\":3,\"Address\":2,\"ChannelName\":\"Modbus.Volume.1\",\"Unit\":\"unitless\"},{\"DataType\":3,\"Address\":3,\"ChannelName\":\"Modbus.Temperature.1\",\"Unit\":\"unitless\"}]},{\"Name\":\"Scanner-2\",\"ServerId\":0,\"PollRate\":1000,\"FunctionCode\":3,\"Channels\":[{\"DataType\":16,\"Address\":4,\"ChannelName\":\"Modbus.Rate.1\",\"Unit\":\"unitless\"},{\"DataType\":16,\"Address\":6,\"ChannelName\":\"Modbus.Volume.1\",\"Unit\":\"unitless\"},{\"DataType\":16,\"Address\":8,\"ChannelName\":\"Modbus.Temperature.1\",\"Unit\":\"unitless\"}]}]}"
+}
+
+
+### Update 1 Configuration
+PUT {{base_url}}/{{Id}}
+Content-Type: application/json
+
+{
+  "id": "1234"
+}
+
+### Delete 1 Configuration
+DELETE {{base_url}}/{{Id}}
+
+
+
+

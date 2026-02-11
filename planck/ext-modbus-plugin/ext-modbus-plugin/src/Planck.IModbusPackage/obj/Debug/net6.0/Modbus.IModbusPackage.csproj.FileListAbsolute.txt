@@ -1,0 +1,10 @@
+C:\Users\OMballo\source\planck\ext-modbus-plugin\src\Planck.IModbusPackage\bin\Debug\net6.0\Slb.Planck.Modbus.IModbusPackage.deps.json
+C:\Users\OMballo\source\planck\ext-modbus-plugin\src\Planck.IModbusPackage\bin\Debug\net6.0\Slb.Planck.Modbus.IModbusPackage.dll
+C:\Users\OMballo\source\planck\ext-modbus-plugin\src\Planck.IModbusPackage\obj\Debug\net6.0\Modbus.IModbusPackage.csproj.AssemblyReference.cache
+C:\Users\OMballo\source\planck\ext-modbus-plugin\src\Planck.IModbusPackage\obj\Debug\net6.0\Modbus.IModbusPackage.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\OMballo\source\planck\ext-modbus-plugin\src\Planck.IModbusPackage\obj\Debug\net6.0\Modbus.IModbusPackage.AssemblyInfoInputs.cache
+C:\Users\OMballo\source\planck\ext-modbus-plugin\src\Planck.IModbusPackage\obj\Debug\net6.0\Modbus.IModbusPackage.AssemblyInfo.cs
+C:\Users\OMballo\source\planck\ext-modbus-plugin\src\Planck.IModbusPackage\obj\Debug\net6.0\Modbus.IModbusPackage.csproj.CoreCompileInputs.cache
+C:\Users\OMballo\source\planck\ext-modbus-plugin\src\Planck.IModbusPackage\obj\Debug\net6.0\Slb.Planck.Modbus.IModbusPackage.dll
+C:\Users\OMballo\source\planck\ext-modbus-plugin\src\Planck.IModbusPackage\obj\Debug\net6.0\refint\Slb.Planck.Modbus.IModbusPackage.dll
+C:\Users\OMballo\source\planck\ext-modbus-plugin\src\Planck.IModbusPackage\obj\Debug\net6.0\ref\Slb.Planck.Modbus.IModbusPackage.dll

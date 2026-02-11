@@ -1,0 +1,478 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>Slb.Planck.Modbus.Messages</name>
+    </assembly>
+    <members>
+        <member name="T:Slb.Planck.Modbus.Messages.CreateConfigurationRequest">
+            <summary>
+            Request to create a user configuration
+            </summary>
+        </member>
+        <member name="P:Slb.Planck.Modbus.Messages.CreateConfigurationRequest.Title">
+            <summary>
+            The configuration title
+            </summary>
+        </member>
+        <member name="P:Slb.Planck.Modbus.Messages.CreateConfigurationRequest.Configuration">
+            <summary>
+            The device configuration
+            </summary>
+        </member>
+        <member name="T:Slb.Planck.Modbus.Messages.CreateConfigurationResponse">
+            <summary>
+            Answer to a CreateConfigurationRequest
+            </summary>
+        </member>
+        <member name="P:Slb.Planck.Modbus.Messages.CreateConfigurationResponse.ConfigurationId">
+            <summary>
+            Configuration created Id
+            </summary>
+        </member>
+        <member name="T:Slb.Planck.Modbus.Messages.CreateDeviceRequest">
+            <summary>
+            Request to init a modbus device
+            </summary>
+        </member>
+        <member name="P:Slb.Planck.Modbus.Messages.CreateDeviceRequest.Name">
+            <summary>
+            Name of the device
+            </summary>
+        </member>
+        <member name="P:Slb.Planck.Modbus.Messages.CreateDeviceRequest.TcpIpAddress">
+            <summary>
+            IP Address to connect to
+            </summary>
+        </member>
+        <member name="P:Slb.Planck.Modbus.Messages.CreateDeviceRequest.Port">
+            <summary>
+            port number 
+            </summary>
+        </member>
+        <member name="T:Slb.Planck.Modbus.Messages.CreateDeviceResponse">
+            <summary>
+            Response to a CreateDeviceRequest
+            </summary>
+        </member>
+        <member name="P:Slb.Planck.Modbus.Messages.CreateDeviceResponse.device">
+            <summary>
+            The device that was created
+            </summary>
+        </member>
+        <member name="T:Slb.Planck.Modbus.Messages.DeleteConfigurationResponse">
+            <summary>
+            Answer to a Delete Configuration call
+            </summary>
+        </member>
+        <member name="T:Slb.Planck.Modbus.Messages.DeleteDeviceRequest">
+            <summary>
+            Request to delete a device
+            </summary>
+        </member>
+        <member name="P:Slb.Planck.Modbus.Messages.DeleteDeviceRequest.DeviceId">
+            <summary>
+            The device id to delete
+            </summary>
+        </member>
+        <member name="T:Slb.Planck.Modbus.Messages.DeleteDeviceResponse">
+            <summary>
+            answer to a DeleteDeviceRequest
+            </summary>
+        </member>
+        <member name="T:Slb.Planck.Modbus.Messages.GetChannelDataRequest">
+            <summary>
+            Request to get data from a device
+            </summary>
+        </member>
+        <member name="P:Slb.Planck.Modbus.Messages.GetChannelDataRequest.DeviceID">
+            <summary>
+            The device id to get data from
+            </summary>
+        </member>
+        <member name="T:Slb.Planck.Modbus.Messages.GetChannelDataResponse">
+            <summary>
+            Response to a GetChannelDataRequest
+            </summary>
+        </member>
+        <member name="P:Slb.Planck.Modbus.Messages.GetChannelDataResponse.DeviceID">
+            <summary>
+            the id of device
+            </summary>
+        </member>
+        <member name="P:Slb.Planck.Modbus.Messages.GetChannelDataResponse.ChannelData">
+            <summary>
+            the data associated with the given device
+            </summary>
+        </member>
+        <member name="T:Slb.Planck.Modbus.Messages.GetConfigurationResponse">
+            <summary>
+            Answer to a Get Configuration request
+            </summary>
+        </member>
+        <member name="P:Slb.Planck.Modbus.Messages.GetConfigurationResponse.Configuration">
+            <summary>
+            Device configuration
+            </summary>
+        </member>
+        <member name="T:Slb.Planck.Modbus.Messages.GetConfigurationsResponse">
+            <summary>
+            Answer to a get all configurations request
+            </summary>
+        </member>
+        <member name="P:Slb.Planck.Modbus.Messages.GetConfigurationsResponse.DeviceConfigurations">
+            <summary>
+            List of device configurations
+            </summary>
+        </member>
+        <member name="T:Slb.Planck.Modbus.Messages.GetDeviceResponse">
+            <summary>
+            The answer to a Get Device request
+            </summary>
+        </member>
+        <member name="P:Slb.Planck.Modbus.Messages.GetDeviceResponse.Device">
+            <summary>
+            the requested Device 
+            </summary>
+        </member>
+        <member name="T:Slb.Planck.Modbus.Messages.GetDevicesResponse">
+            <summary>
+            Response to a GetDevicesRequest
+            </summary>
+        </member>
+        <member name="P:Slb.Planck.Modbus.Messages.GetDevicesResponse.Devices">
+            <summary>
+            list of available devices
+            </summary>
+        </member>
+        <member name="T:Slb.Planck.Modbus.Messages.Objects.DataType">
+            <summary>
+            The different modbus data supported
+            </summary>
+        </member>
+        <member name="T:Slb.Planck.Modbus.Messages.Objects.Device">
+            <summary>
+            Represents a device in the Modbus system.
+            </summary>
+        </member>
+        <member name="P:Slb.Planck.Modbus.Messages.Objects.Device.Id">
+            <summary>
+            the uuid of the device
+            </summary>
+        </member>
+        <member name="P:Slb.Planck.Modbus.Messages.Objects.Device.Name">
+            <summary>
+            the Name of the device
+            </summary>
+        </member>
+        <member name="P:Slb.Planck.Modbus.Messages.Objects.Device.IpAddress">
+            <summary>
+            the TCP/IP address it is connected to
+            </summary>
+        </member>
+        <member name="P:Slb.Planck.Modbus.Messages.Objects.Device.PortNumber">
+            <summary>
+            the TCP/IP port associated with the IP address
+            </summary>
+        </member>
+        <member name="P:Slb.Planck.Modbus.Messages.Objects.Device.State">
+            <summary>
+            the current state of the device
+            </summary>
+        </member>
+        <member name="P:Slb.Planck.Modbus.Messages.Objects.Device.Configuration">
+            <summary>
+            the current state of the device
+            </summary>
+        </member>
+        <member name="M:Slb.Planck.Modbus.Messages.Objects.Device.#ctor">
+            <summary>
+            Default constructor
+            </summary>
+        </member>
+        <member name="M:Slb.Planck.Modbus.Messages.Objects.Device.#ctor(System.String,System.String,System.String,System.Int32,Slb.Planck.Modbus.Messages.Objects.DeviceState)">
+            <summary>
+            Creation constructor
+            </summary>
+        </member>
+        <member name="M:Slb.Planck.Modbus.Messages.Objects.Device.#ctor(System.String,System.String,System.String,System.Int32,Slb.Planck.Modbus.Messages.Objects.DeviceState,Slb.Planck.Modbus.Messages.Objects.ModbusConfig)">
+            <summary>
+            Creation constructor with a configuration
+            </summary>
+        </member>
+        <member name="T:Slb.Planck.Modbus.Messages.Objects.DeviceConfiguration">
+            <summary>
+            Device configuration modele
+            </summary>
+        </member>
+        <member name="P:Slb.Planck.Modbus.Messages.Objects.DeviceConfiguration.Id">
+            <summary>
+            Id device configuration
+            </summary>
+        </member>
+        <member name="P:Slb.Planck.Modbus.Messages.Objects.DeviceConfiguration.UserName">
+            <summary>
+            Gets or sets the username associated with the mapping configuration.
+            </summary>
+        </member>
+        <member name="P:Slb.Planck.Modbus.Messages.Objects.DeviceConfiguration.Title">
+            <summary>
+            Gets or sets the title of the mapping configuration.
+            </summary>
+        </member>
+        <member name="P:Slb.Planck.Modbus.Messages.Objects.DeviceConfiguration.Configuration">
+            <summary>
+            the current state of the device
+            </summary>
+        </member>
+        <member name="P:Slb.Planck.Modbus.Messages.Objects.DeviceConfiguration.CreatedAt">
+            <summary>
+            Gets the creation date .
+            </summary>
+        </member>
+        <member name="M:Slb.Planck.Modbus.Messages.Objects.DeviceConfiguration.#ctor">
+            <summary>
+            Default constructor
+            </summary>
+        </member>
+        <member name="M:Slb.Planck.Modbus.Messages.Objects.DeviceConfiguration.#ctor(System.String,System.String,System.String,System.String,System.DateTimeOffset)">
+            <summary>
+            Initialization constructor
+            </summary>
+            <param name="id"></param>
+            <param name="userName"></param>
+            <param name="title"></param>
+            <param name="configuration"></param>
+            <param name="createdAt"></param>
+        </member>
+        <member name="T:Slb.Planck.Modbus.Messages.Objects.DeviceState">
+            <summary>
+            the different states a device can be in
+            </summary>
+        </member>
+        <member name="F:Slb.Planck.Modbus.Messages.Objects.DeviceState.Draft">
+            <summary>
+            the device has been created and contains no configuration
+            </summary>
+        </member>
+        <member name="F:Slb.Planck.Modbus.Messages.Objects.DeviceState.Ready">
+            <summary>
+            the device does nothing but is ready to work
+            </summary>
+        </member>
+        <member name="F:Slb.Planck.Modbus.Messages.Objects.DeviceState.Running">
+            <summary>
+            the device is working
+            </summary>
+        </member>
+        <member name="F:Slb.Planck.Modbus.Messages.Objects.DeviceState.Error">
+            <summary>
+            the device encountered an error
+            </summary>
+        </member>
+        <member name="T:Slb.Planck.Modbus.Messages.Objects.FunctionCode">
+            <summary>
+            the different modbus function supported
+            </summary>
+        </member>
+        <member name="F:Slb.Planck.Modbus.Messages.Objects.FunctionCode.Coil">
+            <summary>
+            coil
+            </summary>
+        </member>
+        <member name="F:Slb.Planck.Modbus.Messages.Objects.FunctionCode.Discrete">
+            <summary>
+            discrete
+            </summary>
+        </member>
+        <member name="F:Slb.Planck.Modbus.Messages.Objects.FunctionCode.Holding">
+            <summary>
+            holding
+            </summary>
+        </member>
+        <member name="F:Slb.Planck.Modbus.Messages.Objects.FunctionCode.Input">
+            <summary>
+            input
+            </summary>
+        </member>
+        <member name="T:Slb.Planck.Modbus.Messages.Objects.ModbusChannel">
+            <summary>
+            Representation of a Modbus Channel within and ModbusEquipment
+            </summary>
+        </member>
+        <member name="P:Slb.Planck.Modbus.Messages.Objects.ModbusChannel.DataType">
+            <summary>
+            type of modbus data
+            </summary>
+        </member>
+        <member name="P:Slb.Planck.Modbus.Messages.Objects.ModbusChannel.Address">
+            <summary>
+            register address in the modbus map
+            </summary>
+        </member>
+        <member name="P:Slb.Planck.Modbus.Messages.Objects.ModbusChannel.ChannelName">
+            <summary>
+            the drillops channel name for data storage
+            </summary>
+        </member>
+        <member name="P:Slb.Planck.Modbus.Messages.Objects.ModbusChannel.Unit">
+            <summary>
+            unit associated wit the data read
+            </summary>
+        </member>
+        <member name="T:Slb.Planck.Modbus.Messages.Objects.ModbusChannelData">
+            <summary>
+            Information about the last data point acquired
+            </summary>
+            <param name="ChannelName">Name of the OSDD Channel</param>
+            <param name="Time">The time  for the value</param>
+            <param name="Value">The value</param>
+            <param name="Unit">The unit of the value</param>
+        </member>
+        <member name="M:Slb.Planck.Modbus.Messages.Objects.ModbusChannelData.#ctor(System.String,System.DateTime,System.Double,System.String)">
+            <summary>
+            Information about the last data point acquired
+            </summary>
+            <param name="ChannelName">Name of the OSDD Channel</param>
+            <param name="Time">The time  for the value</param>
+            <param name="Value">The value</param>
+            <param name="Unit">The unit of the value</param>
+        </member>
+        <member name="P:Slb.Planck.Modbus.Messages.Objects.ModbusChannelData.ChannelName">
+            <summary>Name of the OSDD Channel</summary>
+        </member>
+        <member name="P:Slb.Planck.Modbus.Messages.Objects.ModbusChannelData.Time">
+            <summary>The time  for the value</summary>
+        </member>
+        <member name="P:Slb.Planck.Modbus.Messages.Objects.ModbusChannelData.Value">
+            <summary>The value</summary>
+        </member>
+        <member name="P:Slb.Planck.Modbus.Messages.Objects.ModbusChannelData.Unit">
+            <summary>The unit of the value</summary>
+        </member>
+        <member name="T:Slb.Planck.Modbus.Messages.Objects.ModbusConfig">
+            <summary>
+            Configuration for a Modbus device
+            </summary>
+        </member>
+        <member name="P:Slb.Planck.Modbus.Messages.Objects.ModbusConfig.Version">
+            <summary>
+            version for storage and retrieval
+            </summary>
+        </member>
+        <member name="P:Slb.Planck.Modbus.Messages.Objects.ModbusConfig.Equipments">
+            <summary>
+            a list of Equipments
+            </summary>
+        </member>
+        <member name="M:Slb.Planck.Modbus.Messages.Objects.ModbusConfig.#ctor">
+            <summary>
+            default creation
+            </summary>
+        </member>
+        <member name="T:Slb.Planck.Modbus.Messages.Objects.ModbusEquipment">
+            <summary>
+            an Equipment witih a ModbusConfig
+            </summary>
+        </member>
+        <member name="P:Slb.Planck.Modbus.Messages.Objects.ModbusEquipment.Name">
+            <summary>
+            Friendly name of the equipment
+            </summary>
+        </member>
+        <member name="P:Slb.Planck.Modbus.Messages.Objects.ModbusEquipment.ServerId">
+            <summary>
+            Modbus Slave ID
+            </summary>
+        </member>
+        <member name="P:Slb.Planck.Modbus.Messages.Objects.ModbusEquipment.PollRate">
+            <summary>
+            pool rate in milli seconds for all ModbusChannel
+            </summary>
+        </member>
+        <member name="P:Slb.Planck.Modbus.Messages.Objects.ModbusEquipment.FunctionCode">
+            <summary>
+            modbus function for the read operation
+            </summary>
+        </member>
+        <member name="P:Slb.Planck.Modbus.Messages.Objects.ModbusEquipment.Channels">
+            <summary>
+            list of channels for the read operation
+            </summary>
+        </member>
+        <member name="T:Slb.Planck.Modbus.Messages.StartRequest">
+            <summary>
+            Request to start an acquisition
+            </summary>
+        </member>
+        <member name="P:Slb.Planck.Modbus.Messages.StartRequest.DeviceId">
+            <summary>
+            the id of device to start
+            </summary>  
+        </member>
+        <member name="T:Slb.Planck.Modbus.Messages.StartResponse">
+            <summary>
+            Answer to a StartRequest
+            </summary>
+        </member>
+        <member name="P:Slb.Planck.Modbus.Messages.StartResponse.Result">
+            <summary>
+            true is the start was successful
+            </summary>
+        </member>
+        <member name="T:Slb.Planck.Modbus.Messages.StopRequest">
+            <summary>
+            Request to stop modbus acquisition
+            </summary>
+        </member>
+        <member name="P:Slb.Planck.Modbus.Messages.StopRequest.DeviceId">
+            <summary>
+            id of the device to stop
+            </summary>
+        </member>
+        <member name="T:Slb.Planck.Modbus.Messages.StopResponse">
+            <summary>
+            Anwser to a StartRequest    
+            </summary>
+        </member>
+        <member name="P:Slb.Planck.Modbus.Messages.StopResponse.Result">
+            <summary>
+            true is the stop was successful
+            </summary>
+        </member>
+        <member name="T:Slb.Planck.Modbus.Messages.UpdateConfigurationRequest">
+            <summary>
+            Request to update a user configuration
+            </summary>
+        </member>
+        <member name="P:Slb.Planck.Modbus.Messages.UpdateConfigurationRequest.Id">
+            <summary>
+            a name that identify the configuration.
+            </summary>
+        </member>
+        <member name="T:Slb.Planck.Modbus.Messages.UpdateConfigurationResponse">
+            <summary>
+            answer to a UpdateConfigurationRequest
+            </summary>
+        </member>
+        <member name="T:Slb.Planck.Modbus.Messages.UpdateDeviceRequest">
+            <summary>
+            Update a device
+            </summary>
+        </member>
+        <member name="P:Slb.Planck.Modbus.Messages.UpdateDeviceRequest.Device">
+            <summary>
+            the requested Device 
+            </summary>
+        </member>
+        <member name="T:Slb.Planck.Modbus.Messages.UpdateDeviceResponse">
+            <summary>
+            Update device response
+            </summary>
+        </member>
+        <member name="P:Slb.Planck.Modbus.Messages.UpdateDeviceResponse.Device">
+            <summary>
+            Update device object
+            </summary>
+        </member>
+    </members>
+</doc>

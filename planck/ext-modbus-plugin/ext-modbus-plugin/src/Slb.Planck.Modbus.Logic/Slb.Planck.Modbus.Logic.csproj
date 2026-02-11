@@ -1,0 +1,36 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <AssemblyName>Slb.Planck.Modbus.Logic</AssemblyName>
+    <RootNamespace>Slb.Planck.Modbus.Logic</RootNamespace>
+    <Authors>Schlumberger</Authors>
+    <Description>Slb.Planck.Modbus.Logic</Description>
+    <Company>SLB</Company>
+    <Product>Planck</Product>
+    <Copyright>Copyright © SLB 2023</Copyright>
+    <Version>1.0.0.0</Version>
+    <AssemblyVersion>1.0.0.0</AssemblyVersion>
+    <FileVersion>1.0.0.0</FileVersion>
+    <ImplicitUsings>disable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="System.Interactive" Version="6.0.1" />
+    <PackageReference Include="System.Interactive.Async" Version="6.0.1" />
+    <PackageReference Include="System.IO.Abstractions" Version="17.0.3" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Slb.Planck.Core.Common.Library" Version="34.9.11" />
+    <PackageReference Include="Slb.Planck.Extensions.Application.Library" Version="35.31.3" />
+    <PackageReference Include="Slb.Planck.Apis.Businesses.Client" Version="35.1.54" />
+    <PackageReference Include="Slb.Planck.Apis.TimeData.Client" Version="35.1.17" />
+    <PackageReference Include="Slb.Planck.Core.TimeData.Messages" Version="35.1.17" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Modbus.Repository\Modbus.Repository.csproj" />
+    <ProjectReference Include="..\Planck.ModbusDriver\Modbus.ModbusDriver.csproj" />
+    <ProjectReference Include="..\Slb.Planck.Modbus.Message\Slb.Planck.Modbus.Messages.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Slb.Planck.Modbus.Logic.UnitTest" />
+  </ItemGroup>
+</Project>

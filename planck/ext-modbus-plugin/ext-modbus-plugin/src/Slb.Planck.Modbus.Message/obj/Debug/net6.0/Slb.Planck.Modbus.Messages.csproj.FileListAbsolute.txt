@@ -1,0 +1,15 @@
+C:\Users\OMballo\source\planck\ext-modbus-plugin\src\Slb.Planck.Modbus.Message\bin\Debug\net6.0\Slb.Planck.Modbus.Messages.deps.json
+C:\Users\OMballo\source\planck\ext-modbus-plugin\src\Slb.Planck.Modbus.Message\bin\Debug\net6.0\Slb.Planck.Modbus.Messages.dll
+C:\Users\OMballo\source\planck\ext-modbus-plugin\src\Slb.Planck.Modbus.Message\bin\Debug\net6.0\Slb.Planck.Modbus.Messages.xml
+C:\Users\OMballo\source\planck\ext-modbus-plugin\src\Slb.Planck.Modbus.Message\bin\Debug\net6.0\Slb.Planck.Modbus.Repository.dll
+C:\Users\OMballo\source\planck\ext-modbus-plugin\src\Slb.Planck.Modbus.Message\bin\Debug\net6.0\Slb.Planck.Modbus.Repository.xml
+C:\Users\OMballo\source\planck\ext-modbus-plugin\src\Slb.Planck.Modbus.Message\obj\Debug\net6.0\Slb.Planck.Modbus.Messages.csproj.AssemblyReference.cache
+C:\Users\OMballo\source\planck\ext-modbus-plugin\src\Slb.Planck.Modbus.Message\obj\Debug\net6.0\Slb.Planck.Modbus.Messages.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\OMballo\source\planck\ext-modbus-plugin\src\Slb.Planck.Modbus.Message\obj\Debug\net6.0\Slb.Planck.Modbus.Messages.AssemblyInfoInputs.cache
+C:\Users\OMballo\source\planck\ext-modbus-plugin\src\Slb.Planck.Modbus.Message\obj\Debug\net6.0\Slb.Planck.Modbus.Messages.AssemblyInfo.cs
+C:\Users\OMballo\source\planck\ext-modbus-plugin\src\Slb.Planck.Modbus.Message\obj\Debug\net6.0\Slb.Planck.Modbus.Messages.csproj.CoreCompileInputs.cache
+C:\Users\OMballo\source\planck\ext-modbus-plugin\src\Slb.Planck.Modbus.Message\obj\Debug\net6.0\Slb.Planck.Modbus.Messages.csproj.CopyComplete
+C:\Users\OMballo\source\planck\ext-modbus-plugin\src\Slb.Planck.Modbus.Message\obj\Debug\net6.0\Slb.Planck.Modbus.Messages.dll
+C:\Users\OMballo\source\planck\ext-modbus-plugin\src\Slb.Planck.Modbus.Message\obj\Debug\net6.0\refint\Slb.Planck.Modbus.Messages.dll
+C:\Users\OMballo\source\planck\ext-modbus-plugin\src\Slb.Planck.Modbus.Message\obj\Debug\net6.0\Slb.Planck.Modbus.Messages.xml
+C:\Users\OMballo\source\planck\ext-modbus-plugin\src\Slb.Planck.Modbus.Message\obj\Debug\net6.0\ref\Slb.Planck.Modbus.Messages.dll

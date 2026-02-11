@@ -1,0 +1,24 @@
+{
+  "profiles": {
+    "ModbusPlugin(Dev)": {
+      "commandName": "Executable",
+      "executablePath": "$(TargetPath)\\..\\$(TargetName).exe",
+      "commandLineArgs": "--httpPort=12321",
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development"
+      }
+    },
+    "WSL": {
+      "commandName": "WSL2",
+      "distributionName": ""
+    },
+    "ModbusPlugin(Prod)": {
+      "commandName": "Executable",
+      "executablePath": "$(TargetPath)\\..\\$(TargetName).exe",
+      "commandLineArgs": "--httpPort=12321",
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Production"
+      }
+    }
+  }
+}

@@ -1,0 +1,37 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Library</OutputType>
+    <TargetFrameworks>net8.0</TargetFrameworks>
+    <Authors>Schlumberger</Authors>
+    <AssemblyName>Slb.Planck.Modbus.ModbusDriver</AssemblyName>
+    <RootNamespace>Slb.Planck.Modbus.ModbusDriver</RootNamespace>
+    <Description>Slb.Planck.Modbus.ModbusDriver</Description>
+    <Company>SLB</Company>
+    <Product>Planck</Product>
+    <Copyright>Copyright © SLB 2023</Copyright>
+    <Version>1.0.0.0</Version>
+    <AssemblyVersion>1.0.0.0</AssemblyVersion>
+    <FileVersion>1.0.0.0</FileVersion>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="System.IO.Ports" Version="8.0.0" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="NModbus" Version="3.0.81" />
+    <PackageReference Include="NModbus.Serial" Version="3.0.81" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Slb.Planck.Core.Logging.Abstractions.Library" Version="35.31.0" />
+  </ItemGroup>
+  <ItemGroup>
+    <Service Include="{508349B6-6B84-4DF5-91F0-309BEEBAD82D}" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Data\ModBus_Equipment_Definition.xsd">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Planck.IModbusPackage\Modbus.IModbusPackage.csproj" />
+  </ItemGroup>
+</Project>

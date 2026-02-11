@@ -1,0 +1,13 @@
+C:\Users\OMballo\source\planck\ext-modbus-plugin\src\Planck.ModbusDriver\bin\Debug\net6.0\Data\ModBus_Equipment_Definition.xsd
+C:\Users\OMballo\source\planck\ext-modbus-plugin\src\Planck.ModbusDriver\bin\Debug\net6.0\Slb.Planck.Modbus.ModbusDriver.deps.json
+C:\Users\OMballo\source\planck\ext-modbus-plugin\src\Planck.ModbusDriver\bin\Debug\net6.0\Slb.Planck.Modbus.ModbusDriver.dll
+C:\Users\OMballo\source\planck\ext-modbus-plugin\src\Planck.ModbusDriver\bin\Debug\net6.0\Slb.Planck.Modbus.IModbusPackage.dll
+C:\Users\OMballo\source\planck\ext-modbus-plugin\src\Planck.ModbusDriver\obj\Debug\net6.0\Modbus.ModbusDriver.csproj.AssemblyReference.cache
+C:\Users\OMballo\source\planck\ext-modbus-plugin\src\Planck.ModbusDriver\obj\Debug\net6.0\Modbus.ModbusDriver.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\OMballo\source\planck\ext-modbus-plugin\src\Planck.ModbusDriver\obj\Debug\net6.0\Modbus.ModbusDriver.AssemblyInfoInputs.cache
+C:\Users\OMballo\source\planck\ext-modbus-plugin\src\Planck.ModbusDriver\obj\Debug\net6.0\Modbus.ModbusDriver.AssemblyInfo.cs
+C:\Users\OMballo\source\planck\ext-modbus-plugin\src\Planck.ModbusDriver\obj\Debug\net6.0\Modbus.ModbusDriver.csproj.CoreCompileInputs.cache
+C:\Users\OMballo\source\planck\ext-modbus-plugin\src\Planck.ModbusDriver\obj\Debug\net6.0\Modbus.ModbusDriver.csproj.CopyComplete
+C:\Users\OMballo\source\planck\ext-modbus-plugin\src\Planck.ModbusDriver\obj\Debug\net6.0\Slb.Planck.Modbus.ModbusDriver.dll
+C:\Users\OMballo\source\planck\ext-modbus-plugin\src\Planck.ModbusDriver\obj\Debug\net6.0\refint\Slb.Planck.Modbus.ModbusDriver.dll
+C:\Users\OMballo\source\planck\ext-modbus-plugin\src\Planck.ModbusDriver\obj\Debug\net6.0\ref\Slb.Planck.Modbus.ModbusDriver.dll

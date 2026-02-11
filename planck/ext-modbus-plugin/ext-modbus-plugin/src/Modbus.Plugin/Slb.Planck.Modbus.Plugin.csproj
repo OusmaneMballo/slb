@@ -1,0 +1,84 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>Slb.Planck.Modbus.Plugin</AssemblyName>
+    <RootNamespace>Slb.Planck.Modbus</RootNamespace>
+    <TargetFramework>net8.0</TargetFramework>
+    <Platforms>AnyCPU</Platforms>
+    <GenerateDocumentationFile>True</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);1591</NoWarn>
+    <Authors>Schlumberger</Authors>
+    <Description>Modbus Plugin</Description>
+    <Company>SLB</Company>
+    <Product>Planck</Product>
+    <Copyright>Copyright © SLB 2023</Copyright>
+    <Version>1.0.0.0</Version>
+    <AssemblyVersion>1.0.0.0</AssemblyVersion>
+    <FileVersion>1.0.0.0</FileVersion>
+  </PropertyGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="8.0.8">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="Slb.Planck.Core.UnitConverter.Library" Version="35.6.9" />
+    <PackageReference Include="Slb.Planck.Extensions.Application.Library" Version="35.31.3">
+      <TreatAsUsed>true</TreatAsUsed>
+    </PackageReference>
+    <PackageReference Include="Slb.Planck.HealthMonitoring.Library" Version="35.8.3" />
+    <PackageReference Include="Slb.Planck.Apis.Businesses.Client" Version="35.1.54" />
+    <PackageReference Include="Slb.Planck.Apis.ChannelCatalog.Client" Version="35.1.11" />
+    <PackageReference Include="Slb.Planck.Apis.TimeData.Client" Version="35.1.17" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Update="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <None Update="appsettings.Development.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="appsettings.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="manifest.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="README.md">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Update="Properties\Resources.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <_CopyItems Include="..\..\web\dist\apps\web-plugin\**\*.*" />
+    <Content Include="@(_CopyItems)" Link="ui\%(RecursiveDir)%(Filename)%(Extension)">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Include additional files that should be analyzed by the SonarScanner for MSBuild -->
+    <None Include="..\..\web\**\*.ts">
+      <!-- Don't show the items in the Solution Explorer -->
+      <Visible>False</Visible>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Modbus.Repository\Modbus.Repository.csproj" />
+    <ProjectReference Include="..\Slb.Planck.Modbus.Logic\Slb.Planck.Modbus.Logic.csproj" />
+    <ProjectReference Include="..\Slb.Planck.Modbus.Message\Slb.Planck.Modbus.Messages.csproj" />
+  </ItemGroup>
+  <Target Name="EnsureUIFolder" AfterTargets="Build">
+    <MakeDir Directories="$(OutDir)ui" />
+  </Target>
+</Project>

@@ -1,0 +1,20 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <AssemblyName>Slb.Planck.Modbus.Messages</AssemblyName>
+    <RootNamespace>Slb.Planck.Modbus.Messages</RootNamespace>
+    <PackageId>Slb.Planck.Modbus.Messages</PackageId>
+    <Authors>Schlumberger</Authors>
+    <Company>SLB</Company>
+    <Product>Planck</Product>
+    <Copyright>Copyright © SLB 2023</Copyright>
+    <Version>1.0.0.0</Version>
+    <FileVersion>1.0.0.0</FileVersion>
+    <AssemblyVersion>1.0.0.0</AssemblyVersion>
+    <Description>Slb.Planck.Modbus.Messages</Description>
+    <GenerateDocumentationFile>True</GenerateDocumentationFile>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Modbus.Repository\Modbus.Repository.csproj" />
+  </ItemGroup>
+</Project>

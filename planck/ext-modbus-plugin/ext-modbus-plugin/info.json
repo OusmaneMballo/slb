@@ -1,0 +1,8 @@
+{
+    "serviceName": "Slb.Planck.Modbus.Plugin",
+    "ProjectType": "aspnetcoreapp",
+    "choco": "standard",
+    "unitTestDlls": "*",
+    "MSBuildVersion": "17",
+    "version": "{{release}}.3.2"
+}

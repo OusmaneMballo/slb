@@ -1,0 +1,46 @@
+{
+    "schemaVersion": "2",
+    "id": "slb-acquisition-modbus",
+    "name": "Modbus Acquisition",
+    "version": "{{version}}",
+    "date": "{{date}}",
+    "publisher": "SLB",
+    "description": "acquisition plugin for modbus protocol",
+    "icon": "data:image/png;base64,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",
+    "tags": [
+        "acquisition",
+        "modbus"
+    ],
+    "implements": [],
+    "deploymentTargets": [
+        "drillops:23.11.0",
+        "heisenberg:23.11.0"
+    ],
+    "entryPoint": "Slb.Planck.Modbus.Plugin.exe",
+    "features": {
+        "page:modbus-sources": {
+            "name": "Modbus Source Page",
+            "description": "Enables access to \"Modbus Source\" page",
+            "targetApplication": "setup"
+        }
+    },
+    "ui": {
+        "home": "/ui",
+        "modules": [
+            {
+                "name": "slb-acquisition-modbus",
+                "target": "setup/modbus",
+                "entry": "remoteEntry.mjs",
+                "parts": {
+                    "modbus": {
+                        "path": "modbus-sources",
+                        "name": "Modbus Source",
+                        "icon": "signal-manager",
+                        "featureId": "page:modbus-sources",
+                        "displayOrder": 36
+                    }
+                }
+            }
+        ]
+    }
+}

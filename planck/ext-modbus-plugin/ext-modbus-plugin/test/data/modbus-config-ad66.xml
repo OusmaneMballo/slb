@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<modBus_Equipment_Definition date="string" encodingType="text" version="1.0" xsi:noNamespaceSchemaLocation="ModBus_Equipment_Definition.xsd" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+	<register slaveId="1" length="9" startAddress="0" modbusFunctionCode="holding" pollRate="1000" phase="0">
+		<equipment serialNumber="1" name="Scanner-1" version="1.0" type="FlowMeter" status="no">
+			<channel>
+				<value modbusDataType="Int16SB" modbusAddress="1" acquisitionUnit="m3/s" measurementType="PerDayGasFlowrate" name="Coriolis.GFO" scaling="" status="">
+					<range lower="0" upper=""/>
+					<scaling toMax="" max="" toMin="" min=""/>
+				</value>
+			</channel>
+			<channel>
+				<value modbusDataType="Int16SB" modbusAddress="2" acquisitionUnit="m3" measurementType="LiquidProductionVolume" name="CementUnit_1.VOLCUM" scaling="" status="">
+					<range lower="0" upper=""/>
+					<scaling toMax="" max="" toMin="" min=""/>
+				</value>
+			</channel>
+			<channel>
+				<value modbusDataType="Int16SB" modbusAddress="3" acquisitionUnit="K" measurementType="Temperature" name="Coriolis.TMP" scaling="" status="">
+					<range lower="0" upper=""/>
+					<scaling toMax="" max="" toMin="" min=""/>
+				</value>
+			</channel>
+			<channel>
+				<value modbusDataType="Int16SB" modbusAddress="4" acquisitionUnit="K" measurementType="Temperature" name="Coriolis.CustomChannelTest" scaling="" status="">
+					<range lower="0" upper=""/>
+					<scaling toMax="" max="" toMin="" min=""/>
+				</value>
+			</channel>
+		</equipment>
+	</register>
+</modBus_Equipment_Definition>

@@ -1,0 +1,388 @@
+{
+  "format": 1,
+  "restore": {
+    "C:\\Users\\OMballo\\source\\planck\\ext-modbus-plugin\\src\\Slb.Planck.Connect.ExtensionLib\\Slb.Planck.Connect.ExtensionLib.csproj": {}
+  },
+  "projects": {
+    "C:\\Users\\OMballo\\source\\planck\\ext-modbus-plugin\\src\\Planck.IModbusPackage\\Modbus.IModbusPackage.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "C:\\Users\\OMballo\\source\\planck\\ext-modbus-plugin\\src\\Planck.IModbusPackage\\Modbus.IModbusPackage.csproj",
+        "projectName": "Slb.Planck.Modbus.IModbusPackage",
+        "projectPath": "C:\\Users\\OMballo\\source\\planck\\ext-modbus-plugin\\src\\Planck.IModbusPackage\\Modbus.IModbusPackage.csproj",
+        "packagesPath": "C:\\Users\\OMballo\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\OMballo\\source\\planck\\ext-modbus-plugin\\src\\Planck.IModbusPackage\\obj\\",
+        "projectStyle": "PackageReference",
+        "crossTargeting": true,
+        "fallbackFolders": [
+          "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
+        ],
+        "configFilePaths": [
+          "C:\\Users\\OMballo\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
+        ],
+        "originalTargetFrameworks": [
+          "net6.0"
+        ],
+        "sources": {
+          "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+          "C:\\Program Files\\dotnet\\library-packs": {},
+          "https://api.nuget.org/v3/index.json": {},
+          "https://us2204aartd.jfrog.io/artifactory/api/nuget/nuget-dev-local": {},
+          "https://www.nuget.org/api/v2": {}
+        },
+        "frameworks": {
+          "net6.0": {
+            "targetAlias": "net6.0",
+            "projectReferences": {}
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        }
+      },
+      "frameworks": {
+        "net6.0": {
+          "targetAlias": "net6.0",
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\7.0.302\\RuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "C:\\Users\\OMballo\\source\\planck\\ext-modbus-plugin\\src\\Planck.ModbusDriver\\Modbus.ModbusDriver.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "C:\\Users\\OMballo\\source\\planck\\ext-modbus-plugin\\src\\Planck.ModbusDriver\\Modbus.ModbusDriver.csproj",
+        "projectName": "Slb.Planck.Modbus.ModbusDriver",
+        "projectPath": "C:\\Users\\OMballo\\source\\planck\\ext-modbus-plugin\\src\\Planck.ModbusDriver\\Modbus.ModbusDriver.csproj",
+        "packagesPath": "C:\\Users\\OMballo\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\OMballo\\source\\planck\\ext-modbus-plugin\\src\\Planck.ModbusDriver\\obj\\",
+        "projectStyle": "PackageReference",
+        "crossTargeting": true,
+        "fallbackFolders": [
+          "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
+        ],
+        "configFilePaths": [
+          "C:\\Users\\OMballo\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
+        ],
+        "originalTargetFrameworks": [
+          "net6.0"
+        ],
+        "sources": {
+          "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+          "C:\\Program Files\\dotnet\\library-packs": {},
+          "https://api.nuget.org/v3/index.json": {},
+          "https://us2204aartd.jfrog.io/artifactory/api/nuget/nuget-dev-local": {},
+          "https://www.nuget.org/api/v2": {}
+        },
+        "frameworks": {
+          "net6.0": {
+            "targetAlias": "net6.0",
+            "projectReferences": {
+              "C:\\Users\\OMballo\\source\\planck\\ext-modbus-plugin\\src\\Planck.IModbusPackage\\Modbus.IModbusPackage.csproj": {
+                "projectPath": "C:\\Users\\OMballo\\source\\planck\\ext-modbus-plugin\\src\\Planck.IModbusPackage\\Modbus.IModbusPackage.csproj"
+              },
+              "C:\\Users\\OMballo\\source\\planck\\ext-modbus-plugin\\src\\Planck.NModbus\\Modbus.NModbus.csproj": {
+                "projectPath": "C:\\Users\\OMballo\\source\\planck\\ext-modbus-plugin\\src\\Planck.NModbus\\Modbus.NModbus.csproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        }
+      },
+      "frameworks": {
+        "net6.0": {
+          "targetAlias": "net6.0",
+          "dependencies": {
+            "Slb.Planck.Core.Logging.Abstractions.Library": {
+              "target": "Package",
+              "version": "[34.28.2, )"
+            },
+            "System.IO.Ports": {
+              "target": "Package",
+              "version": "[7.0.0, )"
+            }
+          },
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\7.0.302\\RuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "C:\\Users\\OMballo\\source\\planck\\ext-modbus-plugin\\src\\Planck.NModbus\\Modbus.NModbus.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "C:\\Users\\OMballo\\source\\planck\\ext-modbus-plugin\\src\\Planck.NModbus\\Modbus.NModbus.csproj",
+        "projectName": "Slb.Planck.Modbus.NModbus",
+        "projectPath": "C:\\Users\\OMballo\\source\\planck\\ext-modbus-plugin\\src\\Planck.NModbus\\Modbus.NModbus.csproj",
+        "packagesPath": "C:\\Users\\OMballo\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\OMballo\\source\\planck\\ext-modbus-plugin\\src\\Planck.NModbus\\obj\\",
+        "projectStyle": "PackageReference",
+        "crossTargeting": true,
+        "fallbackFolders": [
+          "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
+        ],
+        "configFilePaths": [
+          "C:\\Users\\OMballo\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
+        ],
+        "originalTargetFrameworks": [
+          "net6"
+        ],
+        "sources": {
+          "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+          "C:\\Program Files\\dotnet\\library-packs": {},
+          "https://api.nuget.org/v3/index.json": {},
+          "https://us2204aartd.jfrog.io/artifactory/api/nuget/nuget-dev-local": {},
+          "https://www.nuget.org/api/v2": {}
+        },
+        "frameworks": {
+          "net6.0": {
+            "targetAlias": "net6",
+            "projectReferences": {}
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        }
+      },
+      "frameworks": {
+        "net6.0": {
+          "targetAlias": "net6",
+          "dependencies": {
+            "System.IO.Ports": {
+              "target": "Package",
+              "version": "[7.0.0, )"
+            }
+          },
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\7.0.302\\RuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "C:\\Users\\OMballo\\source\\planck\\ext-modbus-plugin\\src\\Slb.Planck.Connect.ExtensionLib\\Slb.Planck.Connect.ExtensionLib.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "C:\\Users\\OMballo\\source\\planck\\ext-modbus-plugin\\src\\Slb.Planck.Connect.ExtensionLib\\Slb.Planck.Connect.ExtensionLib.csproj",
+        "projectName": "Slb.Planck.Connect.ExtensionLib",
+        "projectPath": "C:\\Users\\OMballo\\source\\planck\\ext-modbus-plugin\\src\\Slb.Planck.Connect.ExtensionLib\\Slb.Planck.Connect.ExtensionLib.csproj",
+        "packagesPath": "C:\\Users\\OMballo\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\OMballo\\source\\planck\\ext-modbus-plugin\\src\\Slb.Planck.Connect.ExtensionLib\\obj\\",
+        "projectStyle": "PackageReference",
+        "fallbackFolders": [
+          "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
+        ],
+        "configFilePaths": [
+          "C:\\Users\\OMballo\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
+        ],
+        "originalTargetFrameworks": [
+          "net6.0"
+        ],
+        "sources": {
+          "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+          "C:\\Program Files\\dotnet\\library-packs": {},
+          "https://api.nuget.org/v3/index.json": {},
+          "https://us2204aartd.jfrog.io/artifactory/api/nuget/nuget-dev-local": {},
+          "https://www.nuget.org/api/v2": {}
+        },
+        "frameworks": {
+          "net6.0": {
+            "targetAlias": "net6.0",
+            "projectReferences": {
+              "C:\\Users\\OMballo\\source\\planck\\ext-modbus-plugin\\src\\Planck.ModbusDriver\\Modbus.ModbusDriver.csproj": {
+                "projectPath": "C:\\Users\\OMballo\\source\\planck\\ext-modbus-plugin\\src\\Planck.ModbusDriver\\Modbus.ModbusDriver.csproj"
+              },
+              "C:\\Users\\OMballo\\source\\planck\\ext-modbus-plugin\\src\\Slb.Planck.Modbus.Message\\Slb.Planck.Modbus.Messages.csproj": {
+                "projectPath": "C:\\Users\\OMballo\\source\\planck\\ext-modbus-plugin\\src\\Slb.Planck.Modbus.Message\\Slb.Planck.Modbus.Messages.csproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        }
+      },
+      "frameworks": {
+        "net6.0": {
+          "targetAlias": "net6.0",
+          "dependencies": {
+            "Slb.Planck.Apis.Businesses.Client": {
+              "target": "Package",
+              "version": "[34.1.47, )"
+            },
+            "Slb.Planck.Apis.ChannelCatalog.Client": {
+              "target": "Package",
+              "version": "[34.1.7, )"
+            },
+            "Slb.Planck.Apis.TimeData.Client": {
+              "target": "Package",
+              "version": "[34.1.11, )"
+            },
+            "Slb.Planck.Core.Businesses.Messages": {
+              "target": "Package",
+              "version": "[34.1.47, )"
+            },
+            "Slb.Planck.Core.Common.Library": {
+              "target": "Package",
+              "version": "[33.9.10, )"
+            },
+            "Slb.Planck.Core.Logging.Abstractions.Library": {
+              "target": "Package",
+              "version": "[34.28.2, )"
+            },
+            "Slb.Planck.Core.TimeData.Messages": {
+              "target": "Package",
+              "version": "[34.1.11, )"
+            },
+            "Slb.Planck.Extensions.Application.Library": {
+              "target": "Package",
+              "version": "[34.28.2, )"
+            }
+          },
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.AspNetCore.App": {
+              "privateAssets": "none"
+            },
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\7.0.302\\RuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "C:\\Users\\OMballo\\source\\planck\\ext-modbus-plugin\\src\\Slb.Planck.Modbus.Message\\Slb.Planck.Modbus.Messages.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "C:\\Users\\OMballo\\source\\planck\\ext-modbus-plugin\\src\\Slb.Planck.Modbus.Message\\Slb.Planck.Modbus.Messages.csproj",
+        "projectName": "Slb.Planck.Modbus.Messages",
+        "projectPath": "C:\\Users\\OMballo\\source\\planck\\ext-modbus-plugin\\src\\Slb.Planck.Modbus.Message\\Slb.Planck.Modbus.Messages.csproj",
+        "packagesPath": "C:\\Users\\OMballo\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\OMballo\\source\\planck\\ext-modbus-plugin\\src\\Slb.Planck.Modbus.Message\\obj\\",
+        "projectStyle": "PackageReference",
+        "fallbackFolders": [
+          "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
+        ],
+        "configFilePaths": [
+          "C:\\Users\\OMballo\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
+        ],
+        "originalTargetFrameworks": [
+          "net6.0"
+        ],
+        "sources": {
+          "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+          "C:\\Program Files\\dotnet\\library-packs": {},
+          "https://api.nuget.org/v3/index.json": {},
+          "https://us2204aartd.jfrog.io/artifactory/api/nuget/nuget-dev-local": {},
+          "https://www.nuget.org/api/v2": {}
+        },
+        "frameworks": {
+          "net6.0": {
+            "targetAlias": "net6.0",
+            "projectReferences": {}
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        }
+      },
+      "frameworks": {
+        "net6.0": {
+          "targetAlias": "net6.0",
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\7.0.302\\RuntimeIdentifierGraph.json"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,496 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>Slb.Planck.Modbus.Repository</name>
+    </assembly>
+    <members>
+        <member name="T:Modbus.Repository.DataBase.DatabaseContext">
+            <summary>
+            the database context 
+            </summary>
+        </member>
+        <member name="P:Modbus.Repository.DataBase.DatabaseContext.Devices">
+            <summary>
+            all devices in the database
+            </summary>
+        </member>
+        <member name="P:Modbus.Repository.DataBase.DatabaseContext.deviceConfigurations">
+            <summary>
+            All DeviceConfigurations in the database
+            </summary>
+        </member>
+        <member name="M:Modbus.Repository.DataBase.DatabaseContext.#ctor(Microsoft.EntityFrameworkCore.DbContextOptions{Modbus.Repository.DataBase.DatabaseContext})">
+            <summary>
+            default constructor
+            </summary>
+        </member>
+        <member name="M:Modbus.Repository.DataBase.DatabaseContext.OnModelCreating(Microsoft.EntityFrameworkCore.ModelBuilder)">
+            <summary>
+            data modela creation
+            </summary>
+        </member>
+        <member name="T:Modbus.Repository.DataBase.SqLiteDataBase">
+            <summary>
+            initialize the location of the database
+            </summary>
+        </member>
+        <member name="M:Modbus.Repository.DataBase.SqLiteDataBase.GetFilePath(Microsoft.Extensions.Configuration.IConfiguration)">
+            <summary>
+            return the full path name of the DB
+            </summary>
+        </member>
+        <member name="T:Modbus.Repository.Domains.Device">
+            <summary>
+            A Modbus Device 
+            </summary>
+        </member>
+        <member name="P:Modbus.Repository.Domains.Device.Id">
+            <summary>
+            the uuid of the device
+            </summary>
+        </member>
+        <member name="P:Modbus.Repository.Domains.Device.IpAddress">
+            <summary>
+            the TCP/IP address it is connected to
+            </summary>
+        </member>
+        <member name="P:Modbus.Repository.Domains.Device.Name">
+            <summary>
+            the Name of the device
+            </summary>
+        </member>
+        <member name="P:Modbus.Repository.Domains.Device.PortNumber">
+            <summary>
+            the TCP/IP port associated with the IP address
+            </summary>
+        </member>
+        <member name="P:Modbus.Repository.Domains.Device.state">
+            <summary>
+            the current state of the device
+            </summary>
+        </member>
+        <member name="P:Modbus.Repository.Domains.Device.Configuration">
+            <summary>
+            the current state of the device
+            </summary>
+        </member>
+        <member name="M:Modbus.Repository.Domains.Device.#ctor">
+            <summary>
+            Default constructor
+            </summary>
+        </member>
+        <member name="M:Modbus.Repository.Domains.Device.#ctor(System.String,System.String,System.String,System.Int32,Modbus.Repository.Domains.DeviceState,System.String)">
+            <summary>
+            Creation constructor
+            </summary>
+        </member>
+        <member name="T:Modbus.Repository.Domains.DeviceConfiguration">
+            <summary>
+            A Modbus Device configuration 
+            </summary>
+        </member>
+        <member name="P:Modbus.Repository.Domains.DeviceConfiguration.Id">
+            <summary>
+            Gets or sets the ID of the mapping configuration.
+            </summary>
+        </member>
+        <member name="P:Modbus.Repository.Domains.DeviceConfiguration.UserName">
+            <summary>
+            Gets or sets the username associated with the mapping configuration.
+            </summary>
+        </member>
+        <member name="P:Modbus.Repository.Domains.DeviceConfiguration.Title">
+            <summary>
+            Gets or sets the title of the mapping configuration.
+            </summary>
+        </member>
+        <member name="P:Modbus.Repository.Domains.DeviceConfiguration.Configuration">
+            <summary>
+            the current state of the device
+            </summary>
+        </member>
+        <member name="P:Modbus.Repository.Domains.DeviceConfiguration.CreatedAt">
+            <summary>
+            Gets the creation date and time of the mapping configuration.
+            </summary>
+        </member>
+        <member name="M:Modbus.Repository.Domains.DeviceConfiguration.#ctor">
+            <summary>
+            Default constructor
+            </summary>
+        </member>
+        <member name="M:Modbus.Repository.Domains.DeviceConfiguration.#ctor(System.String,System.String,System.String,System.String)">
+            <summary>
+            Creation constructor
+            </summary>
+        </member>
+        <member name="T:Modbus.Repository.Domains.DeviceState">
+            <summary>
+            the different states a device can be in
+            </summary>
+        </member>
+        <member name="F:Modbus.Repository.Domains.DeviceState.Draft">
+            <summary>
+            the device has been created and contains no configuration
+            </summary>
+        </member>
+        <member name="F:Modbus.Repository.Domains.DeviceState.Ready">
+            <summary>
+            the device does nothing but is ready to work
+            </summary>
+        </member>
+        <member name="F:Modbus.Repository.Domains.DeviceState.Running">
+            <summary>
+            the device is working
+            </summary>
+        </member>
+        <member name="F:Modbus.Repository.Domains.DeviceState.Error">
+            <summary>
+            the device encountered an error
+            </summary>
+        </member>
+        <member name="T:Modbus.Repository.Repositories.DeviceRepository">
+            <summary>
+            Implementation of the database Repository
+            </summary>
+        </member>
+        <member name="M:Modbus.Repository.Repositories.DeviceRepository.#ctor(Microsoft.Extensions.DependencyInjection.IServiceScopeFactory)">
+            <summary>
+            main constructor
+            </summary>
+        </member>
+        <member name="M:Modbus.Repository.Repositories.DeviceRepository.AddAsync(Modbus.Repository.Domains.Device,System.Threading.CancellationToken)">
+            <summary>
+            create a new device
+            </summary>
+            <param name="entity"></param>
+            <param name="cancellationToken"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Modbus.Repository.Repositories.DeviceRepository.Delete(System.String,System.Threading.CancellationToken)">
+            <summary>
+            remove an existing device
+            </summary>
+            <param name="id"></param>
+            <param name="cancellationToken"></param>
+        </member>
+        <member name="M:Modbus.Repository.Repositories.DeviceRepository.GetAllAsync(System.Threading.CancellationToken)">
+            <summary>
+            returns all the devices in the database
+            </summary>
+            <param name="cancellationToken"></param>
+        </member>
+        <member name="M:Modbus.Repository.Repositories.DeviceRepository.GetByIdAsync(System.String,System.Threading.CancellationToken)">
+            <summary>
+            returns the device with the given id
+            </summary>
+            <param name="id"></param>
+            <param name="cancellationToken"></param>
+        </member>
+        <member name="M:Modbus.Repository.Repositories.DeviceRepository.UpdateAsync(Modbus.Repository.Domains.Device,System.Threading.CancellationToken)">
+            <summary>
+            modify an existing device
+            </summary>
+            <param name="entity"></param>
+            <param name="cancellationToken"></param>
+        </member>
+        <member name="T:Modbus.Repository.Repositories.IDeviceConfigurationRepository">
+            <summary>
+            Contract for Database operations
+            </summary>
+        </member>
+        <member name="M:Modbus.Repository.Repositories.IDeviceConfigurationRepository.GetByIdAsync(System.String,System.Threading.CancellationToken)">
+            <summary>
+            returns an entity by id
+            </summary>
+            <param name="id">the entiy key</param>
+            <param name="cancellationToken"></param>
+        </member>
+        <member name="M:Modbus.Repository.Repositories.IDeviceConfigurationRepository.GetAllAsync(System.Threading.CancellationToken)">
+            <summary>
+            returns all entities
+            </summary>
+            <param name="cancellationToken"></param>
+        </member>
+        <member name="M:Modbus.Repository.Repositories.IDeviceConfigurationRepository.AddAsync(Modbus.Repository.Domains.DeviceConfiguration,System.Threading.CancellationToken)">
+            <summary>
+            adds a new entity
+            </summary>
+            <param name="entity"></param>
+            <param name="cancellationToken"></param>
+        </member>
+        <member name="M:Modbus.Repository.Repositories.IDeviceConfigurationRepository.Delete(System.String,System.Threading.CancellationToken)">
+            <summary>
+            remove exising entity
+            </summary>
+            <param name="id"></param>
+            <param name="cancellationToken"></param>
+        </member>
+        <member name="T:Modbus.Repository.Repositories.IDeviceRepository">
+            <summary>
+            Contract for Database operations
+            </summary>
+        </member>
+        <member name="M:Modbus.Repository.Repositories.IDeviceRepository.GetByIdAsync(System.String,System.Threading.CancellationToken)">
+            <summary>
+            returns an entity by id
+            </summary>
+            <param name="id">the entiy key</param>
+            <param name="cancellationToken"></param>
+        </member>
+        <member name="M:Modbus.Repository.Repositories.IDeviceRepository.GetAllAsync(System.Threading.CancellationToken)">
+            <summary>
+            returns all entities
+            </summary>
+            <param name="cancellationToken"></param>
+        </member>
+        <member name="M:Modbus.Repository.Repositories.IDeviceRepository.AddAsync(Modbus.Repository.Domains.Device,System.Threading.CancellationToken)">
+            <summary>
+            adds a new entity
+            </summary>
+            <param name="entity"></param>
+            <param name="cancellationToken"></param>
+        </member>
+        <member name="M:Modbus.Repository.Repositories.IDeviceRepository.UpdateAsync(Modbus.Repository.Domains.Device,System.Threading.CancellationToken)">
+            <summary>
+            Modify an existing entity
+            </summary>
+            <param name="entity">the entiy key</param>
+            <param name="cancellationToken">the entiy key</param>
+        </member>
+        <member name="M:Modbus.Repository.Repositories.IDeviceRepository.Delete(System.String,System.Threading.CancellationToken)">
+            <summary>
+            remove exising entity
+            </summary>
+            <param name="id">the entiy key</param>
+            <param name="cancellationToken">the entiy key</param>
+        </member>
+        <member name="T:Modbus.Repository.Services.DeviceConfigurationService">
+            <summary>
+            Implementation of the IDeviceConfigurationService
+            </summary>
+        </member>
+        <member name="M:Modbus.Repository.Services.DeviceConfigurationService.#ctor(Modbus.Repository.Repositories.IDeviceConfigurationRepository)">
+            <summary>
+            DeviceConfigurationService constructor
+            </summary>
+            <param name="deviceConfigurationRepository"></param>
+        </member>
+        <member name="M:Modbus.Repository.Services.DeviceConfigurationService.AddAsync(System.String,System.String,System.String,System.Threading.CancellationToken)">
+            <summary>
+            Service add device configuration
+            </summary>
+            <param name="userName"></param>
+            <param name="title"></param>
+            <param name="configuration"></param>
+            <param name="cancellationToken"></param>
+            <returns></returns>
+            <exception cref="T:System.ArgumentNullException"></exception>
+        </member>
+        <member name="M:Modbus.Repository.Services.DeviceConfigurationService.DeleteConfiguration(System.String,System.Threading.CancellationToken)">
+            <summary>
+            Delete by id DeviceConfiguration service
+            </summary>
+            <param name="id"></param>
+            <param name="cancellationToken"></param>
+        </member>
+        <member name="M:Modbus.Repository.Services.DeviceConfigurationService.GetAllAsync(System.Threading.CancellationToken)">
+            <summary>
+            Get all DeviceCOnfigurations service
+            </summary>
+            <returns></returns>
+            <param name="cancellationToken"></param>
+        </member>
+        <member name="M:Modbus.Repository.Services.DeviceConfigurationService.GetConfigurationByIdAsync(System.String,System.Threading.CancellationToken)">
+            <summary>
+            
+            </summary>
+            <param name="id"></param>
+            <param name="cancellationToken"></param>
+            <returns></returns>
+            <exception cref="T:System.ArgumentNullException"></exception>
+        </member>
+        <member name="T:Modbus.Repository.Services.DeviceRepositoryService">
+            <summary>
+            Implementation of the Device Repository Service
+            </summary>
+        </member>
+        <member name="M:Modbus.Repository.Services.DeviceRepositoryService.#ctor(Modbus.Repository.Repositories.IDeviceRepository)">
+            <summary>
+            default constructor
+            </summary>
+            <param name="deviceRepository"></param>
+        </member>
+        <member name="M:Modbus.Repository.Services.DeviceRepositoryService.AddDeviceAsync(Modbus.Repository.Domains.Device,System.Threading.CancellationToken)">
+            <summary>
+            Create a new Device
+            </summary>
+            <param name="device"></param>
+            <param name="cancellationToken"></param>
+            <returns></returns>
+            <exception cref="T:System.ArgumentNullException"></exception>
+        </member>
+        <member name="M:Modbus.Repository.Services.DeviceRepositoryService.DeleteDevice(System.String,System.Threading.CancellationToken)">
+            <summary>
+            Remove an existing Device
+            </summary>
+            <param name="deviceId"></param>
+            <param name="cancellationToken"></param>
+        </member>
+        <member name="M:Modbus.Repository.Services.DeviceRepositoryService.GetAllDevicesAsync(System.Threading.CancellationToken)">
+            <summary>
+            return all devices
+            </summary>
+            <param name="cancellationToken"></param>
+        </member>
+        <member name="M:Modbus.Repository.Services.DeviceRepositoryService.GetDeviceByIdAsync(System.String,System.Threading.CancellationToken)">
+            <summary>
+            return the device with the given id
+            </summary>
+            <param name="deviceId"></param>
+            <param name="cancellationToken"></param>
+            <exception cref="T:System.ArgumentNullException"></exception>
+            <return></return>
+        </member>
+        <member name="M:Modbus.Repository.Services.DeviceRepositoryService.GetFullDeviceAddress(System.String,System.Threading.CancellationToken)">
+            <summary>   
+            return the address of a device
+            </summary>
+            <param name="deviceId"></param>
+            <param name="cancellationToken"></param>
+            <exception cref="T:System.ArgumentNullException"></exception>
+            <return></return>
+        </member>
+        <member name="M:Modbus.Repository.Services.DeviceRepositoryService.UpdateDeviceAsync(Modbus.Repository.Domains.Device,System.Threading.CancellationToken)">
+            <summary>
+            Modify an existing device
+            </summary>
+            <param name="device"></param>
+            <param name="cancellationToken"></param>
+        </member>
+        <member name="T:Modbus.Repository.Services.IDeviceConfigurationService">
+            <summary>
+            Contract for the DeviceConfiguration Repository Service 
+            </summary>
+        </member>
+        <member name="M:Modbus.Repository.Services.IDeviceConfigurationService.AddAsync(System.String,System.String,System.String,System.Threading.CancellationToken)">
+            <summary>
+            Add a new device configuration
+            </summary>
+            <param name="userName"></param>
+            <param name="title"></param>
+            <param name="configuration"></param>
+            <param name="cancellationToken"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Modbus.Repository.Services.IDeviceConfigurationService.GetAllAsync(System.Threading.CancellationToken)">
+            <summary>
+            Get All DeviceConfigurations from the database
+            </summary>
+            <param name="cancellationToken"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Modbus.Repository.Services.IDeviceConfigurationService.GetConfigurationByIdAsync(System.String,System.Threading.CancellationToken)">
+            <summary>
+            Get a DeviceConfiguration by the Id gived
+            </summary>
+            <param name="id"></param>
+            <param name="cancellationToken"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Modbus.Repository.Services.IDeviceConfigurationService.DeleteConfiguration(System.String,System.Threading.CancellationToken)">
+            <summary>
+            Delete a DeviceConfiguration by the Id gived
+            </summary>
+            <param name="id"></param>
+            <param name="cancellationToken"></param>
+        </member>
+        <member name="T:Modbus.Repository.Services.IDeviceRepositoryService">
+            <summary>
+            Contract for the Device Repository Service 
+            </summary>
+        </member>
+        <member name="M:Modbus.Repository.Services.IDeviceRepositoryService.GetDeviceByIdAsync(System.String,System.Threading.CancellationToken)">
+            <summary>   
+            return a Device with the given id
+            </summary>
+            <param name="deviceId"></param>
+            <param name="cancellationToken"></param>
+        </member>
+        <member name="M:Modbus.Repository.Services.IDeviceRepositoryService.GetAllDevicesAsync(System.Threading.CancellationToken)">
+            <summary>   
+            return all Devices
+            </summary>
+            <param name="cancellationToken"></param>
+        </member>
+        <member name="M:Modbus.Repository.Services.IDeviceRepositoryService.AddDeviceAsync(Modbus.Repository.Domains.Device,System.Threading.CancellationToken)">
+            <summary>   
+            create a new Device
+            </summary>
+            <param name="device"></param>
+            <param name="cancellationToken"></param>
+        </member>
+        <member name="M:Modbus.Repository.Services.IDeviceRepositoryService.UpdateDeviceAsync(Modbus.Repository.Domains.Device,System.Threading.CancellationToken)">
+            <summary>   
+            Update an existing Device
+            </summary>
+            <param name="device"></param>
+            <param name="cancellationToken"></param>
+        </member>
+        <member name="M:Modbus.Repository.Services.IDeviceRepositoryService.DeleteDevice(System.String,System.Threading.CancellationToken)">
+            <summary>   
+            Remove an existing Device
+            </summary>
+            <param name="deviceId"></param>
+            <param name="cancellationToken"></param>
+        </member>
+        <member name="M:Modbus.Repository.Services.IDeviceRepositoryService.GetFullDeviceAddress(System.String,System.Threading.CancellationToken)">
+            <summary>   
+            return the address of a device
+            </summary>
+            <param name="deviceId"></param>
+            <param name="cancellationToken"></param>
+        </member>
+        <member name="T:Slb.Planck.Modbus.Repository.Repositories.DeviceConfigurationRepository">
+            <summary>
+            Implementation of the database Repository by MappingConfiguration Entity
+            </summary>
+        </member>
+        <member name="M:Slb.Planck.Modbus.Repository.Repositories.DeviceConfigurationRepository.#ctor(Microsoft.Extensions.DependencyInjection.IServiceScopeFactory)">
+            <summary>
+            DeviceConfigurationRepository constructor
+            </summary>
+            <param name="scopeFactory"></param>
+        </member>
+        <member name="M:Slb.Planck.Modbus.Repository.Repositories.DeviceConfigurationRepository.AddAsync(Modbus.Repository.Domains.DeviceConfiguration,System.Threading.CancellationToken)">
+            <summary>
+            Add DeviceConfiguration into the database
+            </summary>
+            <param name="entity"></param>
+            <param name="cancellationToken"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Slb.Planck.Modbus.Repository.Repositories.DeviceConfigurationRepository.Delete(System.String,System.Threading.CancellationToken)">
+            <summary>
+            Delete a DeviceConfiguration into the database
+            </summary>
+            <param name="id"></param>
+            <param name="cancellationToken"></param>
+        </member>
+        <member name="M:Slb.Planck.Modbus.Repository.Repositories.DeviceConfigurationRepository.GetAllAsync(System.Threading.CancellationToken)">
+            <summary>
+            Get all DeviceConfigurations in the database
+            </summary>
+            <param name="cancellationToken"></param>
+            <returns></returns>
+        </member>
+        <member name="M:Slb.Planck.Modbus.Repository.Repositories.DeviceConfigurationRepository.GetByIdAsync(System.String,System.Threading.CancellationToken)">
+            <summary>
+            Get DeviceConfiguration by Id
+            </summary>
+            <param name="id"></param>
+            <param name="cancellationToken"></param>
+            <returns></returns>
+        </member>
+    </members>
+</doc>

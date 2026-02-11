@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<modBus_Equipment_Definition date="String" encodingType="text" version="string" xsi:noNamespaceSchemaLocation="NextGen_ModBus_Equipment_Definition.xsd" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+	<register length="500" slaveId="42" startAddress="1" modbusFunctionCode="coil" pollRate="2000" phase="0">
+		<equipment serialNumber="1000" name="SEPL-E" version="2.3" type="separator" status ="no">
+			<channel >
+				<value modbusDataType="Coil" modbusAddress="10" acquisitionUnit="" measurementType="" name="Discrete_Input_1" scaling="no" status="no" />
+			</channel>
+		</equipment>
+	</register>
+</modBus_Equipment_Definition>

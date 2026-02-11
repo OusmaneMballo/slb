@@ -1,0 +1,30 @@
+{
+  "version": 2,
+  "dgSpecHash": "waFyJKK5EOA=",
+  "success": false,
+  "projectFilePath": "C:\\Users\\admin\\OneDrive - AIDARA TECH\\Bureau\\Entreprises\\Schlumberger\\planck\\ext-modbus-plugin\\ext-modbus-plugin\\src\\Planck.ModbusDriver\\Modbus.ModbusDriver.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\admin\\.nuget\\packages\\nmodbus\\3.0.81\\nmodbus.3.0.81.nupkg.sha512",
+    "C:\\Users\\admin\\.nuget\\packages\\nmodbus.serial\\3.0.81\\nmodbus.serial.3.0.81.nupkg.sha512",
+    "C:\\Users\\admin\\.nuget\\packages\\runtime.linux-arm.runtime.native.system.io.ports\\8.0.0\\runtime.linux-arm.runtime.native.system.io.ports.8.0.0.nupkg.sha512",
+    "C:\\Users\\admin\\.nuget\\packages\\runtime.linux-arm64.runtime.native.system.io.ports\\8.0.0\\runtime.linux-arm64.runtime.native.system.io.ports.8.0.0.nupkg.sha512",
+    "C:\\Users\\admin\\.nuget\\packages\\runtime.linux-x64.runtime.native.system.io.ports\\8.0.0\\runtime.linux-x64.runtime.native.system.io.ports.8.0.0.nupkg.sha512",
+    "C:\\Users\\admin\\.nuget\\packages\\runtime.native.system.io.ports\\8.0.0\\runtime.native.system.io.ports.8.0.0.nupkg.sha512",
+    "C:\\Users\\admin\\.nuget\\packages\\runtime.osx-arm64.runtime.native.system.io.ports\\8.0.0\\runtime.osx-arm64.runtime.native.system.io.ports.8.0.0.nupkg.sha512",
+    "C:\\Users\\admin\\.nuget\\packages\\runtime.osx-x64.runtime.native.system.io.ports\\8.0.0\\runtime.osx-x64.runtime.native.system.io.ports.8.0.0.nupkg.sha512",
+    "C:\\Users\\admin\\.nuget\\packages\\system.io.ports\\8.0.0\\system.io.ports.8.0.0.nupkg.sha512"
+  ],
+  "logs": [
+    {
+      "code": "NU1101",
+      "level": "Error",
+      "message": "Package Slb.Planck.Core.Logging.Abstractions.Library introuvable. Aucun package associé à cet ID n'existe dans la ou les sources suivantes\u00A0: C:\\Program Files\\dotnet\\library-packs, Microsoft Visual Studio Offline Packages, nuget.org",
+      "projectPath": "C:\\Users\\admin\\OneDrive - AIDARA TECH\\Bureau\\Entreprises\\Schlumberger\\planck\\ext-modbus-plugin\\ext-modbus-plugin\\src\\Planck.ModbusDriver\\Modbus.ModbusDriver.csproj",
+      "filePath": "C:\\Users\\admin\\OneDrive - AIDARA TECH\\Bureau\\Entreprises\\Schlumberger\\planck\\ext-modbus-plugin\\ext-modbus-plugin\\src\\Planck.ModbusDriver\\Modbus.ModbusDriver.csproj",
+      "libraryId": "Slb.Planck.Core.Logging.Abstractions.Library",
+      "targetGraphs": [
+        "net8.0"
+      ]
+    }
+  ]
+}

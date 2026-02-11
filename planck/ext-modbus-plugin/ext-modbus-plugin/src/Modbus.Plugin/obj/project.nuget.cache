@@ -1,0 +1,168 @@
+{
+  "version": 2,
+  "dgSpecHash": "6YulyEjUJFA=",
+  "success": false,
+  "projectFilePath": "C:\\Users\\admin\\OneDrive - AIDARA TECH\\Bureau\\Entreprises\\Schlumberger\\planck\\ext-modbus-plugin\\ext-modbus-plugin\\src\\Modbus.Plugin\\Slb.Planck.Modbus.Plugin.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\admin\\.nuget\\packages\\humanizer.core\\2.14.1\\humanizer.core.2.14.1.nupkg.sha512",
+    "C:\\Users\\admin\\.nuget\\packages\\microsoft.bcl.asyncinterfaces\\6.0.0\\microsoft.bcl.asyncinterfaces.6.0.0.nupkg.sha512",
+    "C:\\Users\\admin\\.nuget\\packages\\microsoft.codeanalysis.analyzers\\3.3.3\\microsoft.codeanalysis.analyzers.3.3.3.nupkg.sha512",
+    "C:\\Users\\admin\\.nuget\\packages\\microsoft.codeanalysis.common\\4.5.0\\microsoft.codeanalysis.common.4.5.0.nupkg.sha512",
+    "C:\\Users\\admin\\.nuget\\packages\\microsoft.codeanalysis.csharp\\4.5.0\\microsoft.codeanalysis.csharp.4.5.0.nupkg.sha512",
+    "C:\\Users\\admin\\.nuget\\packages\\microsoft.codeanalysis.csharp.workspaces\\4.5.0\\microsoft.codeanalysis.csharp.workspaces.4.5.0.nupkg.sha512",
+    "C:\\Users\\admin\\.nuget\\packages\\microsoft.codeanalysis.workspaces.common\\4.5.0\\microsoft.codeanalysis.workspaces.common.4.5.0.nupkg.sha512",
+    "C:\\Users\\admin\\.nuget\\packages\\microsoft.data.sqlite.core\\8.0.8\\microsoft.data.sqlite.core.8.0.8.nupkg.sha512",
+    "C:\\Users\\admin\\.nuget\\packages\\microsoft.entityframeworkcore\\8.0.8\\microsoft.entityframeworkcore.8.0.8.nupkg.sha512",
+    "C:\\Users\\admin\\.nuget\\packages\\microsoft.entityframeworkcore.abstractions\\8.0.8\\microsoft.entityframeworkcore.abstractions.8.0.8.nupkg.sha512",
+    "C:\\Users\\admin\\.nuget\\packages\\microsoft.entityframeworkcore.analyzers\\8.0.8\\microsoft.entityframeworkcore.analyzers.8.0.8.nupkg.sha512",
+    "C:\\Users\\admin\\.nuget\\packages\\microsoft.entityframeworkcore.design\\8.0.8\\microsoft.entityframeworkcore.design.8.0.8.nupkg.sha512",
+    "C:\\Users\\admin\\.nuget\\packages\\microsoft.entityframeworkcore.relational\\8.0.8\\microsoft.entityframeworkcore.relational.8.0.8.nupkg.sha512",
+    "C:\\Users\\admin\\.nuget\\packages\\microsoft.entityframeworkcore.sqlite\\8.0.8\\microsoft.entityframeworkcore.sqlite.8.0.8.nupkg.sha512",
+    "C:\\Users\\admin\\.nuget\\packages\\microsoft.entityframeworkcore.sqlite.core\\8.0.8\\microsoft.entityframeworkcore.sqlite.core.8.0.8.nupkg.sha512",
+    "C:\\Users\\admin\\.nuget\\packages\\microsoft.extensions.caching.abstractions\\8.0.0\\microsoft.extensions.caching.abstractions.8.0.0.nupkg.sha512",
+    "C:\\Users\\admin\\.nuget\\packages\\microsoft.extensions.caching.memory\\8.0.0\\microsoft.extensions.caching.memory.8.0.0.nupkg.sha512",
+    "C:\\Users\\admin\\.nuget\\packages\\microsoft.extensions.configuration.abstractions\\8.0.0\\microsoft.extensions.configuration.abstractions.8.0.0.nupkg.sha512",
+    "C:\\Users\\admin\\.nuget\\packages\\microsoft.extensions.dependencyinjection\\8.0.0\\microsoft.extensions.dependencyinjection.8.0.0.nupkg.sha512",
+    "C:\\Users\\admin\\.nuget\\packages\\microsoft.extensions.dependencyinjection.abstractions\\8.0.0\\microsoft.extensions.dependencyinjection.abstractions.8.0.0.nupkg.sha512",
+    "C:\\Users\\admin\\.nuget\\packages\\microsoft.extensions.dependencymodel\\8.0.1\\microsoft.extensions.dependencymodel.8.0.1.nupkg.sha512",
+    "C:\\Users\\admin\\.nuget\\packages\\microsoft.extensions.logging\\8.0.0\\microsoft.extensions.logging.8.0.0.nupkg.sha512",
+    "C:\\Users\\admin\\.nuget\\packages\\microsoft.extensions.logging.abstractions\\8.0.0\\microsoft.extensions.logging.abstractions.8.0.0.nupkg.sha512",
+    "C:\\Users\\admin\\.nuget\\packages\\microsoft.extensions.options\\8.0.0\\microsoft.extensions.options.8.0.0.nupkg.sha512",
+    "C:\\Users\\admin\\.nuget\\packages\\microsoft.extensions.primitives\\8.0.0\\microsoft.extensions.primitives.8.0.0.nupkg.sha512",
+    "C:\\Users\\admin\\.nuget\\packages\\mono.texttemplating\\2.2.1\\mono.texttemplating.2.2.1.nupkg.sha512",
+    "C:\\Users\\admin\\.nuget\\packages\\nmodbus\\3.0.81\\nmodbus.3.0.81.nupkg.sha512",
+    "C:\\Users\\admin\\.nuget\\packages\\nmodbus.serial\\3.0.81\\nmodbus.serial.3.0.81.nupkg.sha512",
+    "C:\\Users\\admin\\.nuget\\packages\\runtime.linux-arm.runtime.native.system.io.ports\\8.0.0\\runtime.linux-arm.runtime.native.system.io.ports.8.0.0.nupkg.sha512",
+    "C:\\Users\\admin\\.nuget\\packages\\runtime.linux-arm64.runtime.native.system.io.ports\\8.0.0\\runtime.linux-arm64.runtime.native.system.io.ports.8.0.0.nupkg.sha512",
+    "C:\\Users\\admin\\.nuget\\packages\\runtime.linux-x64.runtime.native.system.io.ports\\8.0.0\\runtime.linux-x64.runtime.native.system.io.ports.8.0.0.nupkg.sha512",
+    "C:\\Users\\admin\\.nuget\\packages\\runtime.native.system.io.ports\\8.0.0\\runtime.native.system.io.ports.8.0.0.nupkg.sha512",
+    "C:\\Users\\admin\\.nuget\\packages\\runtime.osx-arm64.runtime.native.system.io.ports\\8.0.0\\runtime.osx-arm64.runtime.native.system.io.ports.8.0.0.nupkg.sha512",
+    "C:\\Users\\admin\\.nuget\\packages\\runtime.osx-x64.runtime.native.system.io.ports\\8.0.0\\runtime.osx-x64.runtime.native.system.io.ports.8.0.0.nupkg.sha512",
+    "C:\\Users\\admin\\.nuget\\packages\\sqlitepclraw.bundle_e_sqlite3\\2.1.6\\sqlitepclraw.bundle_e_sqlite3.2.1.6.nupkg.sha512",
+    "C:\\Users\\admin\\.nuget\\packages\\sqlitepclraw.core\\2.1.6\\sqlitepclraw.core.2.1.6.nupkg.sha512",
+    "C:\\Users\\admin\\.nuget\\packages\\sqlitepclraw.lib.e_sqlite3\\2.1.6\\sqlitepclraw.lib.e_sqlite3.2.1.6.nupkg.sha512",
+    "C:\\Users\\admin\\.nuget\\packages\\sqlitepclraw.provider.e_sqlite3\\2.1.6\\sqlitepclraw.provider.e_sqlite3.2.1.6.nupkg.sha512",
+    "C:\\Users\\admin\\.nuget\\packages\\system.codedom\\4.4.0\\system.codedom.4.4.0.nupkg.sha512",
+    "C:\\Users\\admin\\.nuget\\packages\\system.collections.immutable\\6.0.0\\system.collections.immutable.6.0.0.nupkg.sha512",
+    "C:\\Users\\admin\\.nuget\\packages\\system.composition\\6.0.0\\system.composition.6.0.0.nupkg.sha512",
+    "C:\\Users\\admin\\.nuget\\packages\\system.composition.attributedmodel\\6.0.0\\system.composition.attributedmodel.6.0.0.nupkg.sha512",
+    "C:\\Users\\admin\\.nuget\\packages\\system.composition.convention\\6.0.0\\system.composition.convention.6.0.0.nupkg.sha512",
+    "C:\\Users\\admin\\.nuget\\packages\\system.composition.hosting\\6.0.0\\system.composition.hosting.6.0.0.nupkg.sha512",
+    "C:\\Users\\admin\\.nuget\\packages\\system.composition.runtime\\6.0.0\\system.composition.runtime.6.0.0.nupkg.sha512",
+    "C:\\Users\\admin\\.nuget\\packages\\system.composition.typedparts\\6.0.0\\system.composition.typedparts.6.0.0.nupkg.sha512",
+    "C:\\Users\\admin\\.nuget\\packages\\system.interactive\\6.0.1\\system.interactive.6.0.1.nupkg.sha512",
+    "C:\\Users\\admin\\.nuget\\packages\\system.interactive.async\\6.0.1\\system.interactive.async.6.0.1.nupkg.sha512",
+    "C:\\Users\\admin\\.nuget\\packages\\system.io.abstractions\\17.0.3\\system.io.abstractions.17.0.3.nupkg.sha512",
+    "C:\\Users\\admin\\.nuget\\packages\\system.io.pipelines\\6.0.3\\system.io.pipelines.6.0.3.nupkg.sha512",
+    "C:\\Users\\admin\\.nuget\\packages\\system.io.ports\\8.0.0\\system.io.ports.8.0.0.nupkg.sha512",
+    "C:\\Users\\admin\\.nuget\\packages\\system.linq.async\\6.0.1\\system.linq.async.6.0.1.nupkg.sha512",
+    "C:\\Users\\admin\\.nuget\\packages\\system.memory\\4.5.3\\system.memory.4.5.3.nupkg.sha512",
+    "C:\\Users\\admin\\.nuget\\packages\\system.reflection.metadata\\6.0.1\\system.reflection.metadata.6.0.1.nupkg.sha512",
+    "C:\\Users\\admin\\.nuget\\packages\\system.runtime.compilerservices.unsafe\\6.0.0\\system.runtime.compilerservices.unsafe.6.0.0.nupkg.sha512",
+    "C:\\Users\\admin\\.nuget\\packages\\system.text.encoding.codepages\\6.0.0\\system.text.encoding.codepages.6.0.0.nupkg.sha512",
+    "C:\\Users\\admin\\.nuget\\packages\\system.text.encodings.web\\8.0.0\\system.text.encodings.web.8.0.0.nupkg.sha512",
+    "C:\\Users\\admin\\.nuget\\packages\\system.text.json\\8.0.4\\system.text.json.8.0.4.nupkg.sha512",
+    "C:\\Users\\admin\\.nuget\\packages\\system.threading.channels\\6.0.0\\system.threading.channels.6.0.0.nupkg.sha512"
+  ],
+  "logs": [
+    {
+      "code": "NU1101",
+      "level": "Error",
+      "message": "Package Slb.Planck.Apis.TimeData.Client introuvable. Aucun package associé à cet ID n'existe dans la ou les sources suivantes\u00A0: C:\\Program Files\\dotnet\\library-packs, Microsoft Visual Studio Offline Packages, nuget.org",
+      "projectPath": "C:\\Users\\admin\\OneDrive - AIDARA TECH\\Bureau\\Entreprises\\Schlumberger\\planck\\ext-modbus-plugin\\ext-modbus-plugin\\src\\Modbus.Plugin\\Slb.Planck.Modbus.Plugin.csproj",
+      "filePath": "C:\\Users\\admin\\OneDrive - AIDARA TECH\\Bureau\\Entreprises\\Schlumberger\\planck\\ext-modbus-plugin\\ext-modbus-plugin\\src\\Modbus.Plugin\\Slb.Planck.Modbus.Plugin.csproj",
+      "libraryId": "Slb.Planck.Apis.TimeData.Client",
+      "targetGraphs": [
+        "net8.0"
+      ]
+    },
+    {
+      "code": "NU1101",
+      "level": "Error",
+      "message": "Package Slb.Planck.Extensions.Application.Library introuvable. Aucun package associé à cet ID n'existe dans la ou les sources suivantes\u00A0: C:\\Program Files\\dotnet\\library-packs, Microsoft Visual Studio Offline Packages, nuget.org",
+      "projectPath": "C:\\Users\\admin\\OneDrive - AIDARA TECH\\Bureau\\Entreprises\\Schlumberger\\planck\\ext-modbus-plugin\\ext-modbus-plugin\\src\\Modbus.Plugin\\Slb.Planck.Modbus.Plugin.csproj",
+      "filePath": "C:\\Users\\admin\\OneDrive - AIDARA TECH\\Bureau\\Entreprises\\Schlumberger\\planck\\ext-modbus-plugin\\ext-modbus-plugin\\src\\Modbus.Plugin\\Slb.Planck.Modbus.Plugin.csproj",
+      "libraryId": "Slb.Planck.Extensions.Application.Library",
+      "targetGraphs": [
+        "net8.0"
+      ]
+    },
+    {
+      "code": "NU1101",
+      "level": "Error",
+      "message": "Package Slb.Planck.Apis.Businesses.Client introuvable. Aucun package associé à cet ID n'existe dans la ou les sources suivantes\u00A0: C:\\Program Files\\dotnet\\library-packs, Microsoft Visual Studio Offline Packages, nuget.org",
+      "projectPath": "C:\\Users\\admin\\OneDrive - AIDARA TECH\\Bureau\\Entreprises\\Schlumberger\\planck\\ext-modbus-plugin\\ext-modbus-plugin\\src\\Modbus.Plugin\\Slb.Planck.Modbus.Plugin.csproj",
+      "filePath": "C:\\Users\\admin\\OneDrive - AIDARA TECH\\Bureau\\Entreprises\\Schlumberger\\planck\\ext-modbus-plugin\\ext-modbus-plugin\\src\\Modbus.Plugin\\Slb.Planck.Modbus.Plugin.csproj",
+      "libraryId": "Slb.Planck.Apis.Businesses.Client",
+      "targetGraphs": [
+        "net8.0"
+      ]
+    },
+    {
+      "code": "NU1101",
+      "level": "Error",
+      "message": "Package Slb.Planck.Apis.ChannelCatalog.Client introuvable. Aucun package associé à cet ID n'existe dans la ou les sources suivantes\u00A0: C:\\Program Files\\dotnet\\library-packs, Microsoft Visual Studio Offline Packages, nuget.org",
+      "projectPath": "C:\\Users\\admin\\OneDrive - AIDARA TECH\\Bureau\\Entreprises\\Schlumberger\\planck\\ext-modbus-plugin\\ext-modbus-plugin\\src\\Modbus.Plugin\\Slb.Planck.Modbus.Plugin.csproj",
+      "filePath": "C:\\Users\\admin\\OneDrive - AIDARA TECH\\Bureau\\Entreprises\\Schlumberger\\planck\\ext-modbus-plugin\\ext-modbus-plugin\\src\\Modbus.Plugin\\Slb.Planck.Modbus.Plugin.csproj",
+      "libraryId": "Slb.Planck.Apis.ChannelCatalog.Client",
+      "targetGraphs": [
+        "net8.0"
+      ]
+    },
+    {
+      "code": "NU1101",
+      "level": "Error",
+      "message": "Package Slb.Planck.Core.UnitConverter.Library introuvable. Aucun package associé à cet ID n'existe dans la ou les sources suivantes\u00A0: C:\\Program Files\\dotnet\\library-packs, Microsoft Visual Studio Offline Packages, nuget.org",
+      "projectPath": "C:\\Users\\admin\\OneDrive - AIDARA TECH\\Bureau\\Entreprises\\Schlumberger\\planck\\ext-modbus-plugin\\ext-modbus-plugin\\src\\Modbus.Plugin\\Slb.Planck.Modbus.Plugin.csproj",
+      "filePath": "C:\\Users\\admin\\OneDrive - AIDARA TECH\\Bureau\\Entreprises\\Schlumberger\\planck\\ext-modbus-plugin\\ext-modbus-plugin\\src\\Modbus.Plugin\\Slb.Planck.Modbus.Plugin.csproj",
+      "libraryId": "Slb.Planck.Core.UnitConverter.Library",
+      "targetGraphs": [
+        "net8.0"
+      ]
+    },
+    {
+      "code": "NU1101",
+      "level": "Error",
+      "message": "Package Slb.Planck.HealthMonitoring.Library introuvable. Aucun package associé à cet ID n'existe dans la ou les sources suivantes\u00A0: C:\\Program Files\\dotnet\\library-packs, Microsoft Visual Studio Offline Packages, nuget.org",
+      "projectPath": "C:\\Users\\admin\\OneDrive - AIDARA TECH\\Bureau\\Entreprises\\Schlumberger\\planck\\ext-modbus-plugin\\ext-modbus-plugin\\src\\Modbus.Plugin\\Slb.Planck.Modbus.Plugin.csproj",
+      "filePath": "C:\\Users\\admin\\OneDrive - AIDARA TECH\\Bureau\\Entreprises\\Schlumberger\\planck\\ext-modbus-plugin\\ext-modbus-plugin\\src\\Modbus.Plugin\\Slb.Planck.Modbus.Plugin.csproj",
+      "libraryId": "Slb.Planck.HealthMonitoring.Library",
+      "targetGraphs": [
+        "net8.0"
+      ]
+    },
+    {
+      "code": "NU1101",
+      "level": "Error",
+      "message": "Package Slb.Planck.Core.Common.Library introuvable. Aucun package associé à cet ID n'existe dans la ou les sources suivantes\u00A0: C:\\Program Files\\dotnet\\library-packs, Microsoft Visual Studio Offline Packages, nuget.org",
+      "projectPath": "C:\\Users\\admin\\OneDrive - AIDARA TECH\\Bureau\\Entreprises\\Schlumberger\\planck\\ext-modbus-plugin\\ext-modbus-plugin\\src\\Modbus.Plugin\\Slb.Planck.Modbus.Plugin.csproj",
+      "filePath": "C:\\Users\\admin\\OneDrive - AIDARA TECH\\Bureau\\Entreprises\\Schlumberger\\planck\\ext-modbus-plugin\\ext-modbus-plugin\\src\\Modbus.Plugin\\Slb.Planck.Modbus.Plugin.csproj",
+      "libraryId": "Slb.Planck.Core.Common.Library",
+      "targetGraphs": [
+        "net8.0"
+      ]
+    },
+    {
+      "code": "NU1101",
+      "level": "Error",
+      "message": "Package Slb.Planck.Core.TimeData.Messages introuvable. Aucun package associé à cet ID n'existe dans la ou les sources suivantes\u00A0: C:\\Program Files\\dotnet\\library-packs, Microsoft Visual Studio Offline Packages, nuget.org",
+      "projectPath": "C:\\Users\\admin\\OneDrive - AIDARA TECH\\Bureau\\Entreprises\\Schlumberger\\planck\\ext-modbus-plugin\\ext-modbus-plugin\\src\\Modbus.Plugin\\Slb.Planck.Modbus.Plugin.csproj",
+      "filePath": "C:\\Users\\admin\\OneDrive - AIDARA TECH\\Bureau\\Entreprises\\Schlumberger\\planck\\ext-modbus-plugin\\ext-modbus-plugin\\src\\Modbus.Plugin\\Slb.Planck.Modbus.Plugin.csproj",
+      "libraryId": "Slb.Planck.Core.TimeData.Messages",
+      "targetGraphs": [
+        "net8.0"
+      ]
+    },
+    {
+      "code": "NU1101",
+      "level": "Error",
+      "message": "Package Slb.Planck.Core.Logging.Abstractions.Library introuvable. Aucun package associé à cet ID n'existe dans la ou les sources suivantes\u00A0: C:\\Program Files\\dotnet\\library-packs, Microsoft Visual Studio Offline Packages, nuget.org",
+      "projectPath": "C:\\Users\\admin\\OneDrive - AIDARA TECH\\Bureau\\Entreprises\\Schlumberger\\planck\\ext-modbus-plugin\\ext-modbus-plugin\\src\\Modbus.Plugin\\Slb.Planck.Modbus.Plugin.csproj",
+      "filePath": "C:\\Users\\admin\\OneDrive - AIDARA TECH\\Bureau\\Entreprises\\Schlumberger\\planck\\ext-modbus-plugin\\ext-modbus-plugin\\src\\Modbus.Plugin\\Slb.Planck.Modbus.Plugin.csproj",
+      "libraryId": "Slb.Planck.Core.Logging.Abstractions.Library",
+      "targetGraphs": [
+        "net8.0"
+      ]
+    }
+  ]
+}

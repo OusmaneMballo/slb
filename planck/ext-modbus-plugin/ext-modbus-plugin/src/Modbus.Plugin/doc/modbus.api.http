@@ -1,0 +1,401 @@
+# For more info on HTTP files go to https://aka.ms/vs/httpfile
+
+@hostname = localhost
+@port = 12321
+@version = v2
+# URL to use when calling the service API directly
+@base_url =  http://{{hostname}}:{{port}}/api/{{version}}/modbus
+
+# URL to use when calling the service API through APIGateway
+# @base_url =  http://{{hostname}}:9301/apis/slb-acquisition-modbus/api/{{version}}/modbus
+
+# one you have a valid id you can copy it here
+@deviceId = d99f436a-83e4-465f-9cf6-95e26bbd3fc6
+
+### Get devices
+GET {{base_url}}/devices
+Content-Type: application/json
+
+### Create device
+POST {{base_url}}/create
+content-type: application/json
+
+{
+  "TcpIpAddress": "127.0.0.1",
+  "Name": "Device 1",
+  "Port": 502,
+  "Timeout": 3.0
+}
+
+### Get 1 Device
+GET {{base_url}}/devices/{{deviceId}}
+Content-Type: application/json
+
+
+
+### Start device
+POST {{base_url}}/start
+Content-Type: application/json
+
+{
+	"DeviceId": "{{deviceId}}"
+}
+
+### Stop device
+POST {{base_url}}/stop
+Content-Type: application/json
+
+{
+	"DeviceId": "{{deviceId}}"
+}
+
+### Get channels data
+POST {{base_url}}/getChannelData
+Content-Type: application/json
+
+{
+	"DeviceId": "{{deviceId}}"
+}
+
+### Configure TimeData publication
+POST {{base_url}}/configureTimeDataPublication
+content-type: application/json
+
+{
+  "DeviceId": "{{deviceId}}",
+  "Enable": true
+}
+
+### Delete device
+DELETE {{base_url}}/devices/{{deviceId}}
+
+### download configuration Device
+GET {{base_url}}/downloadConfiguration/{{deviceId}}
+Content-Type: application/file
+
+
+### Update device - 1
+PUT {{base_url}}/update
+Content-Type: application/json
+
+{
+  "device": {
+    "id": "{{deviceId}}",
+    "ipAddress": "",
+    "portNumber": 0,
+    "state": 0,
+    "configuration": {
+      "equipments": [
+        {
+          "name": "Scanner-1",
+          "slaveId": 1,
+          "pollRate": "1000",
+          "functionCode": 3,
+          "channels":
+          [
+            {
+              "dataType": "Int16SB",
+              "address": "1",
+              "channelName": "Modbus.Rate.1",
+              "unit": "unitless"
+            },
+            {
+              "dataType": "Int16SB",
+              "address": "2",
+              "channelName": "Modbus.Volume.1",
+              "unit": "unitless"
+            },
+            {
+              "dataType": "Int16SB",
+              "address": "3",
+              "channelName": "Modbus.Temperature.1",
+              "unit": "unitless"
+            }
+          ]
+        },
+        {
+          "name": "Scanner-2",
+          "slaveId": 11,
+          "pollRate": "1000",
+          "functionCode": 3,
+          "channels":
+          [
+            {
+              "dataType": "FloatSB",
+              "address": "4",
+              "channelName": "Modbus.Rate.1",
+              "unit": "unitless"
+            },
+            {
+              "dataType": "FloatSB",
+              "address": "6",
+              "channelName": "Modbus.Volume.1",
+              "unit": "unitless"
+            },
+            {
+              "dataType": "FloatSB",
+              "address": "8",
+              "channelName": "Modbus.Temperature.1",
+              "unit": "unitless"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
+
+
+### Update device - config-large-6-5.json
+PUT {{base_url}}/update
+Content-Type: application/json
+
+{
+  "device": {
+    "id": "{{deviceId}}",
+    "ipAddress": "",
+    "portNumber": 0,
+    "state": 0,
+    "configuration": {
+      "equipments": [
+        {
+          "name": "Equipment-1",
+          "slaveId": 1,
+          "pollRate": "1000",
+          "functionCode": 3,
+          "channels":
+          [
+            {
+              "dataType": "Int16SB",
+              "address": "1",
+              "channelName": "Modbus_1.INT1",
+              "unit": "unitless"
+            },
+            {
+              "dataType": "FloatSB",
+              "address": "2",
+              "channelName": "Modbus_1.FLT1",
+              "unit": "unitless"
+            },
+            {
+              "dataType": "Int16SB",
+              "address": "4",
+              "channelName": "Modbus_1.INT2",
+              "unit": "unitless"
+            },
+            {
+              "dataType": "FloatSB",
+              "address": "5",
+              "channelName": "Modbus_1.FLT2",
+              "unit": "unitless"
+            },
+            {
+              "dataType": "Int16SB",
+              "address": "7",
+              "channelName": "Modbus_1.INT3",
+              "unit": "unitless"
+            }
+          ]
+        },
+        {
+          "name": "Equipment-2",
+          "slaveId": 2,
+          "pollRate": "1000",
+          "functionCode": 3,
+          "channels":
+          [
+            {
+              "dataType": "Int16SB",
+              "address": "8",
+              "channelName": "Modbus_2.INT1",
+              "unit": "unitless"
+            },
+            {
+              "dataType": "FloatSB",
+              "address": "9",
+              "channelName": "Modbus_2.FLT1",
+              "unit": "unitless"
+            },
+            {
+              "dataType": "Int16SB",
+              "address": "11",
+              "channelName": "Modbus_2.INT2",
+              "unit": "unitless"
+            },
+            {
+              "dataType": "FloatSB",
+              "address": "12",
+              "channelName": "Modbus_2.FLT2",
+              "unit": "unitless"
+            },
+            {
+              "dataType": "Int16SB",
+              "address": "14",
+              "channelName": "Modbus_2.INT3",
+              "unit": "unitless"
+            }
+          ]
+        },
+        {
+          "name": "Equipment-3",
+          "slaveId": 3,
+          "pollRate": "1000",
+          "functionCode": 3,
+          "channels":
+          [
+            {
+              "dataType": "Int16SB",
+              "address": "15",
+              "channelName": "Modbus_3.INT1",
+              "unit": "unitless"
+            },
+            {
+              "dataType": "FloatSB",
+              "address": "16",
+              "channelName": "Modbus_3.FLT1",
+              "unit": "unitless"
+            },
+            {
+              "dataType": "Int16SB",
+              "address": "18",
+              "channelName": "Modbus_3.INT2",
+              "unit": "unitless"
+            },
+            {
+              "dataType": "FloatSB",
+              "address": "19",
+              "channelName": "Modbus_3.FLT2",
+              "unit": "unitless"
+            },
+            {
+              "dataType": "Int16SB",
+              "address": "21",
+              "channelName": "Modbus_3.INT3",
+              "unit": "unitless"
+            }
+          ]
+        },
+        {
+          "name": "Equipment-4",
+          "slaveId": 4,
+          "pollRate": "1000",
+          "functionCode": 3,
+          "channels":
+          [
+            {
+              "dataType": "Int16SB",
+              "address": "22",
+              "channelName": "Modbus_4.INT1",
+              "unit": "unitless"
+            },
+            {
+              "dataType": "FloatSB",
+              "address": "23",
+              "channelName": "Modbus_4.FLT1",
+              "unit": "unitless"
+            },
+            {
+              "dataType": "Int16SB",
+              "address": "25",
+              "channelName": "Modbus_4.INT2",
+              "unit": "unitless"
+            },
+            {
+              "dataType": "FloatSB",
+              "address": "26",
+              "channelName": "Modbus_4.FLT2",
+              "unit": "unitless"
+            },
+            {
+              "dataType": "Int16SB",
+              "address": "28",
+              "channelName": "Modbus_4.INT3",
+              "unit": "unitless"
+            }
+          ]
+        },
+        {
+          "name": "Equipment-5",
+          "slaveId": 5,
+          "pollRate": "1000",
+          "functionCode": 3,
+          "channels":
+          [
+            {
+              "dataType": "Int16SB",
+              "address": "29",
+              "channelName": "Modbus_5.INT1",
+              "unit": "unitless"
+            },
+            {
+              "dataType": "FloatSB",
+              "address": "30",
+              "channelName": "Modbus_5.FLT1",
+              "unit": "unitless"
+            },
+            {
+              "dataType": "Int16SB",
+              "address": "32",
+              "channelName": "Modbus_5.INT2",
+              "unit": "unitless"
+            },
+            {
+              "dataType": "FloatSB",
+              "address": "33",
+              "channelName": "Modbus_5.FLT2",
+              "unit": "unitless"
+            },
+            {
+              "dataType": "Int16SB",
+              "address": "35",
+              "channelName": "Modbus_5.INT3",
+              "unit": "unitless"
+            }
+          ]
+        },
+        {
+          "name": "Equipment-6",
+          "slaveId": 6,
+          "pollRate": "1000",
+          "functionCode": 3,
+          "channels":
+          [
+            {
+              "dataType": "Int16SB",
+              "address": "36",
+              "channelName": "Modbus_6.INT1",
+              "unit": "unitless"
+            },
+            {
+              "dataType": "FloatSB",
+              "address": "37",
+              "channelName": "Modbus_6.FLT1",
+              "unit": "unitless"
+            },
+            {
+              "dataType": "Int16SB",
+              "address": "39",
+              "channelName": "Modbus_6.INT2",
+              "unit": "unitless"
+            },
+            {
+              "dataType": "FloatSB",
+              "address": "40",
+              "channelName": "Modbus_6.FLT2",
+              "unit": "unitless"
+            },
+            {
+              "dataType": "Int16SB",
+              "address": "42",
+              "channelName": "Modbus_6.INT3",
+              "unit": "unitless"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
+
+
+
